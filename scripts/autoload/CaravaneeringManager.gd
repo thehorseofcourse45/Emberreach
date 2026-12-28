@@ -8,6 +8,11 @@ var next_trip_id: int = 1
 
 const DAY_SECONDS: float = 86400.0
 const HISTORY_LIMIT: int = 10
+const ROOKWOOD_REBUILD_COST: int = 5000
+const ROOKWOOD_ROUTE := "tollgate_road"
+const ROOKWOOD_FINAL_QUEST := "rookwood_restore_5"
+
+var rookwood_investment: String = ""
 
 var caravans: Array = []            # {route, wagon, guard, cargo, remaining, total, repeat, status}
 var owned_wagons: Array = ["handcart"]
@@ -32,10 +37,38 @@ func _find(key: String, id: String) -> Dictionary:
 			return def
 	return {}
 
-func route(id: String) -> Dictionary: return _find("caravan_routes", id)
+func route(id: String) -> Dictionary:
+	var definition: Dictionary = _find("caravan_routes", id)
+	if id != ROOKWOOD_ROUTE or rookwood_investment.is_empty() or definition.is_empty():
+		return definition
+	var effective: Dictionary = definition.duplicate(true)
+	if rookwood_investment == "watch":
+		effective["risk"] = maxf(0.0, float(effective.get("risk", 0)) - 15.0)
+	else:
+		var demand: Array = effective.get("demand", [])
+		demand.append_array(["oak_shortbow", "trout"])
+		effective["demand"] = demand
+	return effective
+
+func choose_rookwood(choice: String) -> bool:
+	if choice not in ["watch", "waystation"] or choice == rookwood_investment \
+			or not Quests.is_claimed(ROOKWOOD_FINAL_QUEST):
+		return false
+	if not rookwood_investment.is_empty() and not PlayerData.spend_gp(ROOKWOOD_REBUILD_COST):
+		return false
+	rookwood_investment = choice
+	return true
 func wagon(id: String) -> Dictionary: return _find("caravan_wagons", id)
 func guard(id: String) -> Dictionary: return _find("caravan_guards", id)
-func routes() -> Array: return _group("caravan_routes")
+func routes() -> Array:
+	if rookwood_investment.is_empty():
+		return _group("caravan_routes")
+	var available: Array = _group("caravan_routes").duplicate()
+	for index in available.size():
+		if str(available[index].id) == ROOKWOOD_ROUTE:
+			available[index] = route(ROOKWOOD_ROUTE)
+			break
+	return available
 func wagons() -> Array: return _group("caravan_wagons")
 func guards() -> Array: return _group("caravan_guards")
 
@@ -301,7 +334,7 @@ func _complete(index: int) -> bool:
 	var delivered: Dictionary = {}
 	for item_id in c.cargo:
 		delivered[item_id] = floori(float(c.cargo[item_id]) * (1.0 - loss))
-	ProgressTracker.record_caravan_delivery(delivered)
+	ProgressTracker.record_caravan_delivery(delivered, str(c.route))
 	history.push_front({"route": str(c.route), "revenue": gold, "loss": loss, "xp": xp, "items": found,
 		"total": float(c.total), "journey": c.get("journey", {}).duplicate(true)})
 	if history.size() > HISTORY_LIMIT:
@@ -333,9 +366,11 @@ func take_tally() -> Dictionary:
 
 # ---------------- save ----------------
 func serialize() -> Dictionary:
-	return {"next_trip_id": next_trip_id, "caravans": caravans.duplicate(true), "owned_wagons": owned_wagons.duplicate(), "history": history.duplicate(true)}
+	return {"next_trip_id": next_trip_id, "rookwood_investment": rookwood_investment, "caravans": caravans.duplicate(true), "owned_wagons": owned_wagons.duplicate(), "history": history.duplicate(true)}
 
 func deserialize(data: Dictionary) -> void:
+	var investment: String = str(data.get("rookwood_investment", ""))
+	rookwood_investment = investment if investment in ["watch", "waystation"] else ""
 	next_trip_id = maxi(1, int(data.get("next_trip_id", 1)))
 	caravans = []
 	owned_wagons = ["handcart"]

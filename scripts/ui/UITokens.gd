@@ -74,6 +74,7 @@ const RARITY: Dictionary = {
 	"epic": {"label": "Epic", "color": PURPLE},
 	"legendary": {"label": "Legendary", "color": Color("#ffc845")},
 	"relic": {"label": "Relic", "color": CURRENCY},
+	"mythic": {"label": "Mythic", "color": Color("#ff738d")},
 }
 
 ## WCAG 2 contrast ratio between two opaque colours (1.0 .. 21.0).
@@ -156,13 +157,14 @@ const BP_MEDIUM := 1080     ## below this: detail panel collapses under the work
 static func rarity(key: String) -> Dictionary:
 	return RARITY.get(key, RARITY["common"])
 
-## Derive a presentation rarity from content data. Documented heuristic, not a game stat.
+## Prefer content rarity and fall back to the legacy tier or sell value.
 static func rarity_for_item(item: Dictionary) -> String:
+	var authored: String = str(item.get("rarity", "")).to_lower()
+	if RARITY.has(authored):
+		return authored
 	var tier: String = str(item.get("tier", "")).to_lower()
-	if tier != "":
-		for key in RARITY.keys():
-			if key == tier:
-				return key
+	if RARITY.has(tier):
+		return tier
 	var value: int = int(item.get("sell_price", 0))
 	if value >= 10_000_000:
 		return "relic"

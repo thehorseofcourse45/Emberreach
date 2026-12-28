@@ -354,15 +354,22 @@ func offers() -> Array:
 	var out: Array = []
 	for offer_id in DataLoader.trader.keys():
 		var offer: Variant = DataLoader.trader[offer_id]
-		if typeof(offer) == TYPE_DICTIONARY:
+		if typeof(offer) == TYPE_DICTIONARY and _trade_quest_ready(offer):
 			out.append(offer)
 	return out
+
+func _trade_quest_ready(offer: Dictionary) -> bool:
+	var required := str(offer.get("requires_quest", ""))
+	return required == "" or Quests.is_claimed(required)
 
 ## A trader offer needs the structure that produces its goods, then the stores themselves.
 func can_trade(offer_id: String) -> Dictionary:
 	var offer: Dictionary = DataLoader.trader.get(offer_id, {})
 	if offer.is_empty():
 		return {"ok": false, "reason": "Unknown offer"}
+	if not _trade_quest_ready(offer):
+		var quest: String = str(offer.requires_quest)
+		return {"ok": false, "reason": "Complete %s" % Quests.get_quest(quest).get("name", quest)}
 	var required: String = str(offer.get("requires_building", ""))
 	if required != "" and level_of(required) <= 0:
 		return {"ok": false, "reason": "Requires a %s" % str(buildings_data().get(required, {}).get("name", required))}

@@ -122,6 +122,13 @@ func _ready() -> void:
 	_rebuild()
 
 func focus_route(route: Dictionary) -> void:
+	var restoration: String = str(route.get("restoration", ""))
+	if not restoration.is_empty():
+		for index in range(RESTORATION_CAMPAIGNS.size()):
+			if str(RESTORATION_CAMPAIGNS[index].prefix) == restoration:
+				_restoration_index = index
+				_select_tab(RESTORATION_TAB)
+				return
 	var quest_id: String = str(route.get("quest_id", ""))
 	if quest_id != "":
 		context_changed.emit({"kind": "goal", "goal": {"kind": "quest", "id": quest_id}})
@@ -197,6 +204,8 @@ func _rebuild_restoration() -> void:
 	section.add_child(scene_label)
 	section.add_child(Widgets.progress_bar(float(completed), 5.0, UITokens.GREEN, "%d / 5" % completed, 16, "Restoration progress"))
 	_list.add_child(section)
+	if str(campaign.prefix) == "rookwood_restore_" and Quests.is_claimed(CaravaneeringManager.ROOKWOOD_FINAL_QUEST):
+		_add_rookwood_investment()
 	var stage_map := UIStyle.section("Campaign progress map", "Completed, available, and locked stages are shown together. Claim a completed task to unlock its next stage.")
 	_list.add_child(stage_map)
 	for i in range(stages.size()):
@@ -205,6 +214,35 @@ func _rebuild_restoration() -> void:
 	for id in stages:
 		var card := _matching_card(id, "all")
 		if card != null: _list.add_child(card)
+
+func _add_rookwood_investment() -> void:
+	var current: String = CaravaneeringManager.rookwood_investment
+	var price: int = CaravaneeringManager.ROOKWOOD_REBUILD_COST
+	var section := UIStyle.section("Tollgate Road investment",
+		"The first investment is free. Rebuilding costs %s gold." % UIStyle.fmt(price))
+	var choices := [
+		["watch", "Fund the watch", "Patrols reduce Tollgate Road's base bandit risk by 15 points."],
+		["waystation", "Open a waystation", "Tollgate Road buyers pay a demand premium for Oak Shortbows and Trout."],
+	]
+	for choice in choices:
+		var id: String = choice[0]
+		var label := UIStyle.label(str(choice[2]), true, UITokens.FONT_SMALL)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		section.add_child(label)
+		var button := UIStyle.button(str(choice[1]) + (" · Active" if current == id else ""))
+		button.disabled = current == id or (current != "" and PlayerData.gp < price)
+		button.pressed.connect(func():
+			if CaravaneeringManager.choose_rookwood(id):
+				SaveManager.save_game(true)
+				_rebuild())
+		section.add_child(button)
+	var road: Dictionary = CaravaneeringManager.route(CaravaneeringManager.ROOKWOOD_ROUTE)
+	var route_button := UIStyle.button("Plan a Tollgate Road caravan",
+		"Tollgate Road requires Caravaneering %d." % int(road.get("level", 1)))
+	route_button.pressed.connect(func(): navigated.emit(
+		{"screen": Screens.SKILLS, "skill_id": "caravaneering", "caravan_route": CaravaneeringManager.ROOKWOOD_ROUTE}))
+	section.add_child(route_button)
+	_list.add_child(section)
 
 func _restoration_stage_state(id: String) -> String:
 	if Quests.is_claimed(id): return "completed"

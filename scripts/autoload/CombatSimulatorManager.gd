@@ -66,7 +66,7 @@ func build_snapshot(place_type: String, place_id: String, attack_style: String, 
 		"enchant_statuses": DataLoader.get_item(EquipmentManager.get_equipped(8)).get("enchant_statuses", []).duplicate(),
 		"protection_styles": [],
 		"attack_cost": EquipmentManager.get_attack_cost(attack_style),
-		"ammo_preservation": ModifierManager.get_modifier(ModifierKeys.AMMO_PRESERVATION_PERCENT),
+		"ammo_preservation": CombatManager.attack_supply_preservation(attack_style),
 		"attack_stock": BankManager.items.duplicate(),
 		"monsters": monsters,
 		"food": _owned_food(),
@@ -228,6 +228,7 @@ func _monster_record(monster_id: String) -> Dictionary:
 	return {
 		"id": monster_id,
 		"passives": m.get("passives", []).duplicate(),
+		"rotating_guard": bool(m.get("rotating_guard", false)),
 		"weak_to": m.get("weak_to", []).duplicate(),
 		"resists": m.get("resists", []).duplicate(),
 		"phases": m.get("phases", []).duplicate(true),
@@ -270,6 +271,23 @@ func _player_stats(attack_style: String, melee_style: String) -> Dictionary:
 
 ## Only the food types currently owned, with their heal amounts. The quantity is deliberately
 ## ignored: this model assumes unlimited portions of what you own.
+func first_dungeon_food_forecast() -> Dictionary:
+	var snapshot: Dictionary = build_snapshot("dungeon", Goals.FIRST_DUNGEON, CombatManager.attack_style, CombatManager.melee_style)
+	if snapshot.is_empty():
+		return {}
+	var food_id: String = CombatManager.find_food()
+	if food_id.is_empty():
+		food_id = "shrimp"
+	var food: Dictionary = DataLoader.get_item(food_id)
+	snapshot["food"] = {food_id: int(food.get("heal_amount", 0))}
+	var manual: bool = int(snapshot.get("auto_eat_tier", 0)) <= 0
+	if manual:
+		snapshot["manual_eat_threshold_percent"] = 70.0
+	var report: Dictionary = CombatSimulator.simulate(snapshot, 24, 7421)
+	var trials: int = int(report.trials)
+	return {"food_name": str(food.get("name", food_id)), "food_per_attempt": float(report.food_eaten) / float(trials),
+		"wins": int(report.wins), "trials": trials, "manual": manual}
+
 func _owned_food() -> Dictionary:
 	var out: Dictionary = {}
 	for item_id in BankManager.items.keys():

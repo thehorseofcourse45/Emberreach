@@ -371,10 +371,13 @@ static func _auto_eat(snapshot: Dictionary, hp: float, max_hp: float) -> Diction
 	var none: Dictionary = {"eaten": 0, "heal": 0.0}
 	var tier: int = int(snapshot.get("auto_eat_tier", 0))
 	var foods: Dictionary = snapshot.get("food", {})
-	if tier <= 0 or foods.is_empty():
+	var manual_threshold: float = float(snapshot.get("manual_eat_threshold_percent", 0.0))
+	if (tier <= 0 and manual_threshold <= 0.0) or foods.is_empty() or hp <= 0.0 or hp >= max_hp:
 		return none
-	var threshold: float = _food_threshold_percent(float(AUTO_EAT_THRESHOLDS.get(tier, 0.0)),
-		snapshot.get("strategy", {})) + float(snapshot.get("auto_eat_threshold_percent", 0.0))
+	var threshold: float = manual_threshold
+	if tier > 0:
+		threshold = _food_threshold_percent(float(AUTO_EAT_THRESHOLDS.get(tier, 0.0)),
+			snapshot.get("strategy", {})) + float(snapshot.get("auto_eat_threshold_percent", 0.0))
 	if threshold <= 0.0:
 		return none
 	if hp / maxf(max_hp, 1.0) * 100.0 > threshold:
@@ -396,8 +399,10 @@ static func _auto_eat(snapshot: Dictionary, hp: float, max_hp: float) -> Diction
 			break
 	if chosen_id == "": return none
 	if bool(snapshot.get("finite_supplies", false)): snapshot.food_counts[chosen_id] -= 1
-	var efficiency: float = (float(AUTO_EAT_EFFICIENCY.get(tier, 1.0)) + float(snapshot.get("auto_eat_efficiency_percent", 0)) / 100.0) \
-		* (1.0 + float(snapshot.get("food_healing_percent", 0.0)) / 100.0)
+	var efficiency: float = 1.0
+	if tier > 0:
+		efficiency = float(AUTO_EAT_EFFICIENCY.get(tier, 1.0)) + float(snapshot.get("auto_eat_efficiency_percent", 0.0)) / 100.0
+	efficiency *= 1.0 + float(snapshot.get("food_healing_percent", 0.0)) / 100.0
 	var challenge: Dictionary = snapshot.get("challenge_effects", {})
 	return {"eaten": 1, "heal": float(chosen) * efficiency * maxf(0.0, 1.0 + float(challenge.get("healing_percent", 0.0)) / 100.0)}
 

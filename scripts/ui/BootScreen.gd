@@ -34,6 +34,13 @@ func _ready() -> void:
 		return
 	_loading = true
 
+func _exit_tree() -> void:
+	# Closing during the splash must finish the pending request before
+	# Godot tears down the script and resource loaders.
+	if _loading:
+		ResourceLoader.load_threaded_get(MAIN)
+		_loading = false
+
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var background := ColorRect.new()
@@ -104,8 +111,8 @@ func _process(_delta: float) -> void:
 		_bar.value = 90
 		_status.text = "Building interface…"
 		_percent.text = "90%"
-		await get_tree().process_frame
 		var packed := ResourceLoader.load_threaded_get(MAIN) as PackedScene
+		await get_tree().process_frame
 		_open_main(packed, true)
 	elif state == ResourceLoader.THREAD_LOAD_FAILED or state == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		_loading = false

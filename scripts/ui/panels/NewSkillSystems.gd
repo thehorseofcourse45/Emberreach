@@ -14,6 +14,10 @@ static var _cv_wagon: String = "handcart"
 static var _cv_guard: String = "hired_hand"
 static var _cv_cargo: Dictionary = {}
 
+static func select_caravan_route(id: String) -> void:
+	if not CaravaneeringManager.route(id).is_empty():
+		_cv_route = id
+
 func set_skill(id: String) -> void:
 	skill_id = id
 	build()
@@ -322,6 +326,10 @@ func _ranch() -> void:
 		hero.add_child(heading)
 		heading.add_child(UIStyle.title("Pen %d · %s" % [index + 1, str(def.get("name", "Empty"))], UITokens.FONT_BODY))
 		heading.add_child(UIStyle.label("%d / %d animals · %s" % [int(p.animals), RanchingManager.capacity(index), "Rare variant" if bool(p.variant) else "Ordinary stock"], true, UITokens.FONT_SMALL))
+		if def.has("bonus_produce"):
+			var bonus_id: String = str(def.bonus_produce)
+			pen.add_child(Widgets.key_value(str(DataLoader.get_item(bonus_id).name),
+				"%.0f%% per cycle" % (float(def.bonus_chance) * 100.0), UIStyle.item_rarity(bonus_id).color))
 		var modes: Array = RanchingManager.MANAGEMENT.keys()
 		var mode_labels: Array = modes.map(func(id): return "%s · Lv %d" % [str(RanchingManager.MANAGEMENT[id].name), int(RanchingManager.MANAGEMENT[id].level)])
 		var choice_mode := _choice(pen, modes, mode_labels)

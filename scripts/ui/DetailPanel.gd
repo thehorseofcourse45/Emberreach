@@ -266,6 +266,8 @@ func show_item(item_id: String) -> void:
 		col.add_child(UIStyle.colored_label("Equipped", UITokens.GOLD_BRIGHT, UITokens.FONT_SMALL))
 	if col.get_child_count() > 0:
 		head.add_child(col)
+	else:
+		col.free()
 	_body.add_child(head)
 	_body.add_child(Widgets.key_value("In storage", UIStyle.fmt_exact(float(held)), UITokens.TEXT_STRONG))
 	if int(item.get("sell_price", 0)) > 0:
@@ -368,20 +370,19 @@ func show_recipe(skill_id: String, action_id: String) -> void:
 		if float(est.get("output_per_hour", 0.0)) > 0.0:
 			chips.append(Widgets.stat_chip("navigation", Screens.BANK, "≈ %s %s/h" % [UIStyle.fmt(float(est["output_per_hour"])), str(est["output_name"])],
 				"Output per hour (estimate)", UITokens.TEAL))
-		if float(est["xp_to_next"]) > 0.0 and float(est["xp_per_hour"]) > 0.0:
-			chips.append(Widgets.stat_chip("navigation", Screens.STATS,
-				UIStyle.fmt_duration(float(est["xp_to_next"]) / maxf(1.0, float(est["xp_per_hour"])) * 3600.0),
-				"Time to the next level (estimate)", UITokens.GOLD_BRIGHT))
-		if float(est.get("supply_hours", -1.0)) >= 0.0:
-			chips.append(Widgets.stat_chip("status", "warning", UIStyle.fmt_duration(float(est["supply_hours"])),
-				"Your current stock lasts about this long", UITokens.AMBER))
 		_body.add_child(Widgets.chip_row(chips))
+		for forecast in [ActionEstimates.level_forecast(est), ActionEstimates.supply_forecast(est)]:
+			if str(forecast).is_empty():
+				continue
+			var estimate_label := UIStyle.label(str(forecast), true, UITokens.FONT_MICRO)
+			estimate_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_body.add_child(estimate_label)
 
 	var inputs: Dictionary = action.get("input_items", {})
 	if not inputs.is_empty():
 		_body.add_child(UIStyle.section("Consumes per action"))
 		for item_id in inputs.keys():
-			var have: int = BankManager.get_count(str(item_id))
+			var have: int = BankManager.count_with_variants(str(item_id))
 			var need: int = int(inputs[item_id])
 			# "What am I missing, and where do I get it?" is the question this pane exists to
 			# answer, so a row the player cannot fill carries its first real source and a route.

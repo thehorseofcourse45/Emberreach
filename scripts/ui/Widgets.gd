@@ -410,7 +410,7 @@ static func item_row(item_id: String, quantity: int, action_text := "",
 	var metadata := HFlowContainer.new()
 	metadata.add_theme_constant_override("h_separation", UITokens.SP_3)
 	metadata.add_theme_constant_override("v_separation", UITokens.SP_1)
-	metadata.add_child(badge(str(rarity["label"]), rarity["color"], "Presentation rarity derived from tier and value"))
+	metadata.add_child(badge(str(rarity["label"]), rarity["color"], "Item rarity"))
 	var sub: String = subtitle
 	if sub == "":
 		var item: Dictionary = DataLoader.get_item(item_id)
@@ -520,7 +520,9 @@ static func activity_row(skill_id: String, action: Dictionary, selected: bool,
 		preview.texture = AssetRegistry.item_icon(str(outputs.keys()[0]))
 	if action.has("icon_tint"):
 		var material := ShaderMaterial.new()
-		material.shader = preload("res://assets/shaders/stardust_tint.gdshader")
+		# Create the shader on the UI thread. Preloading it while the splash
+		# loads MainUI on a worker leaves a RefCounted alive at shutdown.
+		material.shader = load("res://assets/shaders/stardust_tint.gdshader")
 		material.set_shader_parameter("dust_color", Color(str(action.icon_tint)))
 		preview.material = material
 	preview.custom_minimum_size = Vector2(40, 40)
@@ -584,7 +586,7 @@ static func activity_row(skill_id: String, action: Dictionary, selected: bool,
 				sec_parts.append("%s (%.2f%%)" % [
 					DataLoader.get_item(str(sec.get("item_id", ""))).get("name", "?"),
 					float(sec.get("chance", 0.0)) * 100.0])
-		tips.append("Rare: " + ", ".join(sec_parts))
+		tips.append("Bonus drops · " + ", ".join(sec_parts))
 	if typeof(action.get("ward", null)) == TYPE_DICTIONARY:
 		var ward: Dictionary = action["ward"]
 		tips.append("Ward: %s · each cast adds %s, holds up to %s" % [

@@ -581,5 +581,107 @@
       "attack_interval_percent": 10,
       "min_hit_percent_of_max": 15
     }
+  },
+  "quartermasters_blessing": {
+    "id": "quartermasters_blessing",
+    "name": "Quartermaster’s Blessing",
+    "level": 8,
+    "prayer_point_cost": 0.5,
+    "description": "Adds a 15% chance to save ammunition or runes on each attack.",
+    "effect": {
+      "ammo_preservation_percent": 15
+    }
+  },
+  "campfire_grace": {
+    "id": "campfire_grace",
+    "name": "Campfire Grace",
+    "level": 22,
+    "prayer_point_cost": 0.5,
+    "description": "Raises Auto Eat’s healing efficiency by 15 percentage points. Requires Auto Eat.",
+    "effect": {
+      "auto_eat_efficiency_percent": 15
+    }
+  },
+  "clearblood": {
+    "id": "clearblood",
+    "name": "Clearblood",
+    "level": 39,
+    "prayer_point_cost": 1,
+    "description": "Adds 25% resistance to poison and burns, which can prevent them or shorten their duration.",
+    "effect": {
+      "poison_resistance_percent": 25,
+      "burn_resistance_percent": 25
+    }
+  },
+  "wayfarers_ward": {
+    "id": "wayfarers_ward",
+    "name": "Wayfarer’s Ward",
+    "level": 58,
+    "prayer_point_cost": 1.5,
+    "description": "Reduces the strength of combat area hazards by 30%.",
+    "effect": {
+      "slayer_area_negation_percent": 30
+    }
+  },
+  "quiet_focus": {
+    "id": "quiet_focus",
+    "name": "Quiet Focus",
+    "level": 78,
+    "prayer_point_cost": 1,
+    "description": "Adds 30% stun resistance, which can prevent stuns or shorten their duration.",
+    "effect": {
+      "stun_resistance_percent": 30
+    }
+  },
+  "mending_oath": {
+    "id": "mending_oath",
+    "name": "Mending Oath",
+    "level": 14,
+    "prayer_point_cost": 0.5,
+    "role": "Utility",
+    "description": "Restores 1 HP after each attack while you remain in combat.",
+    "effect": {
+      "hitpoints_regen_flat": 1
+    }
+  },
+  "runekeepers_vow": {
+    "id": "runekeepers_vow",
+    "name": "Runekeeper’s Vow",
+    "level": 30,
+    "prayer_point_cost": 1,
+    "description": "Adds a 25% chance to save runes on magic attacks.",
+    "effect": {
+      "rune_preservation_percent": 25
+    }
+  },
+  "vigil_bell": {
+    "id": "vigil_bell",
+    "name": "Vigil Bell",
+    "level": 51,
+    "prayer_point_cost": 1,
+    "description": "Triggers Auto Eat at 6 percentage points more health. Requires Auto Eat.",
+    "effect": {
+      "auto_eat_threshold_percent": 6
+    }
+  },
+  "grave_tithe": {
+    "id": "grave_tithe",
+    "name": "Grave Tithe",
+    "level": 66,
+    "prayer_point_cost": 0.5,
+    "description": "Reduces the combined cost of active prayers by 25%. This prayer also costs points.",
+    "effect": {
+      "prayer_cost_reduction_percent": 25
+    }
+  },
+  "scavengers_litany": {
+    "id": "scavengers_litany",
+    "name": "Scavenger’s Litany",
+    "level": 94,
+    "prayer_point_cost": 2,
+    "description": "Adds an 8% chance to double each successful roll on a monster’s loot table.",
+    "effect": {
+      "combat_double_loot_percent": 8
+    }
   }
 }

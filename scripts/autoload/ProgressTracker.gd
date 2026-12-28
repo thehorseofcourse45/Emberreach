@@ -44,9 +44,12 @@ func record_item_gained(item_id: String, quantity: int) -> void:
 	_record_quality_base("items_gained", item_id, quantity)
 	mark_dirty()
 
-func record_caravan_delivery(cargo: Dictionary) -> void:
+func record_caravan_delivery(cargo: Dictionary, route_id: String = "") -> void:
 	for item_id in cargo:
-		PlayerData.bump_stat("caravan_deliveries", str(item_id), maxi(0, int(cargo[item_id])))
+		var quantity := maxi(0, int(cargo[item_id]))
+		PlayerData.bump_stat("caravan_deliveries", str(item_id), quantity)
+		if route_id != "" and quantity > 0:
+			PlayerData.bump_stat("caravan_route_deliveries", "%s:%s" % [route_id, item_id], quantity)
 	mark_dirty()
 
 func record_item_crafted(item_id: String, quantity: int) -> void:

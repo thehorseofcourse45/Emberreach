@@ -1507,5 +1507,106 @@
     "status_chance": 100,
     "status_duration": 5.0,
     "status_damage_per_tick": 2
+  },
+  "solar_verdict": {
+    "id": "solar_verdict",
+    "name": "Solar Verdict",
+    "trigger_chance": 20,
+    "effect": "burn",
+    "damage_multiplier": 1.65,
+    "description": "20% chance to deal 1.65× damage. Burns for 6 seconds.",
+    "applies_status": "burn",
+    "status_chance": 100,
+    "status_duration": 6,
+    "status_damage_per_tick": 8
+  },
+  "dawnflight": {
+    "id": "dawnflight",
+    "name": "Dawnflight",
+    "trigger_chance": 22,
+    "effect": "guaranteed_hit",
+    "damage_multiplier": 1.7,
+    "description": "22% chance to deal 1.7× damage. Bypasses accuracy.",
+    "ignores_accuracy": true
+  },
+  "verdant_pulse": {
+    "id": "verdant_pulse",
+    "name": "Verdant Pulse",
+    "trigger_chance": 24,
+    "effect": "life_leach",
+    "damage_multiplier": 1.45,
+    "description": "24% chance to deal 1.45× damage. Restores 35% of the strike as health.",
+    "heal_fraction": 0.35
+  },
+  "starfall_rupture": {
+    "id": "starfall_rupture",
+    "name": "Starfall Rupture",
+    "trigger_chance": 18,
+    "effect": "stun",
+    "damage_multiplier": 2.05,
+    "description": "18% chance to deal 2.05× damage. Stuns for 1.5 seconds.",
+    "applies_status": "stun",
+    "status_chance": 100,
+    "status_duration": 1.5,
+    "status_damage_per_tick": 0
+  },
+  "winter_gale": {
+    "id": "winter_gale",
+    "name": "Winter Gale",
+    "trigger_chance": 25,
+    "effect": "slow",
+    "damage_multiplier": 1.8,
+    "description": "25% chance to deal 1.8× damage. Bypasses accuracy and slows for 5 seconds.",
+    "ignores_accuracy": true,
+    "applies_status": "slow",
+    "status_chance": 100,
+    "status_duration": 5,
+    "status_damage_per_tick": 0
+  },
+  "event_horizon": {
+    "id": "event_horizon",
+    "name": "Event Horizon",
+    "trigger_chance": 20,
+    "effect": "life_leach",
+    "damage_multiplier": 2.15,
+    "description": "20% chance to deal 2.15× damage. Bypasses accuracy and restores 25% of the strike as health.",
+    "ignores_accuracy": true,
+    "heal_fraction": 0.25
+  },
+  "solar_eruption": {
+    "id": "solar_eruption",
+    "name": "Solar Eruption",
+    "trigger_chance": 28,
+    "effect": "status",
+    "damage_multiplier": 1.18,
+    "applies_status": "burn",
+    "status_chance": 100,
+    "status_duration": 5,
+    "status_damage_per_tick": 7,
+    "description": "Scorches you for 7 damage per second for 5 seconds."
+  },
+  "dimension_collapse": {
+    "id": "dimension_collapse",
+    "name": "Dimension Collapse",
+    "trigger_chance": 26,
+    "effect": "status",
+    "damage_multiplier": 1.28,
+    "applies_status": "slow",
+    "status_chance": 100,
+    "status_duration": 4,
+    "status_damage_per_tick": 0,
+    "description": "Slows you for 4 seconds. Below 70% health Nyxara also drains life on hit."
+  },
+  "astral_rend": {
+    "id": "astral_rend",
+    "name": "Astral Rend",
+    "trigger_chance": 22,
+    "effect": "status",
+    "damage_multiplier": 1.25,
+    "applies_status": "stun",
+    "status_chance": 100,
+    "status_duration": 1.2,
+    "status_damage_per_tick": 0,
+    "description": "Stuns you for 1.2 seconds."
   }
 }

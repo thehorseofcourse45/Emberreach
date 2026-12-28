@@ -507,6 +507,11 @@ func sources_for_item(item_id: String) -> Array:
 		# meat that come off each collection. Only the first two used to be listed, so hides and
 		# meat read as unobtainable on the card even though RanchingManager grants both.
 		var harvested: Array[String] = [str(animal.stock), str(animal.produce), str(animal.get("hide", "")), str(animal.get("rare_stock", ""))]
+		if str(animal.get("bonus_produce", "")) == item_id:
+			out.append({"kind": "passive", "label": str(animal.name) + " ranch",
+				"detail": "%.0f%% chance per production cycle. Collect from the pen." % (100.0 * float(animal.bonus_chance)),
+				"level_required": int(animal.level), "unlocked": PlayerData.get_level("ranching") >= int(animal.level),
+				"route": {"screen": "skills", "skill_id": "ranching"}})
 		if int(animal.get("meat", 0)) > 0:
 			harvested.append("ranch_meat")
 		if not harvested.has(item_id):
@@ -856,8 +861,58 @@ func _fmt(v: float) -> String:
 # ---------------- suggestions ----------------
 
 ## Suggested next steps derived ONLY from live state (never a generic rotating tip list).
+const FIRST_DUNGEON := "chicken_coop"
+const HEARTHFALL_RESTORATION := "hearthfall_restore_"
+
+func roost_food_route() -> Dictionary:
+	if BankManager.count_with_variants("raw_shrimp") > 0:
+		return {"screen": "skill", "skill_id": "cooking", "action_id": "cook_shrimp"}
+	return {"screen": "skill", "skill_id": "fishing", "action_id": "shrimp"}
+
+func _first_roost_suggestion() -> Dictionary:
+	var suggestion: Dictionary = {"icon_kind": "dungeons", "icon_id": FIRST_DUNGEON}
+	if PlayerData.get_stat("dungeons_cleared", FIRST_DUNGEON) > 0.0:
+		for stage in range(1, 4):
+			var quest_id: String = HEARTHFALL_RESTORATION + str(stage)
+			if Quests.is_claimed(quest_id):
+				continue
+			suggestion["label"] = "Continue Hearthfall Restoration"
+			suggestion["reason"] = "Your Roost clear counts toward Stage III. Next up is %s." % str(Quests.get_quest(quest_id).name)
+			suggestion["route"] = {"screen": "quests", "restoration": HEARTHFALL_RESTORATION}
+			return suggestion
+		return {}
+	if PlayerData.get_stat("monsters_killed", "chicken") <= 0.0:
+		return {}
+	suggestion["label"] = "Prepare for the Plucked Roost"
+	if EquipmentManager.get_equipped(ItemData.EquipmentSlot.WEAPON).is_empty():
+		if BankManager.count_with_variants("bronze_sword") > 0:
+			suggestion["reason"] = "Equip your Bronze Sword before facing the Warchief."
+			suggestion["route"] = {"screen": "equipment"}
+		elif BankManager.count_with_variants("bronze_bar") > 0:
+			suggestion["reason"] = "Forge a Bronze Sword for your first dungeon."
+			suggestion["route"] = {"screen": "skill", "skill_id": "smithing", "action_id": "smith_bronze_sword"}
+		elif BankManager.count_with_variants("copper_ore") > 0 and BankManager.count_with_variants("tin_ore") > 0:
+			suggestion["reason"] = "Smelt a Bronze Bar to make your first dungeon weapon."
+			suggestion["route"] = {"screen": "skill", "skill_id": "smithing", "action_id": "smelt_bronze_bar"}
+		else:
+			var ore: String = "copper_ore" if BankManager.count_with_variants("copper_ore") == 0 else "tin_ore"
+			suggestion["reason"] = "Mine copper and tin for a Bronze Sword."
+			suggestion["route"] = {"screen": "skill", "skill_id": "mining", "action_id": ore}
+	elif CombatManager.available_food() == 0:
+		var route: Dictionary = roost_food_route()
+		suggestion["reason"] = "Cook your raw shrimp for the Roost." if route.skill_id == "cooking" else "Catch shrimp to cook for the Roost."
+		suggestion["route"] = route
+	else:
+		suggestion["label"] = "Take on the Plucked Roost"
+		suggestion["reason"] = "Check your food estimate and face the Warchief to advance Hearthfall’s restoration."
+		suggestion["route"] = {"screen": "combat", "area_id": FIRST_DUNGEON}
+	return suggestion
+
 func suggestions(limit: int = 5) -> Array:
 	var out: Array = []
+	var roost: Dictionary = _first_roost_suggestion()
+	if not roost.is_empty():
+		out.append(roost)
 	# 1. A craftable upgrade for a slot whose item is below the player's best available tier.
 	var best: Dictionary = _best_craftable_equipment()
 	if not best.is_empty():
@@ -879,7 +934,7 @@ func suggestions(limit: int = 5) -> Array:
 		})
 	# 3. An unclaimed, completed quest reward.
 	for q in Quests.all_quest_ids():
-		if Quests.is_complete(q) and not Quests.is_claimed(q):
+		if Quests.is_available(q) and Quests.is_complete(q):
 			out.append({
 				"reason": "A finished task is waiting to be claimed",
 				"label": "Claim: %s" % Quests.get_quest(q).get("name", q),

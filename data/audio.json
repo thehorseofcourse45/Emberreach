@@ -1,6 +1,225 @@
 {
   "_comment": "Audio definitions. Every sound is SYNTHESIZED at runtime from these recipes (the project ships no audio files): 'sfx' entries are one-shot sound effects, 'events' maps EventBus signal names to a sound (optional throttle_ms), 'notification_sounds' maps notification kinds to sounds. Tone fields: freq (Hz, required), freq_end (sweep target), dur (seconds), wave (sine|square|triangle|saw|noise), gain (0..1 relative), at (absolute start offset; tones without it play sequentially).",
+  "set_sounds": { "legendary": "sunrise", "relic": "eclipse" },
   "sfx": {
+    "special_solar_verdict": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 860, "freq_end": 125, "dur": 0.18, "wave": "triangle", "gain": 0.54 },
+        { "at": 0.04, "freq": 1570, "freq_end": 290, "dur": 0.145, "wave": "saw", "gain": 0.18 },
+        { "at": 0.11, "freq": 204, "freq_end": 67, "dur": 0.26, "gain": 0.72 },
+        { "at": 0.16, "freq": 1320, "freq_end": 1290, "dur": 0.14, "gain": 0.2 },
+        { "at": 0.23, "freq": 1960, "freq_end": 1840, "dur": 0.105, "gain": 0.1 },
+        { "at": 0.18, "freq": 660, "freq_end": 655, "dur": 0.29, "gain": 0.22 }
+      ]
+    },
+    "special_starfall_rupture": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 1400, "freq_end": 135, "dur": 0.23, "wave": "triangle", "gain": 0.37 },
+        { "at": 0, "freq": 1180, "freq_end": 90, "dur": 0.23, "gain": 0.23 },
+        { "at": 0.205, "freq": 186, "freq_end": 43, "dur": 0.31, "wave": "triangle", "gain": 0.9 },
+        { "at": 0.21, "freq": 96, "freq_end": 52, "dur": 0.41, "gain": 0.72 },
+        { "at": 0.236, "freq": 500, "freq_end": 70, "dur": 0.083, "wave": "saw", "gain": 0.31 },
+        { "at": 0.29, "freq": 305, "freq_end": 78, "dur": 0.115, "wave": "triangle", "gain": 0.27 },
+        { "at": 0.35, "freq": 227, "freq_end": 57, "dur": 0.11, "wave": "triangle", "gain": 0.21 },
+        { "at": 0.38, "freq": 148, "freq_end": 72, "dur": 0.28, "gain": 0.26 }
+      ]
+    },
+    "special_dawnflight": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 300, "freq_end": 1550, "dur": 0.155, "gain": 0.34 },
+        { "at": 0.015, "freq": 450, "freq_end": 2200, "dur": 0.14, "wave": "triangle", "gain": 0.13 },
+        { "at": 0.12, "freq": 1450, "freq_end": 540, "dur": 0.135, "gain": 0.25 },
+        { "at": 0.21, "freq": 475, "freq_end": 196, "dur": 0.116, "wave": "triangle", "gain": 0.44 },
+        { "at": 0.221, "freq": 988, "dur": 0.18, "gain": 0.21 },
+        { "at": 0.266, "freq": 1318, "freq_end": 1320, "dur": 0.23, "gain": 0.19 }
+      ]
+    },
+    "special_winter_gale": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 420, "freq_end": 756, "dur": 0.25, "wave": "triangle", "gain": 0.28 },
+        { "at": 0.02, "freq": 432, "freq_end": 767, "dur": 0.25, "gain": 0.2 },
+        { "at": 0.09, "freq": 1479, "freq_end": 1500, "dur": 0.15, "gain": 0.16 },
+        { "at": 0.164, "freq": 1976, "freq_end": 1981, "dur": 0.18, "gain": 0.14 },
+        { "at": 0.237, "freq": 2349, "freq_end": 2354, "dur": 0.185, "gain": 0.12 },
+        { "at": 0.26, "freq": 752, "freq_end": 384, "dur": 0.25, "gain": 0.25 },
+        { "at": 0.33, "freq": 1175, "freq_end": 1171, "dur": 0.25, "gain": 0.14 },
+        { "at": 0.415, "freq": 1568, "dur": 0.23, "gain": 0.14 }
+      ]
+    },
+    "special_verdant_pulse": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 180, "freq_end": 330, "dur": 0.13, "gain": 0.54 },
+        { "at": 0.065, "freq": 329.63, "dur": 0.29, "gain": 0.38 },
+        { "at": 0.135, "freq": 494, "dur": 0.24, "wave": "triangle", "gain": 0.34 },
+        { "at": 0.213, "freq": 659, "dur": 0.26, "gain": 0.25 },
+        { "at": 0.29, "freq": 988, "dur": 0.19, "gain": 0.14 },
+        { "at": 0.315, "freq": 494, "freq_end": 495, "dur": 0.32, "gain": 0.19 }
+      ]
+    },
+    "special_event_horizon": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0, "freq": 196, "freq_end": 52, "dur": 0.55, "gain": 0.67 },
+        { "at": 0, "freq": 201, "freq_end": 54, "dur": 0.55, "gain": 0.49 },
+        { "at": 0.03, "freq": 740, "freq_end": 92, "dur": 0.39, "wave": "triangle", "gain": 0.26 },
+        { "at": 0.12, "freq": 987, "freq_end": 100, "dur": 0.3, "gain": 0.16 },
+        { "at": 0.21, "freq": 1318, "freq_end": 98, "dur": 0.21, "gain": 0.11 },
+        { "at": 0.414, "freq": 76, "freq_end": 197, "dur": 0.21, "gain": 0.51 },
+        { "at": 0.44, "freq": 146, "freq_end": 393, "dur": 0.28, "gain": 0.22 }
+      ]
+    },
+    "sunrise": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0.36, "freq": 659.25, "dur": 0.27, "gain": 0.29 },
+        { "at": 0.36, "freq": 1320, "dur": 0.15, "gain": 0.09 },
+        { "at": 0.451, "freq": 830.61, "dur": 0.26, "gain": 0.25 },
+        { "at": 0.544, "freq": 987.77, "dur": 0.31, "gain": 0.23 },
+        { "at": 0.64, "freq": 659, "dur": 0.39, "gain": 0.15 },
+        { "at": 0.64, "freq": 1318.51, "dur": 0.41, "gain": 0.16 },
+        { "at": 0.64, "freq": 1321, "dur": 0.45, "gain": 0.09 }
+      ]
+    },
+    "eclipse": {
+      "gain": 0.29,
+      "tones": [
+        { "at": 0.37, "freq": 587.33, "dur": 0.22, "wave": "triangle", "gain": 0.23 },
+        { "at": 0.39, "freq": 1175, "freq_end": 1165, "dur": 0.17, "gain": 0.11 },
+        { "at": 0.46, "freq": 440, "dur": 0.27, "gain": 0.28 },
+        { "at": 0.555, "freq": 349.23, "dur": 0.32, "gain": 0.24 },
+        { "at": 0.635, "freq": 146.83, "dur": 0.42, "gain": 0.41 },
+        { "at": 0.635, "freq": 293.66, "dur": 0.46, "gain": 0.22 },
+        { "at": 0.65, "freq": 296, "freq_end": 295, "dur": 0.48, "gain": 0.16 }
+      ]
+    },
+    "boss_solar_eruption": {
+      "gain": 0.28,
+      "wave": "triangle",
+      "tones": [
+        {
+          "at": 0,
+          "freq": 135,
+          "freq_end": 530,
+          "dur": 0.21,
+          "gain": 0.45
+        },
+        {
+          "at": 0.12,
+          "freq": 95,
+          "freq_end": 270,
+          "dur": 0.2,
+          "gain": 0.32
+        },
+        {
+          "at": 0.22,
+          "freq": 175,
+          "freq_end": 46,
+          "dur": 0.39,
+          "gain": 0.85
+        },
+        {
+          "at": 0.24,
+          "freq": 880,
+          "freq_end": 180,
+          "dur": 0.19,
+          "gain": 0.24
+        },
+        {
+          "at": 0.4,
+          "freq": 110,
+          "freq_end": 64,
+          "dur": 0.36,
+          "gain": 0.35
+        }
+      ]
+    },
+    "boss_dimension_collapse": {
+      "gain": 0.28,
+      "wave": "triangle",
+      "tones": [
+        {
+          "at": 0,
+          "freq": 622,
+          "freq_end": 196,
+          "dur": 0.53,
+          "gain": 0.35
+        },
+        {
+          "at": 0.13,
+          "freq": 932,
+          "freq_end": 196,
+          "dur": 0.41,
+          "gain": 0.25
+        },
+        {
+          "at": 0.26,
+          "freq": 1244,
+          "freq_end": 196,
+          "dur": 0.29,
+          "gain": 0.14
+        },
+        {
+          "at": 0.53,
+          "freq": 147,
+          "freq_end": 73,
+          "dur": 0.28,
+          "gain": 0.61
+        },
+        {
+          "at": 0.57,
+          "freq": 392,
+          "freq_end": 390,
+          "dur": 0.33,
+          "gain": 0.2
+        }
+      ]
+    },
+    "boss_astral_rend": {
+      "gain": 0.28,
+      "wave": "triangle",
+      "tones": [
+        {
+          "at": 0,
+          "freq": 620,
+          "freq_end": 115,
+          "dur": 0.14,
+          "gain": 0.46
+        },
+        {
+          "at": 0.1,
+          "freq": 830,
+          "freq_end": 135,
+          "dur": 0.14,
+          "gain": 0.49
+        },
+        {
+          "at": 0.2,
+          "freq": 1120,
+          "freq_end": 140,
+          "dur": 0.16,
+          "gain": 0.46
+        },
+        {
+          "at": 0.33,
+          "freq": 148,
+          "freq_end": 43,
+          "dur": 0.35,
+          "gain": 0.65
+        },
+        {
+          "at": 0.36,
+          "freq": 740,
+          "freq_end": 695,
+          "dur": 0.36,
+          "gain": 0.17
+        }
+      ]
+    },
     "click": {
       "wave": "square",
       "tones": [{ "freq": 880, "freq_end": 660, "dur": 0.045 }],

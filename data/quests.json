@@ -448,11 +448,11 @@
   },
   "the_warrens": {
     "id": "the_warrens",
-    "name": "Into the Warrens",
+    "name": "Break the Roost",
     "chapter": 2,
     "difficulty": "normal",
-    "region": "golbin_village",
-    "description": "The Cinderkin dug under the settlement's old well. Find the Warchief and close the tunnel.",
+    "region": "farmlands",
+    "description": "The Cinderkin Warchief uses the Plucked Roost to raid Hearthfall's farms. Clear the roost and drive him off the road.",
     "prerequisites": [
       "clear_the_road"
     ],
@@ -18318,6 +18318,71 @@
       "items": {
         "shark": 50
       }
+    }
+  },
+  "lanternfen_causeway_timber": {
+    "id": "lanternfen_causeway_timber",
+    "name": "Timber for Lanternfen",
+    "chapter": 2,
+    "difficulty": "easy",
+    "region": "wet_forest",
+    "description": "Floodwater tore through the Lanternfen causeway. Fell Ironbark trees so Keeper Mara can set the new pilings.",
+    "objectives": [
+      {
+        "kind": "do_actions",
+        "skill_id": "woodcutting",
+        "action_id": "oak_tree",
+        "required": 12,
+        "label": "Fell 12 Ironbark trees",
+        "route": {
+          "screen": "skill",
+          "skill_id": "woodcutting",
+          "action_id": "oak_tree"
+        }
+      }
+    ],
+    "reward": {
+      "gp": 250,
+      "xp": {
+        "caravaneering": 500
+      }
+    }
+  },
+  "lanternfen_causeway_reopen": {
+    "id": "lanternfen_causeway_reopen",
+    "name": "Light the Lantern Causeway",
+    "chapter": 2,
+    "difficulty": "easy",
+    "region": "wet_forest",
+    "description": "Mara has started the repairs. Send Ironbark through the Silver Reed Road, then return to Lanternfen to relight the causeway.",
+    "prerequisites": [
+      "lanternfen_causeway_timber"
+    ],
+    "objectives": [
+      {
+        "kind": "caravan_delivery",
+        "item_id": "oak_log",
+        "route_id": "reed_road",
+        "required": 12,
+        "label": "Deliver 12 Ironbark Logs on the Silver Reed Road",
+        "route": {
+          "screen": "skill",
+          "skill_id": "caravaneering",
+          "caravan_route": "reed_road"
+        }
+      }
+    ],
+    "reward": {
+      "gp": 800,
+      "xp": {
+        "township": 400
+      },
+      "unlock_items": {
+        "mantalyme_seed": 3
+      },
+      "notes": [
+        "Lanternfen’s causeway reopens and the seed trader returns."
+      ]
     }
   }
 }

@@ -11,6 +11,7 @@ const GLOBAL_SKILL_INTERVAL_PERCENT := "global_skill_interval_percent"   # every
 const GLOBAL_GP_PERCENT := "global_gp_percent"
 const GLOBAL_SLAYER_COINS_PERCENT := "global_slayer_coins_percent"
 const GLOBAL_DOUBLE_LOOT_PERCENT := "global_double_loot_percent"
+const COMBAT_DOUBLE_LOOT_PERCENT := "combat_double_loot_percent"
 const BANK_SPACE_FLAT := "bank_space_flat"
 const AUTO_EAT_THRESHOLD_PERCENT := "auto_eat_threshold_percent"
 const AUTO_EAT_EFFICIENCY_PERCENT := "auto_eat_efficiency_percent"

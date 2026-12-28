@@ -578,7 +578,15 @@
           "willow_log": 1
         },
         "mastery_action_time": 5.0,
-        "icon_activity": true
+        "icon_activity": true,
+        "secondary_outputs": [
+          {
+            "item_id": "figured_silverleaf_log",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "duskwillow_tree",
@@ -715,7 +723,15 @@
           "magic_log": 1
         },
         "mastery_action_time": 12.0,
-        "icon_activity": true
+        "icon_activity": true,
+        "secondary_outputs": [
+          {
+            "item_id": "witchpine_heartwood",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "thunder_ash_tree",
@@ -814,7 +830,15 @@
           "sunheart_log": 1
         },
         "mastery_action_time": 20,
-        "icon_activity": true
+        "icon_activity": true,
+        "secondary_outputs": [
+          {
+            "item_id": "firstroot_heartwood",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "dawnbloom_tree",
@@ -827,7 +851,15 @@
         "description": "Harvest timber for Bowyering and Kilncraft.",
         "output_items": {
           "dawnbloom_log": 1
-        }
+        },
+        "secondary_outputs": [
+          {
+            "item_id": "sunring_dawnbloom_log",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 10,
@@ -922,6 +954,17 @@
         "mastery_action_time": 4.5
       },
       {
+        "id": "fish_glimmer_dace",
+        "name": "Glimmer Dace",
+        "level_required": 16,
+        "base_interval": 4.8,
+        "base_xp": 36,
+        "output_items": {
+          "raw_glimmer_dace": 1
+        },
+        "mastery_action_time": 4.8
+      },
+      {
         "id": "trout",
         "name": "Speckled Trout",
         "level_required": 20,
@@ -974,7 +1017,15 @@
         "output_items": {
           "raw_lobster": 1
         },
-        "mastery_action_time": 6.0
+        "mastery_action_time": 6.0,
+        "secondary_outputs": [
+          {
+            "item_id": "raw_blue_fen_lobster",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "fish_moon_eel",
@@ -1019,6 +1070,17 @@
           "raw_coral_bream": 1
         },
         "mastery_action_time": 7.5
+      },
+      {
+        "id": "fish_saffron_snapper",
+        "name": "Saffron Snapper",
+        "level_required": 57,
+        "base_interval": 7.8,
+        "base_xp": 133,
+        "output_items": {
+          "raw_saffron_snapper": 1
+        },
+        "mastery_action_time": 7.8
       },
       {
         "id": "crab",
@@ -1076,6 +1138,17 @@
         "mastery_action_time": 11
       },
       {
+        "id": "fish_rimefin_grayling",
+        "name": "Rimefin Grayling",
+        "level_required": 82,
+        "base_interval": 11.5,
+        "base_xp": 282,
+        "output_items": {
+          "raw_rimefin_grayling": 1
+        },
+        "mastery_action_time": 11.5
+      },
+      {
         "id": "manta_ray",
         "name": "Void Ray",
         "level_required": 85,
@@ -1106,7 +1179,26 @@
         "output_items": {
           "raw_whale": 1
         },
-        "mastery_action_time": 15.0
+        "mastery_action_time": 15.0,
+        "secondary_outputs": [
+          {
+            "item_id": "raw_pearlback_leviathan",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
+      },
+      {
+        "id": "fish_blackwater_tarpon",
+        "name": "Blackwater Tarpon",
+        "level_required": 97,
+        "base_interval": 15.5,
+        "base_xp": 467,
+        "output_items": {
+          "raw_blackwater_tarpon": 1
+        },
+        "mastery_action_time": 15.5
       },
       {
         "id": "fish_obsidian_sturgeon",
@@ -1142,6 +1234,29 @@
         "mastery_action_time": 18
       },
       {
+        "id": "fish_thunderjaw_gar",
+        "name": "Legendary Thunderjaw Gar",
+        "level_required": 110,
+        "base_interval": 24,
+        "base_xp": 1580,
+        "output_items": {
+          "raw_thunderjaw_gar": 1
+        },
+        "mastery_action_time": 24,
+        "success_chance": 0.45
+      },
+      {
+        "id": "fish_moonveil_oarfish",
+        "name": "Moonveil Oarfish",
+        "level_required": 112,
+        "base_interval": 18.5,
+        "base_xp": 674,
+        "output_items": {
+          "raw_moonveil_oarfish": 1
+        },
+        "mastery_action_time": 18.5
+      },
+      {
         "id": "abyssal_eel",
         "name": "Abyssal Eel",
         "level_required": 115,
@@ -1153,6 +1268,18 @@
         "mastery_action_time": 19.0
       },
       {
+        "id": "fish_abyssglass_coelacanth",
+        "name": "Legendary Abyssglass Coelacanth",
+        "level_required": 115,
+        "base_interval": 27,
+        "base_xp": 2340,
+        "output_items": {
+          "raw_abyssglass_coelacanth": 1
+        },
+        "mastery_action_time": 27,
+        "success_chance": 0.36
+      },
+      {
         "id": "fish_celestial_marlin",
         "name": "Celestial Marlin",
         "level_required": 120,
@@ -1162,6 +1289,26 @@
           "raw_celestial_marlin": 1
         },
         "mastery_action_time": 20
+      },
+      {
+        "id": "fish_legendary_crownfin",
+        "name": "Legendary Crownfin",
+        "level_required": 120,
+        "base_interval": 32,
+        "base_xp": 3870,
+        "output_items": {
+          "raw_legendary_crownfin": 1
+        },
+        "mastery_action_time": 32,
+        "success_chance": 0.28,
+        "secondary_outputs": [
+          {
+            "item_id": "sovereign_crownfin",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 11,
@@ -1206,6 +1353,7 @@
     "actions": [
       {
         "id": "copper_ore",
+        "icon_activity": true,
         "name": "Copper Ore",
         "level_required": 1,
         "base_interval": 3.9,
@@ -1219,6 +1367,7 @@
       },
       {
         "id": "tin_ore",
+        "icon_activity": true,
         "name": "Tin Ore",
         "level_required": 1,
         "base_interval": 3.9,
@@ -1232,6 +1381,7 @@
       },
       {
         "id": "rune_essence",
+        "icon_activity": true,
         "name": "Raw Glyph Essence",
         "level_required": 1,
         "base_interval": 2.0,
@@ -1275,6 +1425,7 @@
       },
       {
         "id": "iron_ore",
+        "icon_activity": true,
         "name": "Iron Ore",
         "level_required": 15,
         "base_interval": 4.2,
@@ -1288,6 +1439,12 @@
         "secondary_outputs": [
           {
             "item_id": "sapphire",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "rich_iron_ore",
             "chance": 0.03,
             "min_qty": 1,
             "max_qty": 1
@@ -1311,6 +1468,7 @@
       },
       {
         "id": "coal",
+        "icon_activity": true,
         "name": "Coal Ore",
         "level_required": 30,
         "base_interval": 4.5,
@@ -1324,6 +1482,7 @@
       },
       {
         "id": "pure_essence",
+        "icon_activity": true,
         "name": "Refined Glyph Essence",
         "level_required": 30,
         "base_interval": 3.0,
@@ -1352,6 +1511,7 @@
       },
       {
         "id": "silver_ore",
+        "icon_activity": true,
         "name": "Silver Ore",
         "level_required": 40,
         "base_interval": 4.8,
@@ -1400,6 +1560,7 @@
       },
       {
         "id": "gold_ore",
+        "icon_activity": true,
         "name": "Gold Ore",
         "level_required": 50,
         "base_interval": 5.1,
@@ -1442,6 +1603,7 @@
       },
       {
         "id": "mithril_ore",
+        "icon_activity": true,
         "name": "Ghoststeel Ore",
         "level_required": 55,
         "base_interval": 5.4,
@@ -1478,6 +1640,7 @@
       },
       {
         "id": "adamantite_ore",
+        "icon_activity": true,
         "name": "Skyiron Ore",
         "level_required": 70,
         "base_interval": 6.0,
@@ -1535,6 +1698,7 @@
       },
       {
         "id": "runite_ore",
+        "icon_activity": true,
         "name": "Starforge Ore",
         "level_required": 85,
         "base_interval": 6.6,
@@ -1549,6 +1713,12 @@
           {
             "item_id": "diamond",
             "chance": 0.05,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "pristine_starforge_ore",
+            "chance": 0.0075,
             "min_qty": 1,
             "max_qty": 1
           }
@@ -1571,6 +1741,7 @@
       },
       {
         "id": "dragonite_ore",
+        "icon_activity": true,
         "name": "Wyrmsteel Ore",
         "level_required": 95,
         "base_interval": 7.2,
@@ -1607,6 +1778,7 @@
       },
       {
         "id": "umbral_ore",
+        "icon_activity": true,
         "name": "Umbral Ore",
         "level_required": 105,
         "base_interval": 7.8,
@@ -1628,6 +1800,7 @@
       },
       {
         "id": "herald_ore",
+        "icon_activity": true,
         "name": "Herald Ore",
         "level_required": 115,
         "base_interval": 8.4,
@@ -1660,7 +1833,21 @@
           "dawn_prism_mineral": 1
         },
         "node_hp": 30,
-        "respawn_seconds": 15
+        "respawn_seconds": 15,
+        "secondary_outputs": [
+          {
+            "item_id": "aurora_dawn_prism",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "nightstar_prism",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 12,
@@ -1764,7 +1951,15 @@
         "input_items": {
           "honeycap_seed": 1
         },
-        "output_items": {}
+        "output_items": {},
+        "secondary_outputs": [
+          {
+            "item_id": "gilded_honeycap",
+            "chance": 0.15,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "plant_oak_sapling",
@@ -1980,7 +2175,15 @@
         "input_items": {
           "moon_lotus_seed": 1
         },
-        "output_items": {}
+        "output_items": {},
+        "secondary_outputs": [
+          {
+            "item_id": "eclipse_lotus",
+            "chance": 0.05,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "plant_starcorn",
@@ -2118,7 +2321,15 @@
           "emberbloom_seed": 1
         },
         "mastery_action_time": 1.0,
-        "icon_activity": true
+        "icon_activity": true,
+        "secondary_outputs": [
+          {
+            "item_id": "everflame_lotus",
+            "chance": 0.01,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "plant_dawn_orchid",
@@ -2132,7 +2343,15 @@
         "input_items": {
           "dawn_orchid_seed": 1
         },
-        "output_items": {}
+        "output_items": {},
+        "secondary_outputs": [
+          {
+            "item_id": "orchid_of_first_light",
+            "chance": 0.02,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 13,
@@ -3029,6 +3248,23 @@
         "fail_output_qty": 1
       },
       {
+        "id": "cook_glimmer_dace",
+        "name": "Pan-Seared Glimmer Dace",
+        "level_required": 16,
+        "base_interval": 4.5,
+        "base_xp": 36,
+        "success_chance": 0.87,
+        "input_items": {
+          "raw_glimmer_dace": 1
+        },
+        "output_items": {
+          "glimmer_dace": 1
+        },
+        "mastery_action_time": 4.5,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
         "id": "cook_trout",
         "name": "Speckled Trout",
         "level_required": 20,
@@ -3205,6 +3441,20 @@
         "fail_output_qty": 1
       },
       {
+        "id": "cook_blue_fen_lobster",
+        "name": "Blue Fen Lobster",
+        "level_required": 40,
+        "base_interval": 8.0,
+        "base_xp": 90,
+        "input_items": {
+          "raw_blue_fen_lobster": 1
+        },
+        "output_items": {
+          "lobster": 4
+        },
+        "mastery_action_time": 8.0
+      },
+      {
         "id": "cook_goldpetal_salmon",
         "name": "Goldpetal Salmon",
         "level_required": 42,
@@ -3358,6 +3608,23 @@
           "coral_bream": 1
         },
         "mastery_action_time": 6.8,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
+        "id": "cook_saffron_snapper",
+        "name": "Grilled Saffron Snapper",
+        "level_required": 57,
+        "base_interval": 8,
+        "base_xp": 133,
+        "success_chance": 0.85,
+        "input_items": {
+          "raw_saffron_snapper": 1
+        },
+        "output_items": {
+          "saffron_snapper": 1
+        },
+        "mastery_action_time": 8,
         "fail_output_item": "burnt_food",
         "fail_output_qty": 1
       },
@@ -3578,6 +3845,23 @@
         "fail_output_qty": 1
       },
       {
+        "id": "cook_rimefin_grayling",
+        "name": "Smoked Rimefin Grayling",
+        "level_required": 82,
+        "base_interval": 10.6,
+        "base_xp": 292,
+        "success_chance": 0.83,
+        "input_items": {
+          "raw_rimefin_grayling": 1
+        },
+        "output_items": {
+          "rimefin_grayling": 1
+        },
+        "mastery_action_time": 10.6,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
         "id": "cook_starcorn_chowder",
         "name": "Starcorn Chowder",
         "level_required": 84,
@@ -3682,6 +3966,37 @@
           "whale": 1
         },
         "mastery_action_time": 9.35,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
+        "id": "cook_pearlback_leviathan",
+        "name": "Pearlback Leviathan Steaks",
+        "level_required": 95,
+        "base_interval": 14.0,
+        "base_xp": 407,
+        "input_items": {
+          "raw_pearlback_leviathan": 1
+        },
+        "output_items": {
+          "whale": 8
+        },
+        "mastery_action_time": 14.0
+      },
+      {
+        "id": "cook_blackwater_tarpon",
+        "name": "Blackwater Tarpon Steak",
+        "level_required": 97,
+        "base_interval": 11.5,
+        "base_xp": 438,
+        "success_chance": 0.8,
+        "input_items": {
+          "raw_blackwater_tarpon": 1
+        },
+        "output_items": {
+          "blackwater_tarpon": 1
+        },
+        "mastery_action_time": 11.5,
         "fail_output_item": "burnt_food",
         "fail_output_qty": 1
       },
@@ -3794,6 +4109,40 @@
         "fail_output_qty": 1
       },
       {
+        "id": "cook_thunderjaw_gar",
+        "name": "Thunderjaw Gar Steak",
+        "level_required": 110,
+        "base_interval": 16,
+        "base_xp": 603,
+        "success_chance": 0.88,
+        "input_items": {
+          "raw_thunderjaw_gar": 1
+        },
+        "output_items": {
+          "thunderjaw_gar": 1
+        },
+        "mastery_action_time": 16,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
+        "id": "cook_moonveil_oarfish",
+        "name": "Roasted Moonveil Oarfish",
+        "level_required": 112,
+        "base_interval": 13.4,
+        "base_xp": 632,
+        "success_chance": 0.8,
+        "input_items": {
+          "raw_moonveil_oarfish": 1
+        },
+        "output_items": {
+          "moonveil_oarfish": 1
+        },
+        "mastery_action_time": 13.4,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
         "id": "cook_abyssal_eel",
         "name": "Abyssal Eel Roll",
         "level_required": 115,
@@ -3807,6 +4156,23 @@
           "abyssal_eel": 1
         },
         "mastery_action_time": 11.05,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
+        "id": "cook_abyssglass_coelacanth",
+        "name": "Abyssglass Coelacanth Fillet",
+        "level_required": 115,
+        "base_interval": 18,
+        "base_xp": 656,
+        "success_chance": 0.88,
+        "input_items": {
+          "raw_abyssglass_coelacanth": 1
+        },
+        "output_items": {
+          "abyssglass_coelacanth": 1
+        },
+        "mastery_action_time": 18,
         "fail_output_item": "burnt_food",
         "fail_output_qty": 1
       },
@@ -3843,6 +4209,23 @@
           "celestial_marlin": 1
         },
         "mastery_action_time": 11.9,
+        "fail_output_item": "burnt_food",
+        "fail_output_qty": 1
+      },
+      {
+        "id": "cook_legendary_crownfin",
+        "name": "Legendary Crownfin",
+        "level_required": 120,
+        "base_interval": 20,
+        "base_xp": 747,
+        "success_chance": 0.9,
+        "input_items": {
+          "raw_legendary_crownfin": 1
+        },
+        "output_items": {
+          "legendary_crownfin": 1
+        },
+        "mastery_action_time": 20,
         "fail_output_item": "burnt_food",
         "fail_output_qty": 1
       },
@@ -4277,6 +4660,20 @@
             "max_qty": 3
           }
         ]
+      },
+      {
+        "id": "smelt_rich_iron",
+        "name": "Smelt Rich Iron",
+        "level_required": 15,
+        "base_interval": 4.0,
+        "base_xp": 8,
+        "input_items": {
+          "rich_iron_ore": 1
+        },
+        "output_items": {
+          "iron_bar": 4
+        },
+        "mastery_action_time": 4.0
       },
       {
         "id": "smith_steel_helmet",
@@ -5026,6 +5423,20 @@
           "runite_arrowtips": 15
         },
         "mastery_action_time": 1.7
+      },
+      {
+        "id": "smelt_pristine_starforge",
+        "name": "Smelt Pristine Starforge",
+        "level_required": 85,
+        "base_interval": 4.5,
+        "base_xp": 42,
+        "input_items": {
+          "pristine_starforge_ore": 1
+        },
+        "output_items": {
+          "runite_bar": 8
+        },
+        "mastery_action_time": 4.5
       },
       {
         "id": "smelt_dragonite_bar",
@@ -6179,6 +6590,20 @@
         }
       },
       {
+        "id": "mill_figured_silverleaf",
+        "name": "Mill Figured Silverleaf",
+        "level_required": 25,
+        "base_interval": 3.0,
+        "base_xp": 20,
+        "input_items": {
+          "figured_silverleaf_log": 1
+        },
+        "output_items": {
+          "willow_log": 4
+        },
+        "mastery_action_time": 3.0
+      },
+      {
         "id": "fletch_steel_arrow",
         "name": "Steel Arrow",
         "level_required": 30,
@@ -6401,6 +6826,20 @@
           "runite_arrow": 1
         },
         "mastery_action_time": 1.3
+      },
+      {
+        "id": "mill_witchpine_heartwood",
+        "name": "Mill Witchpine Heartwood",
+        "level_required": 75,
+        "base_interval": 3.0,
+        "base_xp": 60,
+        "input_items": {
+          "witchpine_heartwood": 1
+        },
+        "output_items": {
+          "magic_log": 8
+        },
+        "mastery_action_time": 3.0
       },
       {
         "id": "fletch_magic_longbow",
@@ -6821,19 +7260,18 @@
         "mastery_action_time": 1.65
       },
       {
-        "id": "craft_topaz_amulet",
-        "name": "Topaz Amulet",
-        "level_required": 55,
-        "base_interval": 1.65,
-        "base_xp": 15,
+        "id": "process_gilded_honeycap",
+        "name": "Process Gilded Honeycap",
+        "level_required": 12,
+        "base_interval": 4,
+        "base_xp": 12,
+        "mastery_action_time": 4,
         "input_items": {
-          "gold_bar": 1,
-          "topaz": 1
+          "gilded_honeycap": 1
         },
         "output_items": {
-          "topaz_amulet": 1
-        },
-        "mastery_action_time": 1.65
+          "honeycap": 4
+        }
       },
       {
         "id": "craft_sapphire_ring",
@@ -6849,6 +7287,62 @@
           "sapphire_ring": 1
         },
         "mastery_action_time": 1.65
+      },
+      {
+        "id": "process_foxmark_seal",
+        "name": "Process Foxmark Seal",
+        "level_required": 22,
+        "base_interval": 10.3,
+        "base_xp": 22,
+        "mastery_action_time": 10.3,
+        "input_items": {
+          "foxmark_seal": 1
+        },
+        "output_items": {
+          "finders_fee": 4
+        }
+      },
+      {
+        "id": "process_silken_fleece",
+        "name": "Process Silken Fleece",
+        "level_required": 22,
+        "base_interval": 4,
+        "base_xp": 22,
+        "mastery_action_time": 4,
+        "input_items": {
+          "silken_fleece": 1
+        },
+        "output_items": {
+          "ranch_wool": 4
+        }
+      },
+      {
+        "id": "process_amber_vortex",
+        "name": "Process Amber Vortex",
+        "level_required": 22,
+        "base_interval": 4,
+        "base_xp": 22,
+        "mastery_action_time": 4,
+        "input_items": {
+          "amber_vortex": 1
+        },
+        "output_items": {
+          "aether_amber_fault": 4
+        }
+      },
+      {
+        "id": "process_sunberry_sprig",
+        "name": "Process Sunberry Sprig",
+        "level_required": 25,
+        "base_interval": 4,
+        "base_xp": 25,
+        "mastery_action_time": 4,
+        "input_items": {
+          "sunberry_sprig": 1
+        },
+        "output_items": {
+          "copper_mint": 4
+        }
       },
       {
         "id": "work_ranch_wool",
@@ -6895,6 +7389,20 @@
         "mastery_action_time": 1.7
       },
       {
+        "id": "process_filigree_emerald",
+        "name": "Process Filigree Emerald",
+        "level_required": 27,
+        "base_interval": 8,
+        "base_xp": 37,
+        "mastery_action_time": 8,
+        "input_items": {
+          "filigree_emerald": 1
+        },
+        "output_items": {
+          "emerald": 4
+        }
+      },
+      {
         "id": "craft_emerald_ring",
         "name": "Emerald Ring",
         "level_required": 27,
@@ -6908,6 +7416,20 @@
           "emerald_ring": 1
         },
         "mastery_action_time": 1.65
+      },
+      {
+        "id": "process_red_ribbon_chart",
+        "name": "Process Red Ribbon Chart",
+        "level_required": 30,
+        "base_interval": 4,
+        "base_xp": 30,
+        "mastery_action_time": 4,
+        "input_items": {
+          "red_ribbon_chart": 1
+        },
+        "output_items": {
+          "scribe_paper": 4
+        }
       },
       {
         "id": "craft_apprentice_hat",
@@ -6988,6 +7510,34 @@
           "apprentice_boots": 1
         },
         "mastery_action_time": 1.7
+      },
+      {
+        "id": "process_argent_crescent",
+        "name": "Process Argent Crescent",
+        "level_required": 32,
+        "base_interval": 4,
+        "base_xp": 32,
+        "mastery_action_time": 4,
+        "input_items": {
+          "argent_crescent": 1
+        },
+        "output_items": {
+          "argent_essence": 4
+        }
+      },
+      {
+        "id": "process_amber_scarab",
+        "name": "Process Amber Scarab",
+        "level_required": 32,
+        "base_interval": 12.0,
+        "base_xp": 32,
+        "mastery_action_time": 12.0,
+        "input_items": {
+          "amber_scarab": 1
+        },
+        "output_items": {
+          "artefact_uncommon": 4
+        }
       },
       {
         "id": "craft_ruby_ring",
@@ -7088,21 +7638,6 @@
           "green_dhide_boots": 1
         },
         "mastery_action_time": 1.65
-      },
-      {
-        "id": "set_topaz_ring",
-        "name": "Topaz Ring",
-        "level_required": 55,
-        "base_interval": 1.9,
-        "base_xp": 47,
-        "input_items": {
-          "topaz": 1,
-          "gold_bar": 1
-        },
-        "output_items": {
-          "topaz_ring": 1
-        },
-        "mastery_action_time": 1.9
       },
       {
         "id": "craft_diamond_ring",
@@ -7249,6 +7784,36 @@
         "mastery_action_time": 1.65
       },
       {
+        "id": "craft_topaz_amulet",
+        "name": "Topaz Amulet",
+        "level_required": 55,
+        "base_interval": 1.65,
+        "base_xp": 15,
+        "input_items": {
+          "gold_bar": 1,
+          "topaz": 1
+        },
+        "output_items": {
+          "topaz_amulet": 1
+        },
+        "mastery_action_time": 1.65
+      },
+      {
+        "id": "set_topaz_ring",
+        "name": "Topaz Ring",
+        "level_required": 55,
+        "base_interval": 1.9,
+        "base_xp": 47,
+        "input_items": {
+          "topaz": 1,
+          "gold_bar": 1
+        },
+        "output_items": {
+          "topaz_ring": 1
+        },
+        "mastery_action_time": 1.9
+      },
+      {
         "id": "work_ranch_antler",
         "name": "Ranch Antler Fittings",
         "level_required": 55,
@@ -7277,6 +7842,20 @@
         },
         "mastery_action_time": 1.9,
         "icon_activity": true
+      },
+      {
+        "id": "process_amethyst_antlers",
+        "name": "Process Amethyst Antlers",
+        "level_required": 55,
+        "base_interval": 6,
+        "base_xp": 92,
+        "mastery_action_time": 6,
+        "input_items": {
+          "amethyst_antlers": 1
+        },
+        "output_items": {
+          "ranch_antler": 8
+        }
       },
       {
         "id": "craft_red_dhide_body",
@@ -7488,6 +8067,20 @@
         "mastery_action_time": 1.65
       },
       {
+        "id": "process_stormswift_feather",
+        "name": "Process Stormswift Feather",
+        "level_required": 65,
+        "base_interval": 6,
+        "base_xp": 85,
+        "mastery_action_time": 6,
+        "input_items": {
+          "stormswift_feather": 1
+        },
+        "output_items": {
+          "ranch_plume": 8
+        }
+      },
+      {
         "id": "craft_black_dhide_body",
         "name": "Blighted Wyrmhide Body",
         "level_required": 70,
@@ -7589,6 +8182,20 @@
         "mastery_action_time": 1.65
       },
       {
+        "id": "process_eclipse_lotus",
+        "name": "Process Eclipse Lotus",
+        "level_required": 72,
+        "base_interval": 6,
+        "base_xp": 72,
+        "mastery_action_time": 6,
+        "input_items": {
+          "eclipse_lotus": 1
+        },
+        "output_items": {
+          "moon_lotus": 8
+        }
+      },
+      {
         "id": "fit_clockwork_frame",
         "name": "Clockwork Fitting",
         "level_required": 80,
@@ -7633,6 +8240,20 @@
         "mastery_action_time": 1.65
       },
       {
+        "id": "process_stormglass_cipher_wheel",
+        "name": "Process Stormglass Cipher Wheel",
+        "level_required": 82,
+        "base_interval": 6,
+        "base_xp": 82,
+        "mastery_action_time": 6,
+        "input_items": {
+          "stormglass_cipher_wheel": 1
+        },
+        "output_items": {
+          "restored_label": 8
+        }
+      },
+      {
         "id": "craft_reinforced_dhide_body",
         "name": "Reinforced Wyrmhide Body",
         "level_required": 85,
@@ -7660,6 +8281,62 @@
         },
         "mastery_action_time": 1.9,
         "icon_activity": true
+      },
+      {
+        "id": "process_tempest_compass",
+        "name": "Process Tempest Compass",
+        "level_required": 85,
+        "base_interval": 6,
+        "base_xp": 85,
+        "mastery_action_time": 6,
+        "input_items": {
+          "tempest_compass": 1
+        },
+        "output_items": {
+          "scribe_celestial_ink": 8
+        }
+      },
+      {
+        "id": "process_nightveil_crescent",
+        "name": "Process Nightveil Crescent",
+        "level_required": 85,
+        "base_interval": 6,
+        "base_xp": 85,
+        "mastery_action_time": 6,
+        "input_items": {
+          "nightveil_crescent": 1
+        },
+        "output_items": {
+          "aether_nightveil_breach": 8
+        }
+      },
+      {
+        "id": "process_celestial_dragon_horn",
+        "name": "Process Celestial Dragon Horn",
+        "level_required": 85,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "celestial_dragon_horn": 1
+        },
+        "output_items": {
+          "ranch_star_scale": 32
+        }
+      },
+      {
+        "id": "process_emberheart_geode",
+        "name": "Process Emberheart Geode",
+        "level_required": 88,
+        "base_interval": 6,
+        "base_xp": 88,
+        "mastery_action_time": 6,
+        "input_items": {
+          "emberheart_geode": 1
+        },
+        "output_items": {
+          "ember_essence": 8
+        }
       },
       {
         "id": "craft_archmage_hat",
@@ -7755,6 +8432,34 @@
           "archmage_boots": 1
         },
         "mastery_action_time": 1.7
+      },
+      {
+        "id": "process_crownfire_diamond",
+        "name": "Process Crownfire Diamond",
+        "level_required": 90,
+        "base_interval": 6,
+        "base_xp": 90,
+        "mastery_action_time": 6,
+        "input_items": {
+          "crownfire_diamond": 1
+        },
+        "output_items": {
+          "diamond": 8
+        }
+      },
+      {
+        "id": "process_obsidian_death_mask",
+        "name": "Process Obsidian Death Mask",
+        "level_required": 92,
+        "base_interval": 9.2,
+        "base_xp": 92,
+        "mastery_action_time": 9.2,
+        "input_items": {
+          "obsidian_death_mask": 1
+        },
+        "output_items": {
+          "artefact_rare": 8
+        }
       },
       {
         "id": "craft_reinforced_dhide_chaps",
@@ -7862,6 +8567,113 @@
           "herald_mantle": 1
         },
         "mastery_action_time": 1.65
+      },
+      {
+        "id": "process_crownstone_heart",
+        "name": "Process Crownstone Heart",
+        "level_required": 110,
+        "base_interval": 10,
+        "base_xp": 110,
+        "mastery_action_time": 10,
+        "input_items": {
+          "crownstone_heart": 1
+        },
+        "output_items": {
+          "crown_essence": 16
+        }
+      },
+      {
+        "id": "process_compass_of_silence",
+        "name": "Process Compass of Silence",
+        "level_required": 110,
+        "base_interval": 10,
+        "base_xp": 110,
+        "mastery_action_time": 10,
+        "input_items": {
+          "compass_of_silence": 1
+        },
+        "output_items": {
+          "scribe_celestial_ink": 16
+        }
+      },
+      {
+        "id": "process_silent_sky_astrolabe",
+        "name": "Process Silent Sky Astrolabe",
+        "level_required": 110,
+        "base_interval": 12,
+        "base_xp": 110,
+        "mastery_action_time": 12,
+        "input_items": {
+          "silent_sky_astrolabe": 1
+        },
+        "output_items": {
+          "scribe_celestial_ink": 32
+        }
+      },
+      {
+        "id": "bind_find_phoenix_striders",
+        "name": "Phoenix Striders",
+        "level_required": 110,
+        "description": "A silent compass guides every swift step.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "phoenix_flight_feather": 1,
+          "compass_of_silence": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "phoenix_striders": 1
+        }
+      },
+      {
+        "id": "refine_fallen_sunheart",
+        "name": "Sunheart Fletching",
+        "level_required": 110,
+        "base_interval": 12,
+        "base_xp": 500,
+        "mastery_action_time": 12,
+        "input_items": {
+          "fallen_sunheart": 1
+        },
+        "output_items": {
+          "herald_arrow": 120
+        }
+      },
+      {
+        "id": "bind_find_sunmane_helm",
+        "name": "Sunmane Helm",
+        "level_required": 112,
+        "description": "The Herald’s lion watches over the last coronation.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "heralds_lion_signet": 1,
+          "last_coronation_decree": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "sunmane_helm": 1
+        }
+      },
+      {
+        "id": "bind_find_dawnbloom_grips",
+        "name": "Dawnbloom Grips",
+        "level_required": 113,
+        "description": "Orchid roots bind flexible strips of dawnbloom wood.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "sunring_dawnbloom_log": 1,
+          "orchid_of_first_light": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "dawnbloom_grips": 1
+        }
       },
       {
         "id": "craft_herald_boots",
@@ -7975,6 +8787,901 @@
         "output_items": {
           "siege_sigil": 1
         }
+      },
+      {
+        "id": "process_heralds_lion_signet",
+        "name": "Process Herald’s Lion Signet",
+        "level_required": 115,
+        "base_interval": 10,
+        "base_xp": 115,
+        "mastery_action_time": 10,
+        "input_items": {
+          "heralds_lion_signet": 1
+        },
+        "output_items": {
+          "herald_bar": 16
+        }
+      },
+      {
+        "id": "process_phoenix_flight_feather",
+        "name": "Process Phoenix Flight Feather",
+        "level_required": 115,
+        "base_interval": 10,
+        "base_xp": 115,
+        "mastery_action_time": 10,
+        "input_items": {
+          "phoenix_flight_feather": 1
+        },
+        "output_items": {
+          "ranch_plume": 16
+        }
+      },
+      {
+        "id": "process_firstroot_heartwood",
+        "name": "Process Firstroot Heartwood",
+        "level_required": 115,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "firstroot_heartwood": 1
+        },
+        "output_items": {
+          "sunheart_log": 32
+        }
+      },
+      {
+        "id": "process_everflame_lotus",
+        "name": "Process Everflame Lotus",
+        "level_required": 115,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "everflame_lotus": 1
+        },
+        "output_items": {
+          "emberbloom": 32
+        }
+      },
+      {
+        "id": "process_ivory_fox_mask",
+        "name": "Process Ivory Fox Mask",
+        "level_required": 115,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "ivory_fox_mask": 1
+        },
+        "output_items": {
+          "herald_bar": 32
+        }
+      },
+      {
+        "id": "process_sandal_of_the_first_wind",
+        "name": "Process Sandal of the First Wind",
+        "level_required": 115,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "sandal_of_the_first_wind": 1
+        },
+        "output_items": {
+          "ranch_plume": 32
+        }
+      },
+      {
+        "id": "process_heraldspire_crystal",
+        "name": "Process Heraldspire Crystal",
+        "level_required": 115,
+        "base_interval": 12,
+        "base_xp": 115,
+        "mastery_action_time": 12,
+        "input_items": {
+          "heraldspire_crystal": 1
+        },
+        "output_items": {
+          "herald_essence": 32
+        }
+      },
+      {
+        "id": "bind_find_aurora_scalemail",
+        "name": "Aurora Scalemail",
+        "level_required": 115,
+        "description": "Dawn prisms scatter light across overlapping drake scales.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "aurora_dawn_prism": 1,
+          "aurora_drake_scale": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "aurora_scalemail": 1
+        }
+      },
+      {
+        "id": "bind_find_deepcurrent_band",
+        "name": "Deepcurrent Band",
+        "level_required": 115,
+        "description": "Three legendary catches lend their scales to this band.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "raw_thunderjaw_gar": 1,
+          "raw_abyssglass_coelacanth": 1,
+          "raw_legendary_crownfin": 1,
+          "herald_bar": 2
+        },
+        "output_items": {
+          "deepcurrent_band": 1
+        }
+      },
+      {
+        "id": "bind_find_aurora_platelegs",
+        "name": "Aurora Platelegs",
+        "level_required": 115,
+        "description": "Overlapping drake scales flex around knees braced with crownstone.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "aurora_drake_scale": 1,
+          "crownstone_heart": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "aurora_platelegs": 1
+        }
+      },
+      {
+        "id": "refine_umbra_pearl",
+        "name": "Distil Umbra Ink",
+        "level_required": 115,
+        "base_interval": 25,
+        "base_xp": 600,
+        "mastery_action_time": 25,
+        "input_items": {
+          "umbra_pearl": 1
+        },
+        "output_items": {
+          "umbral_rune": 100
+        }
+      },
+      {
+        "id": "bind_find_sunwing_amulet",
+        "name": "Sunwing Amulet",
+        "level_required": 116,
+        "description": "A crownstone scarab cradles the Worldheart.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "sunwing_scarab": 1,
+          "worldheart_orb": 1,
+          "crownstone_heart": 1,
+          "herald_bar": 2
+        },
+        "output_items": {
+          "sunwing_amulet": 1
+        }
+      },
+      {
+        "id": "bind_find_sunflight_cape",
+        "name": "Sunflight Cape",
+        "level_required": 116,
+        "description": "A sunwing scarab fastens this cape of phoenix plumage.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "phoenix_flight_feather": 1,
+          "sunwing_scarab": 1,
+          "herald_bar": 2
+        },
+        "output_items": {
+          "sunflight_cape": 1
+        }
+      },
+      {
+        "id": "process_sunring_dawnbloom_log",
+        "name": "Process Sunring Dawnbloom Log",
+        "level_required": 118,
+        "base_interval": 10,
+        "base_xp": 118,
+        "mastery_action_time": 10,
+        "input_items": {
+          "sunring_dawnbloom_log": 1
+        },
+        "output_items": {
+          "dawnbloom_log": 16
+        }
+      },
+      {
+        "id": "process_aurora_dawn_prism",
+        "name": "Process Aurora Dawn Prism",
+        "level_required": 118,
+        "base_interval": 10,
+        "base_xp": 118,
+        "mastery_action_time": 10,
+        "input_items": {
+          "aurora_dawn_prism": 1
+        },
+        "output_items": {
+          "dawn_prism_mineral": 16
+        }
+      },
+      {
+        "id": "process_orchid_of_first_light",
+        "name": "Process Orchid of First Light",
+        "level_required": 118,
+        "base_interval": 10,
+        "base_xp": 118,
+        "mastery_action_time": 10,
+        "input_items": {
+          "orchid_of_first_light": 1
+        },
+        "output_items": {
+          "dawn_orchid": 16
+        }
+      },
+      {
+        "id": "process_sunwing_scarab",
+        "name": "Process Sunwing Scarab",
+        "level_required": 118,
+        "base_interval": 20.5,
+        "base_xp": 118,
+        "mastery_action_time": 20.5,
+        "input_items": {
+          "sunwing_scarab": 1
+        },
+        "output_items": {
+          "artefact_unique": 16
+        }
+      },
+      {
+        "id": "process_last_coronation_decree",
+        "name": "Process Last Coronation Decree",
+        "level_required": 118,
+        "base_interval": 11.8,
+        "base_xp": 118,
+        "mastery_action_time": 11.8,
+        "input_items": {
+          "last_coronation_decree": 1
+        },
+        "output_items": {
+          "herald_case": 16
+        }
+      },
+      {
+        "id": "process_aurora_drake_scale",
+        "name": "Process Aurora Drake Scale",
+        "level_required": 118,
+        "base_interval": 10,
+        "base_xp": 118,
+        "mastery_action_time": 10,
+        "input_items": {
+          "aurora_drake_scale": 1
+        },
+        "output_items": {
+          "ranch_star_scale": 16
+        }
+      },
+      {
+        "id": "process_nightstar_prism",
+        "name": "Process Nightstar Prism",
+        "level_required": 118,
+        "base_interval": 12,
+        "base_xp": 118,
+        "mastery_action_time": 12,
+        "input_items": {
+          "nightstar_prism": 1
+        },
+        "output_items": {
+          "dawn_prism_mineral": 32
+        }
+      },
+      {
+        "id": "process_jade_chalice_of_dawn",
+        "name": "Process Jade Chalice of Dawn",
+        "level_required": 118,
+        "base_interval": 20.5,
+        "base_xp": 118,
+        "mastery_action_time": 20.5,
+        "input_items": {
+          "jade_chalice_of_dawn": 1
+        },
+        "output_items": {
+          "artefact_unique": 32
+        }
+      },
+      {
+        "id": "process_key_of_the_last_regent",
+        "name": "Process Key of the Last Regent",
+        "level_required": 118,
+        "base_interval": 12,
+        "base_xp": 118,
+        "mastery_action_time": 12,
+        "input_items": {
+          "key_of_the_last_regent": 1
+        },
+        "output_items": {
+          "herald_case": 32
+        }
+      },
+      {
+        "id": "bind_find_first_wind_sandals",
+        "name": "First Wind Sandals",
+        "level_required": 118,
+        "description": "The astrolabe turns with the wind beneath your feet.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "sandal_of_the_first_wind": 1,
+          "silent_sky_astrolabe": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "first_wind_sandals": 1
+        }
+      },
+      {
+        "id": "forge_find_sunmane_edge",
+        "name": "Sunmane Edge",
+        "description": "Solar Verdict · 20% chance to deal 1.65× damage. Burns for 6 seconds.",
+        "level_required": 118,
+        "base_interval": 30,
+        "base_xp": 1450,
+        "mastery_action_time": 30,
+        "input_items": {
+          "heralds_lion_signet": 1,
+          "crownstone_heart": 1,
+          "last_coronation_decree": 1,
+          "raw_thunderjaw_gar": 1,
+          "herald_bar": 6
+        },
+        "output_items": {
+          "sunmane_edge": 1
+        }
+      },
+      {
+        "id": "forge_find_phoenix_arc",
+        "name": "Phoenix Arc",
+        "description": "Dawnflight · 22% chance to deal 1.7× damage. Bypasses accuracy.",
+        "level_required": 118,
+        "base_interval": 30,
+        "base_xp": 1450,
+        "mastery_action_time": 30,
+        "input_items": {
+          "sunring_dawnbloom_log": 1,
+          "phoenix_flight_feather": 1,
+          "compass_of_silence": 1,
+          "aurora_drake_scale": 1,
+          "herald_bar": 6
+        },
+        "output_items": {
+          "phoenix_arc": 1
+        }
+      },
+      {
+        "id": "forge_find_dawn_orchid_staff",
+        "name": "Dawn Orchid Staff",
+        "description": "Verdant Pulse · 24% chance to deal 1.45× damage. Restores 35% of the strike as health. An active woven spell replaces this special.",
+        "level_required": 118,
+        "base_interval": 30,
+        "base_xp": 1450,
+        "mastery_action_time": 30,
+        "input_items": {
+          "aurora_dawn_prism": 1,
+          "orchid_of_first_light": 1,
+          "worldheart_orb": 1,
+          "sunwing_scarab": 1,
+          "herald_bar": 6
+        },
+        "output_items": {
+          "dawn_orchid_staff": 1
+        }
+      },
+      {
+        "id": "bind_find_lionheart_shield",
+        "name": "Lionheart Shield",
+        "level_required": 118,
+        "description": "The Herald’s lion guards a dawnbloom core studded with dawn prisms.",
+        "base_interval": 20,
+        "base_xp": 900,
+        "mastery_action_time": 20,
+        "input_items": {
+          "heralds_lion_signet": 1,
+          "aurora_dawn_prism": 1,
+          "sunring_dawnbloom_log": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "lionheart_shield": 1
+        }
+      },
+      {
+        "id": "bind_find_regent_of_masks",
+        "name": "Regent of Masks",
+        "level_required": 119,
+        "description": "The Regent’s key locks this ivory mask into place.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "ivory_fox_mask": 1,
+          "key_of_the_last_regent": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "regent_of_masks": 1
+        }
+      },
+      {
+        "id": "bind_find_everflame_gauntlets",
+        "name": "Everflame Gauntlets",
+        "level_required": 119,
+        "description": "An undying lotus blooms from the living heartwood.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "firstroot_heartwood": 1,
+          "everflame_lotus": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "everflame_gauntlets": 1
+        }
+      },
+      {
+        "id": "bind_find_nightstar_platelegs",
+        "name": "Nightstar Platelegs",
+        "level_required": 119,
+        "description": "Nightstar crystals spread the force of a blow across the layered plates.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "nightstar_prism": 1,
+          "heraldspire_crystal": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "nightstar_platelegs": 1
+        }
+      },
+      {
+        "id": "bind_find_astral_tide_cape",
+        "name": "Astral Tide Cape",
+        "level_required": 119,
+        "description": "Crownfin scales trace the constellations of the Silent Sky Astrolabe.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "silent_sky_astrolabe": 1,
+          "sovereign_crownfin": 1,
+          "herald_bar": 4
+        },
+        "output_items": {
+          "astral_tide_cape": 1
+        }
+      },
+      {
+        "id": "process_worldheart_orb",
+        "name": "Process Worldheart Orb",
+        "level_required": 120,
+        "base_interval": 10,
+        "base_xp": 120,
+        "mastery_action_time": 10,
+        "input_items": {
+          "worldheart_orb": 1
+        },
+        "output_items": {
+          "aether_worldheart_rupture": 16
+        }
+      },
+      {
+        "id": "process_shard_of_the_first_gate",
+        "name": "Process Shard of the First Gate",
+        "level_required": 120,
+        "base_interval": 12,
+        "base_xp": 120,
+        "mastery_action_time": 12,
+        "input_items": {
+          "shard_of_the_first_gate": 1
+        },
+        "output_items": {
+          "aether_worldheart_rupture": 32
+        }
+      },
+      {
+        "id": "process_sovereign_crownfin",
+        "name": "Process Sovereign Crownfin",
+        "level_required": 120,
+        "base_interval": 12,
+        "base_xp": 120,
+        "mastery_action_time": 12,
+        "input_items": {
+          "sovereign_crownfin": 1
+        },
+        "output_items": {
+          "raw_legendary_crownfin": 32
+        }
+      },
+      {
+        "id": "bind_find_nightstar_carapace",
+        "name": "Nightstar Carapace",
+        "level_required": 120,
+        "description": "A nightstar refracts through plates of celestial horn.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "nightstar_prism": 1,
+          "celestial_dragon_horn": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "nightstar_carapace": 1
+        }
+      },
+      {
+        "id": "bind_find_gatekeeper_pendant",
+        "name": "Gatekeeper Pendant",
+        "level_required": 120,
+        "description": "The chalice’s carved jade holds a sliver of the First Gate.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "jade_chalice_of_dawn": 1,
+          "shard_of_the_first_gate": 1,
+          "herald_bar": 2
+        },
+        "output_items": {
+          "gatekeeper_pendant": 1
+        }
+      },
+      {
+        "id": "bind_find_sovereign_tide_ring",
+        "name": "Sovereign Tide Ring",
+        "level_required": 120,
+        "description": "A Crownfin curls around a pearl cut from Heraldspire crystal.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "sovereign_crownfin": 1,
+          "heraldspire_crystal": 1,
+          "herald_bar": 2
+        },
+        "output_items": {
+          "sovereign_tide_ring": 1
+        }
+      },
+      {
+        "id": "forge_find_nightstar_sunderer",
+        "name": "Nightstar Sunderer",
+        "description": "Starfall Rupture · 18% chance to deal 2.05× damage. Stuns for 1.5 seconds.",
+        "level_required": 120,
+        "base_interval": 40,
+        "base_xp": 2000,
+        "mastery_action_time": 40,
+        "input_items": {
+          "nightstar_prism": 1,
+          "heraldspire_crystal": 1,
+          "key_of_the_last_regent": 1,
+          "ivory_fox_mask": 1,
+          "herald_bar": 12
+        },
+        "output_items": {
+          "nightstar_sunderer": 1
+        }
+      },
+      {
+        "id": "forge_find_wyrmwind_bow",
+        "name": "Wyrmwind Bow",
+        "description": "Winter Gale · 25% chance to deal 1.8× damage. Bypasses accuracy and slows for 5 seconds.",
+        "level_required": 120,
+        "base_interval": 40,
+        "base_xp": 2000,
+        "mastery_action_time": 40,
+        "input_items": {
+          "firstroot_heartwood": 1,
+          "celestial_dragon_horn": 1,
+          "sandal_of_the_first_wind": 1,
+          "sovereign_crownfin": 1,
+          "herald_bar": 12
+        },
+        "output_items": {
+          "wyrmwind_bow": 1
+        }
+      },
+      {
+        "id": "forge_find_first_gate_scepter",
+        "name": "First Gate Scepter",
+        "description": "Event Horizon · 20% chance to deal 2.15× damage. Bypasses accuracy and restores 25% of the strike as health. An active woven spell replaces this special.",
+        "level_required": 120,
+        "base_interval": 40,
+        "base_xp": 2000,
+        "mastery_action_time": 40,
+        "input_items": {
+          "everflame_lotus": 1,
+          "jade_chalice_of_dawn": 1,
+          "silent_sky_astrolabe": 1,
+          "shard_of_the_first_gate": 1,
+          "herald_bar": 12
+        },
+        "output_items": {
+          "first_gate_scepter": 1
+        }
+      },
+      {
+        "id": "bind_find_jade_wyrm_shield",
+        "name": "Jade Wyrm Shield",
+        "level_required": 120,
+        "description": "A dragon carved from celestial horn encircles a fragment of the First Gate.",
+        "base_interval": 30,
+        "base_xp": 1500,
+        "mastery_action_time": 30,
+        "input_items": {
+          "jade_chalice_of_dawn": 1,
+          "celestial_dragon_horn": 1,
+          "shard_of_the_first_gate": 1,
+          "herald_bar": 8
+        },
+        "output_items": {
+          "jade_wyrm_shield": 1
+        }
+      },
+      {
+        "id": "refine_worldscale",
+        "name": "Temper Worldscale",
+        "level_required": 120,
+        "base_interval": 12,
+        "base_xp": 700,
+        "mastery_action_time": 12,
+        "input_items": {
+          "worldscale": 1
+        },
+        "output_items": {
+          "potion_dr_3": 4
+        }
+      },
+      {
+        "id": "ascend_starcrest_helm",
+        "name": "Ascend Starcrest Helm",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "regent_of_masks",
+        "input_items": {
+          "regent_of_masks": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_helm": 1
+        },
+        "description": "Consumes one banked Regent of Masks and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_starcrest_cuirass",
+        "name": "Ascend Starcrest Cuirass",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "nightstar_carapace",
+        "input_items": {
+          "nightstar_carapace": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_cuirass": 1
+        },
+        "description": "Consumes one banked Nightstar Carapace and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_starcrest_greaves",
+        "name": "Ascend Starcrest Greaves",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "first_wind_sandals",
+        "input_items": {
+          "first_wind_sandals": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_greaves": 1
+        },
+        "description": "Consumes one banked First Wind Sandals and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_starcrest_gauntlets",
+        "name": "Ascend Starcrest Gauntlets",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "everflame_gauntlets",
+        "input_items": {
+          "everflame_gauntlets": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_gauntlets": 1
+        },
+        "description": "Consumes one banked Everflame Gauntlets and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_heart_of_ascension",
+        "name": "Ascend Heart of Ascension",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "gatekeeper_pendant",
+        "input_items": {
+          "gatekeeper_pendant": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "heart_of_ascension": 1
+        },
+        "description": "Consumes one banked Gatekeeper Pendant and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_crownfire_ring",
+        "name": "Ascend Crownfire Ring",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "sovereign_tide_ring",
+        "input_items": {
+          "sovereign_tide_ring": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "crownfire_ring": 1
+        },
+        "description": "Consumes one banked Sovereign Tide Ring and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_solstice_greatblade",
+        "name": "Ascend Solstice Greatblade",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "nightstar_sunderer",
+        "input_items": {
+          "nightstar_sunderer": 1,
+          "fallen_sunheart": 5,
+          "umbra_pearl": 5,
+          "worldscale": 5
+        },
+        "output_items": {
+          "solstice_greatblade": 1
+        },
+        "description": "Consumes one banked Nightstar Sunderer and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_dawnbreak_bow",
+        "name": "Ascend Dawnbreak Bow",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "wyrmwind_bow",
+        "input_items": {
+          "wyrmwind_bow": 1,
+          "fallen_sunheart": 5,
+          "umbra_pearl": 5,
+          "worldscale": 5
+        },
+        "output_items": {
+          "dawnbreak_bow": 1
+        },
+        "description": "Consumes one banked Wyrmwind Bow and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_scepter_of_infinity",
+        "name": "Ascend Scepter of Infinity",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "first_gate_scepter",
+        "input_items": {
+          "first_gate_scepter": 1,
+          "fallen_sunheart": 5,
+          "umbra_pearl": 5,
+          "worldscale": 5
+        },
+        "output_items": {
+          "scepter_of_infinity": 1
+        },
+        "description": "Consumes one banked First Gate Scepter and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_starcrest_platelegs",
+        "name": "Ascend Starcrest Platelegs",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "nightstar_platelegs",
+        "input_items": {
+          "nightstar_platelegs": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_platelegs": 1
+        },
+        "description": "Consumes one banked Nightstar Platelegs and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_mantle_of_the_zenith",
+        "name": "Ascend Mantle of the Zenith",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "astral_tide_cape",
+        "input_items": {
+          "astral_tide_cape": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "mantle_of_the_zenith": 1
+        },
+        "description": "Consumes one banked Astral Tide Cape and all listed materials. Keeps quality and affix. Always yields one Mythic item."
+      },
+      {
+        "id": "ascend_starcrest_aegis",
+        "name": "Ascend Starcrest Aegis",
+        "level_required": 120,
+        "base_interval": 30,
+        "base_xp": 1200,
+        "mastery_action_time": 30,
+        "upgrade_from": "jade_wyrm_shield",
+        "input_items": {
+          "jade_wyrm_shield": 1,
+          "fallen_sunheart": 3,
+          "umbra_pearl": 3,
+          "worldscale": 3
+        },
+        "output_items": {
+          "starcrest_aegis": 1
+        },
+        "description": "Consumes one banked Jade Wyrm Shield and all listed materials. Keeps quality and affix. Always yields one Mythic item."
       }
     ],
     "mastery_unlocks": {
@@ -12987,7 +14694,15 @@
         ],
         "mastery_action_time": 3.2,
         "icon_activity": true,
-        "description": "Lift cut stones and finished jewellery from a skilled artisan."
+        "description": "Lift cut stones and finished jewellery from a skilled artisan.",
+        "secondary_outputs": [
+          {
+            "item_id": "filigree_emerald",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "lumberjack",
@@ -14022,7 +15737,15 @@
         ],
         "mastery_action_time": 4.1,
         "icon_activity": true,
-        "description": "Rob a watchful royal official for goldwork, gems and precious metal."
+        "description": "Rob a watchful royal official for goldwork, gems and precious metal.",
+        "secondary_outputs": [
+          {
+            "item_id": "crownfire_diamond",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "king",
@@ -14401,6 +16124,18 @@
             "chance": 0.02,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "heralds_lion_signet",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "ivory_fox_mask",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ],
         "icon_activity": true
@@ -14467,7 +16202,15 @@
         "base_xp": 31,
         "output_items": {},
         "mastery_action_time": 3.0,
-        "icon_obstacle": "obstacle_6_0"
+        "icon_obstacle": "obstacle_6_0",
+        "secondary_outputs": [
+          {
+            "item_id": "sunberry_sprig",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "ridge_run",
@@ -14517,7 +16260,15 @@
         "base_xp": 115,
         "output_items": {},
         "mastery_action_time": 3.0,
-        "icon_obstacle": "obstacle_15_1"
+        "icon_obstacle": "obstacle_15_1",
+        "secondary_outputs": [
+          {
+            "item_id": "stormswift_feather",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "high_wind_run",
@@ -14537,7 +16288,21 @@
         "base_xp": 170,
         "output_items": {},
         "mastery_action_time": 3.0,
-        "icon_obstacle": "obstacle_15_0"
+        "icon_obstacle": "obstacle_15_0",
+        "secondary_outputs": [
+          {
+            "item_id": "phoenix_flight_feather",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "sandal_of_the_first_wind",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "mastery_unlocks": {
@@ -16603,7 +18368,15 @@
         "base_interval": 5.0,
         "base_xp": 30,
         "output_items": {},
-        "mastery_action_time": 5.0
+        "mastery_action_time": 5.0,
+        "secondary_outputs": [
+          {
+            "item_id": "red_ribbon_chart",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "chart_frontier",
@@ -16639,7 +18412,15 @@
         "base_interval": 5.0,
         "base_xp": 128,
         "output_items": {},
-        "mastery_action_time": 5.0
+        "mastery_action_time": 5.0,
+        "secondary_outputs": [
+          {
+            "item_id": "tempest_compass",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "chart_herald",
@@ -16657,7 +18438,21 @@
         "base_interval": 5.0,
         "base_xp": 190,
         "output_items": {},
-        "mastery_action_time": 5.0
+        "mastery_action_time": 5.0,
+        "secondary_outputs": [
+          {
+            "item_id": "compass_of_silence",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "silent_sky_astrolabe",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 27,
@@ -17060,6 +18855,12 @@
           {
             "item_id": "citrine_mineral",
             "chance": 0.04,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "amber_scarab",
+            "chance": 0.03,
             "min_qty": 1,
             "max_qty": 1
           }
@@ -17703,6 +19504,12 @@
             "chance": 0.04,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "obsidian_death_mask",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ]
       },
@@ -17994,6 +19801,18 @@
             "chance": 0.04,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "sunwing_scarab",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "jade_chalice_of_dawn",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ]
       }
@@ -18156,6 +19975,12 @@
             "chance": 0.08,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "argent_crescent",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ]
       },
@@ -18314,6 +20139,12 @@
             "chance": 0.08,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "emberheart_geode",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ]
       },
@@ -18368,6 +20199,12 @@
             "chance": 0.08,
             "min_qty": 1,
             "max_qty": 1
+          },
+          {
+            "item_id": "crownstone_heart",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
           }
         ]
       },
@@ -18383,7 +20220,15 @@
         "node_hp": 22,
         "respawn_seconds": 11,
         "mastery_action_time": 4.0,
-        "icon_item": "herald_ore"
+        "icon_item": "herald_ore",
+        "secondary_outputs": [
+          {
+            "item_id": "heraldspire_crystal",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 29,
@@ -20787,7 +22632,15 @@
         },
         "output_items": {
           "finders_fee": 1
-        }
+        },
+        "secondary_outputs": [
+          {
+            "item_id": "foxmark_seal",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "targeted_search",
@@ -21094,7 +22947,15 @@
         },
         "output_items": {
           "restored_label": 1
-        }
+        },
+        "secondary_outputs": [
+          {
+            "item_id": "stormglass_cipher_wheel",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "reconstruct_timeline",
@@ -21258,7 +23119,21 @@
         },
         "output_items": {
           "herald_case": 1
-        }
+        },
+        "secondary_outputs": [
+          {
+            "item_id": "last_coronation_decree",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "key_of_the_last_regent",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ],
     "order": 34,
@@ -23623,7 +25498,15 @@
         "node_hp": 10,
         "respawn_seconds": 8,
         "success_chance": 0.9,
-        "stun_seconds": 2
+        "stun_seconds": 2,
+        "secondary_outputs": [
+          {
+            "item_id": "amber_vortex",
+            "chance": 0.03,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "rootbound_scar",
@@ -23946,7 +25829,15 @@
           "aether_nightveil_breach": 2
         },
         "icon_activity": true,
-        "description": "Harvest Nightveil Breach aether for Nightveil Needle. Rift collapses cause a short recovery delay; safe extraction never fails."
+        "description": "Harvest Nightveil Breach aether for Nightveil Needle. Rift collapses cause a short recovery delay; safe extraction never fails.",
+        "secondary_outputs": [
+          {
+            "item_id": "nightveil_crescent",
+            "chance": 0.0075,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       },
       {
         "id": "thunderhead_rift",
@@ -24099,7 +25990,21 @@
           "aether_worldheart_rupture": 2
         },
         "icon_activity": true,
-        "description": "Harvest Worldheart Rupture aether for Worldheart Nova. Rift collapses cause a short recovery delay; safe extraction never fails."
+        "description": "Harvest Worldheart Rupture aether for Worldheart Nova. Rift collapses cause a short recovery delay; safe extraction never fails.",
+        "secondary_outputs": [
+          {
+            "item_id": "worldheart_orb",
+            "chance": 0.002,
+            "min_qty": 1,
+            "max_qty": 1
+          },
+          {
+            "item_id": "shard_of_the_first_gate",
+            "chance": 0.0005,
+            "min_qty": 1,
+            "max_qty": 1
+          }
+        ]
       }
     ]
   },

@@ -1,4 +1,6 @@
 extends VBoxContainer
+
+const Crest = preload("res://scripts/ui/ArtificeCrest.gd")
 ## Compact preview and live rendering for ordinary encounters.
 
 const HEARTHFALL_ART := "res://assets/combat/hearthfall.webp"
@@ -22,6 +24,11 @@ var _enemy_fx: Control
 var _player_fx: Control
 var _cue: Label
 var _cue_until := 0
+var _cue_text := ""
+const Burst = preload("res://scripts/ui/WeaponBurst.gd")
+var _boss_fx: Burst
+var _weapon_fx: Burst
+var _crest: Crest
 
 
 func build(actions: Control) -> void:
@@ -66,6 +73,8 @@ func refresh() -> void:
 	if key == _view:
 		return
 	_view = key
+	if not active:
+		_cue_until = 0
 	_clear(_body)
 	_hp.clear()
 	_swings.clear()
@@ -203,7 +212,8 @@ func _build_live(banner: VBoxContainer) -> void:
 	_sprite.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	display.add_child(_sprite)
 	_enemy_fx = _overlay(display)
-	_cue = _label("", UITokens.GOLD_BRIGHT)
+	# A lethal special rebuilds the banner during respawn. Keep its original deadline.
+	_cue = _label(_cue_text if Time.get_ticks_msec() < _cue_until else "", UITokens.GOLD_BRIGHT)
 	_cue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_child(_cue)
 
@@ -266,6 +276,8 @@ func tick() -> void:
 	_update_effects(_effects[1], CombatManager.monster_effects)
 	if Time.get_ticks_msec() >= _cue_until:
 		var status := "Waiting for the next enemy" if CombatManager.state == CombatManager.State.RESPAWNING else "Combat in progress"
+		if CombatManager.state == CombatManager.State.FIGHTING and DataLoader.get_monster(CombatManager.current_monster_id).get("rotating_guard", false):
+			status = "Guard weakness - " + str(CombatManager.current_monster().weak_to[0]).capitalize()
 		if _cue.text != status:
 			_cue.text = status
 
@@ -293,8 +305,50 @@ func _update_effects(label: Label, effects: Array) -> void:
 	(label.get_parent() as Control).visible = not names.is_empty()
 
 
+func boss_special(id: String) -> void:
+	if id not in Burst.BOSS_SPECIALS:
+		return
+	cue(str(DataLoader.get_special_attack(id).name))
+	if Motion.reduced() or not is_instance_valid(_sprite) or not is_visible_in_tree():
+		return
+	if _boss_fx == null:
+		_boss_fx = Burst.new()
+		add_child(_boss_fx)
+	_boss_fx.position = _sprite.global_position - global_position + _sprite.size * 0.5
+	_boss_fx.play(id)
+
+func special(special_name: String, special_id := "") -> String:
+	# The weapon proc is independent of the full-set crest.
+	if special_id in Burst.SPECIALS and is_instance_valid(_sprite) and is_visible_in_tree() and not Motion.reduced():
+		if _weapon_fx == null:
+			_weapon_fx = Burst.new()
+			add_child(_weapon_fx)
+		_weapon_fx.position = _sprite.global_position - global_position + _sprite.size * 0.5
+		_weapon_fx.play(special_id)
+	for tier in Crest.TITLES:
+		if int(EquipmentManager.set_counts.get(tier, 0)) < EquipmentManager.FULL_SET_SIZE:
+			continue
+		special_name = "%s + %s" % [special_name, Crest.TITLES[tier]]
+		if is_instance_valid(_sprite) and is_visible_in_tree():
+			# Keep the burst alive when a killing hit rebuilds the encounter.
+			if _crest == null:
+				var layer := Node2D.new()
+				add_child(layer)
+				_crest = Crest.new()
+				layer.add_child(_crest)
+				_crest.size = Vector2(84, 84)
+			var center := _sprite.global_position - global_position + _sprite.size * 0.5
+			var side := -1 if tier == "legendary" else 1
+			_crest.position = center + Vector2(side * minf(110, maxf(0, center.x - 56)), 0) - _crest.size * 0.5
+			_crest.play(tier)
+		break
+	cue(special_name)
+	return special_name
+
+
 func cue(text: String) -> void:
 	if is_instance_valid(_cue):
+		_cue_text = text
 		_cue.text = text
 		_cue_until = Time.get_ticks_msec() + 1800
 

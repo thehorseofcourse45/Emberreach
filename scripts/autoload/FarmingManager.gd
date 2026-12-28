@@ -219,6 +219,14 @@ func harvest(plot_index: int, player_modifiers: bool = true, at_time: float = 0.
 	if out_item != "" and total > 0:
 		BankManager.add_item(out_item, total)
 		SimulationMode.bump(SimulationMode.BUCKET_ITEMS_PRODUCED, out_item, float(total))
+	var extras: Dictionary = {}
+	for drop in DataLoader.get_action("farming", action_id).get("secondary_outputs", []):
+		if _rng.randf() < float(drop.chance):
+			var id: String = str(drop.item_id)
+			var count: int = _rng.randi_range(int(drop.min_qty), int(drop.max_qty))
+			BankManager.add_item_guaranteed(id, count)
+			extras[id] = count
+			SimulationMode.bump(SimulationMode.BUCKET_ITEMS_PRODUCED, id, float(count))
 	var xp: float = float(seed_data.get("harvest_xp", 0.0)) * (ModifierManager.get_skill_xp_multiplier("farming") if player_modifiers else 1.0)
 	if xp > 0.0:
 		PlayerData.add_xp("farming", xp)
@@ -229,7 +237,7 @@ func harvest(plot_index: int, player_modifiers: bool = true, at_time: float = 0.
 	p["manure"] = false
 	p["compost"] = 0   # compost is spent by the crop it fed, like manure
 	plots_changed.emit()
-	return {"item_id": out_item, "quantity": total, "xp": xp}
+	return {"item_id": out_item, "quantity": total, "xp": xp, "extras": extras}
 
 ## One pass over every plot; returns {plots, items, xp} covering only the ready crops.
 func harvest_all() -> Dictionary:
@@ -242,6 +250,8 @@ func harvest_all() -> Dictionary:
 			continue
 		out["plots"] = int(out["plots"]) + 1
 		out["xp"] = float(out["xp"]) + float(res.get("xp", 0.0))
+		for id in res.extras:
+			out.items[id] = int(out.items.get(id, 0)) + int(res.extras[id])
 		var item_id: String = str(res.get("item_id", ""))
 		if item_id != "":
 			out["items"][item_id] = int(out["items"].get(item_id, 0)) + int(res.get("quantity", 0))

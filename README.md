@@ -127,8 +127,9 @@ table, so reachability is one list; it also lists every skill.
 | **Overview** | Dashboard: current activity, skill highlights, loadout readiness, goals, unlocks, events, suggestions — plus a sub-tab per skill. |
 | **Skills** | Pick any skill → action list (locked actions greyed), details, Start/Stop, live progress, mastery pool %, ≈ XP/hour, per-action mastery levels. |
 | **Combat / Expeditions** | Choose area (endless) or dungeon, attack style + sub-style, Start/ **Flee**, live HP bars, DR/attack-speed/crit readout, prayer toggles, area hazard readout. |
-| **Prayers** | The 60 prayers grouped by role, with points/minute and time until depletion. |
-| **Raid** | Wave-by-wave raid run, 3-choice wave rewards, banked coins and the Raid Shop. |
+| **Combat Roadmap** | Guided combat progression through recommended regions, gear milestones and dungeon unlocks. |
+| **Prayers** | The 72 prayers grouped by role, with points/minute and time until depletion. |
+| **Astral Trial Chamber** | Wave-by-wave raid run, 3-choice wave rewards, banked coins and the Raid Shop. |
 | **Storage** | Search, sort, filters, favourites, protection, inspect, Sell 1 / Sell All / Equip / Bury / **Use**. |
 | **Provisioner / General Store** | Shelves you return to vs. a searchable catalogue of upgrades you exhaust. |
 | **Tasks / Milestones / Collection** | Quests with live objective progress, achievements, and the completion log. |
@@ -138,8 +139,11 @@ table, so reachability is one list; it also lists every skill.
 | **Settlement specializations** | Four mutually exclusive town identities with paid switches and boosted production. |
 | **Farm** | Cultivation plots that grow in real time, planted and harvested by hand. |
 | **Equipment** | 14 slots, saved sets with ownership checks, aggregated stats. |
+| **Equipment Guide** | Slot-by-slot equipment progression and recommendations for the current combat tier. |
 | **Action Queue / Simulator** | Queued skill actions with policy and persistence; win-chance simulation on the real formulas. |
 | **Ascendancy** | The reset layer: lifetime-XP gate, what resets and what survives, additive bonuses. |
+| **The Dream Realm** | Dream allocation, dream depth, events and the Dream Bazaar. |
+| **Encyclopedia & Tutorial** | Searchable game reference and guided onboarding. |
 | **Settings / Recovery** | Preferences and sound; Recovery takes over when a save cannot load. |
 | Right panel | Contextual detail pane: equipment by slot, stats, goal routing, screen help. |
 | Top bar | Currencies, combat level, Pause, Save, action/activity strip. |
@@ -242,14 +246,14 @@ Loaded content. This block is generated from the live singletons — do not hand
 | Check | Value |
 |---|---|
 | Skills | 42 (9 combat / 33 non-combat) |
-| Skill actions | 1107 |
-| Items | 1039 |
-| Monsters | 126 |
-| Areas | 27 |
-| Dungeons | 46 |
-| Prayers | 62 |
+| Skill actions | 1424 |
+| Items | 1439 |
+| Monsters | 251 |
+| Areas | 32 |
+| Dungeons | 105 |
+| Prayers | 72 |
 | Autoload singletons | 49 |
-| Screens | 21 |
+| Screens | 25 |
 <!-- doc-facts:end -->
 
 Formula depth beyond these (hit-chance curves, DR combination, level lookups, panel

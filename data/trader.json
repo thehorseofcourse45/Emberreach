@@ -1,5 +1,18 @@
 {
   "_comment": "Emberreach trader. Settlement stores are exchanged here for things the frontier cannot produce itself, which is what stops those stores from being a number with no purpose. 'cost' is paid from the settlement store (see TownshipManager.ALL_RESOURCES); 'grant_items' goes to your storage through the guaranteed path so a crate can never be lost to a full store; 'grant_currency' is added to a player currency. 'requires_building' gates an offer behind a structure level.",
+  "lanternfen_seed_stall": {
+    "id": "lanternfen_seed_stall",
+    "name": "Lanternfen Seed Stall",
+    "description": "The first trader across the repaired causeway brings Mirebloom and Copper Mint seeds.",
+    "cost": {
+      "goods": 6
+    },
+    "grant_items": {
+      "mantalyme_seed": 3,
+      "copper_mint_seed": 2
+    },
+    "requires_quest": "lanternfen_causeway_reopen"
+  },
   "trader_timber": {
     "id": "trader_timber",
     "name": "Timber Crate",

@@ -13,6 +13,8 @@ var _hp_bar: ProgressBar
 var _stop: Button
 var _eat: Button
 var _estimates: Label
+var _skill_xp_bar: ProgressBar
+var _forecast_elapsed: float = 0.0
 ## Eat-button cache: last HP and combat state it was built for, plus a flag to rebuild when the bank changes.
 var _eat_hp_seen: int = -1
 var _eat_fighting: bool = false
@@ -89,7 +91,15 @@ func _ready() -> void:
 	# A hard 200px minimum here set the floor for the whole window; wrap instead so the strip can
 	# narrow with the window.
 	_estimates.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	health.add_child(_estimates)
+	var forecast := UIStyle.vbox(UITokens.SP_1)
+	forecast.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	health.add_child(forecast)
+	forecast.add_child(_estimates)
+	_skill_xp_bar = Widgets.meter(0.0, 1.0, "ember", "", 4, false)
+	_skill_xp_bar.add_theme_stylebox_override("fill", UIStyle.glow_fill(UITokens.TEAL))
+	_skill_xp_bar.tooltip_text = "Skill XP toward the next level"
+	_skill_xp_bar.hide()
+	forecast.add_child(_skill_xp_bar)
 	_hp_bar = Widgets.meter(0.0, 1.0, "hp", "", 10)
 	_hp_bar.tooltip_text = "Your health"
 	_hp_bar.custom_minimum_size.x = 108
@@ -118,13 +128,17 @@ func _ready() -> void:
 	EventBus.state_refreshed.connect(_close_card_dialog)
 	refresh()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	# Progress is polled from the authoritative simulation rather than animated independently,
 	# so the bar can never disagree with the state that grants rewards.
 	if CombatManager.state != CombatManager.State.IDLE:
 		_refresh_combat_readout()
 	elif SkillManager.running and not GameManager.is_paused:
 		_bar.value = clampf(SkillManager.progress / maxf(SkillManager.current_interval, 0.001), 0.0, 1.0) * 100.0
+	if SkillManager.running and CombatManager.state == CombatManager.State.IDLE:
+		_forecast_elapsed += delta
+		if _forecast_elapsed >= 0.5:
+			_update_skill_forecast(GameManager.current_activity())
 	# The Eat button has to light up the moment you drop below full health, not on the next
 	# panel refresh. Reading HP is free; the bank walk only runs when HP actually moved or the
 	# bank changed, so this stays cheap per frame.
@@ -146,6 +160,8 @@ func refresh() -> void:
 	var activity: Dictionary = GameManager.current_activity()
 	var kind: String = str(activity.get("kind", "idle"))
 	_hp_bar.visible = kind == "combat"
+	_skill_xp_bar.hide()
+	_estimates.tooltip_text = ""
 	_estimates.custom_minimum_size.x = 72 if kind == "combat" else 0
 	_title.text = str(activity.get("label", "Idle"))
 	# The detail shares the estimate line: title + bar + one status line keeps this strip a thin
@@ -158,7 +174,7 @@ func refresh() -> void:
 			_bar.max_value = 100.0
 			_bar.value = float(activity.get("progress", 0.0)) * 100.0
 			_bar.add_theme_stylebox_override("fill", UIStyle.glow_fill(UITokens.TEAL))
-			_estimates.text = _join(detail, _skill_estimates(str(activity.get("id", "")), str(activity.get("action_id", ""))))
+			_update_skill_forecast(activity)
 		"combat":
 			_icon.texture = AssetRegistry.monster_sprite(CombatManager.current_monster_id)
 			_bar.max_value = 100.0
@@ -245,20 +261,24 @@ func _join(first: String, second: String) -> String:
 		return first
 	return "%s  ·  %s" % [first, second]
 
-## Bounded, clearly-labelled projections. Estimated values are marked with "≈" and the tooltip
-## states the assumption, so nothing here is presented as an exact rate.
-func _skill_estimates(skill_id: String, action_id: String) -> String:
-	if skill_id == "" or action_id == "":
-		return ""
-	var est: Dictionary = ActionEstimates.for_action(skill_id, action_id)
+func _update_skill_forecast(activity: Dictionary) -> void:
+	_forecast_elapsed = 0.0
+	var skill_id: String = str(activity.get("id", ""))
+	var est: Dictionary = ActionEstimates.for_action(skill_id, str(activity.get("action_id", "")))
+	var detail: String = str(activity.get("detail", ""))
 	if est.is_empty():
-		return ""
-	var parts: Array[String] = ["≈ %s XP/h" % UIStyle.fmt(float(est["xp_per_hour"]))]
-	if float(est.get("output_per_hour", 0.0)) > 0.0:
-		parts.append("%s %s/h" % [UIStyle.fmt(float(est["output_per_hour"])), str(est.get("output_name", ""))])
-	if float(est.get("xp_to_next", 0.0)) > 0.0 and float(est["xp_per_hour"]) > 0.0:
-		parts.append("next level in ≈ %s" % UIStyle.fmt_duration(float(est["xp_to_next"]) / maxf(1.0, float(est["xp_per_hour"])) * 3600.0))
-	return "  ·  ".join(parts)
+		_estimates.text = detail
+		_skill_xp_bar.hide()
+		return
+	var timers: String = _join(ActionEstimates.level_forecast(est), ActionEstimates.supply_forecast(est))
+	var rate: String = "≈ %s XP/h" % UIStyle.fmt(float(est.xp_per_hour))
+	if float(est.output_per_hour) > 0.0:
+		rate = _join(rate, "%s %s/h" % [UIStyle.fmt(float(est.output_per_hour)), str(est.output_name)])
+	_estimates.text = _join(_join(timers, rate), detail)
+	_estimates.tooltip_text = str(est.assumptions)
+	_skill_xp_bar.visible = float(est.next_level_seconds) >= 0.0
+	if _skill_xp_bar.visible:
+		_skill_xp_bar.value = XPTable.level_progress(PlayerData.get_xp(skill_id), int(est.level))
 
 func _on_stop() -> void:
 	if CombatManager.state != CombatManager.State.IDLE:

@@ -159,6 +159,8 @@ func _check_items() -> void:
 		var type: String = str(it.get("item_type", ""))
 		if not VALID_ITEM_TYPES.has(type):
 			_err("invalid_item_type", "item '%s' has unknown item_type '%s'" % [id, type])
+		if it.has("rarity") and not UITokens.RARITY.has(str(it["rarity"]).to_lower()):
+			_err("invalid_rarity", "item '%s' has unknown rarity '%s'" % [id, it["rarity"]])
 		if not _is_finite_number(it.get("sell_price", 0)):
 			_err("invalid_number", "item '%s' sell_price is not a number" % id)
 		elif float(it["sell_price"]) < 0.0:
@@ -1229,6 +1231,8 @@ func _check_objective(label: String, obj: Variant) -> void:
 		_err("missing_reference", "%s objective references unknown monster '%s'" % [label, str(o["monster_id"])])
 	if o.has("dungeon_id") and not DataLoader.dungeons.has(str(o["dungeon_id"])):
 		_err("missing_reference", "%s objective references unknown dungeon '%s'" % [label, str(o["dungeon_id"])])
+	if kind == "caravan_delivery" and o.has("route_id") and CaravaneeringManager.route(str(o["route_id"])).is_empty():
+		_err("missing_reference", "%s objective references unknown caravan route '%s'" % [label, str(o["route_id"])])
 	if o.has("trial_id"):
 		var known_trial: bool = false
 		for trial in RaidManager.ASTRAL_TRIALS:
@@ -1378,7 +1382,7 @@ func _check_acquisition_coverage() -> void:
 		if typeof(species_def) != TYPE_DICTIONARY:
 			continue
 		var animal: Dictionary = species_def
-		for field in ["stock", "rare_stock", "produce", "hide"]:
+		for field in ["stock", "rare_stock", "produce", "bonus_produce", "hide"]:
 			var granted: String = str(animal.get(field, ""))
 			if granted != "":
 				sources[granted] = true
@@ -1650,6 +1654,12 @@ func _check_new_skill_systems() -> void:
 			# rare_stock is optional — only a species with a rare variant carries one — so it
 			# cannot join item_fields (every record must have those), but when present it must
 			# name a real item or breeding would promise a variant that does not exist.
+			if group == "species" and record.has("bonus_produce"):
+				if not _has_item(str(record.bonus_produce)):
+					_err("missing_reference", "Unknown bonus produce for %s" % id)
+				var chance: float = float(record.get("bonus_chance", 0.0))
+				if not (chance > 0.0 and chance <= 1.0):
+					_err("invalid_chance", "Invalid bonus produce chance for %s" % id)
 			if group == "species" and record.has("rare_stock") and not _has_item(str(record.get("rare_stock", ""))):
 				_err("missing_reference", "%s.%s.rare_stock references a missing item" % [group, id])
 			if group == "caravan_routes":
@@ -1712,14 +1722,14 @@ func _check_endgame() -> void:
 				_err("invalid_record", "Stronghold %s must lock equipment and end after its stages" % did)
 			if d.get("completion_reward", {}).get("items", {}).is_empty() or d.get("rewards_first_clear", {}).get("items", {}).is_empty():
 				_err("invalid_record", "Stronghold %s needs repeat and first-clear item rewards" % did)
+		if bool(d.get("endless_floors", false)):
+			if d.get("floor_reward", {}).is_empty(): _err("invalid_record", "Endless dungeon %s needs floor rewards" % did)
+			_check_reward("Endless dungeon " + str(did), d.get("floor_reward", {}))
 		if d.has("requires_quest") and Quests.get_quest(str(d.requires_quest)).is_empty():
 			_err("missing_reference", "Dungeon %s requires an unknown task" % did)
 		if d.has("dreamland"):
 			if DreamwalkingManager.dream(str(d.dreamland)).is_empty() or float(d.get("dream_hours", 0)) <= 0:
 				_err("invalid_record", "Dungeon %s has invalid dream requirements" % did)
-		if bool(d.get("endless_floors", false)):
-			if d.get("floor_reward", {}).is_empty(): _err("invalid_record", "Endless dungeon %s needs floor rewards" % did)
-			_check_reward("Endless dungeon " + str(did), d.get("floor_reward", {}))
 		for bid in d.get("requires_building", {}):
 			if not DataLoader.township_buildings.has(bid) or int(d.requires_building[bid]) > TownshipManager.max_level_of(str(bid)) or int(d.requires_building[bid]) < 1:
 				_err("invalid_record", "Expedition %s has invalid wonder requirement %s" % [did, bid])

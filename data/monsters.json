@@ -17215,5 +17215,201 @@
     "is_immune_to_effects": false,
     "flavour": "The Horizon Eternal defends Eternal Horizon Citadel. Signature attack: Horizon Unbound.",
     "player_reference_combat_level": 490
+  },
+  "solarius": {
+    "id": "solarius",
+    "name": "Solarius, the Fallen Sun",
+    "combat_level": 510000,
+    "player_reference_combat_level": 410,
+    "hitpoints": 9900,
+    "attack_type": "melee",
+    "attack_speed": 3.6,
+    "max_hit": 340,
+    "accuracy_rating": 46000,
+    "melee_evasion": 1280,
+    "ranged_evasion": 1280,
+    "magic_evasion": 760,
+    "damage_reduction": 36,
+    "special_attacks": [
+      "solar_eruption"
+    ],
+    "passives": [
+      "rage"
+    ],
+    "weak_to": [
+      "magic"
+    ],
+    "resists": [
+      "ranged"
+    ],
+    "phases": [
+      {
+        "name": "Dawnfire",
+        "at_hp_percent": 65,
+        "effects": {
+          "apply_status": {
+            "id": "burn",
+            "duration": 5,
+            "damage_per_tick": 9
+          },
+          "attack_speed_multiplier": 1.1
+        }
+      },
+      {
+        "name": "Red Giant",
+        "at_hp_percent": 30,
+        "effects": {
+          "apply_status": {
+            "id": "burn",
+            "duration": 7,
+            "damage_per_tick": 15
+          },
+          "max_hit_multiplier": 1.12
+        }
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "fallen_sunheart",
+        "quantity": 1,
+        "chance": 1.0
+      }
+    ],
+    "bone_type": "dragon_bones",
+    "slayer_xp": 12000,
+    "is_boss": true,
+    "respawn_time": 5,
+    "can_be_stunned": false,
+    "is_immune_to_effects": false,
+    "flavour": "The dying sun burns hotter at 65% and 30% health. Bring burn resistance and strike with magic."
+  },
+  "nyxara": {
+    "id": "nyxara",
+    "name": "Nyxara, the Void Empress",
+    "combat_level": 735000,
+    "player_reference_combat_level": 440,
+    "hitpoints": 12500,
+    "attack_type": "magic",
+    "attack_speed": 3.4,
+    "max_hit": 390,
+    "accuracy_rating": 51000,
+    "melee_evasion": 1440,
+    "ranged_evasion": 1440,
+    "magic_evasion": 1180,
+    "damage_reduction": 39,
+    "special_attacks": [
+      "dimension_collapse"
+    ],
+    "passives": [],
+    "weak_to": [
+      "ranged"
+    ],
+    "resists": [
+      "melee"
+    ],
+    "phases": [
+      {
+        "name": "Folded Space - life drain",
+        "at_hp_percent": 70,
+        "effects": {
+          "attack_speed_multiplier": 1.12,
+          "apply_status": {
+            "id": "slow",
+            "duration": 5,
+            "damage_per_tick": 0
+          },
+          "add_passives": [
+            "lifedrain"
+          ]
+        }
+      },
+      {
+        "name": "Last Conjunction",
+        "at_hp_percent": 35,
+        "effects": {
+          "attack_speed_multiplier": 1.12,
+          "apply_status": {
+            "id": "stun",
+            "duration": 1.8,
+            "damage_per_tick": 0
+          }
+        }
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "umbra_pearl",
+        "quantity": 1,
+        "chance": 1.0
+      }
+    ],
+    "bone_type": "dragon_bones",
+    "slayer_xp": 15000,
+    "is_boss": true,
+    "respawn_time": 5,
+    "can_be_stunned": false,
+    "is_immune_to_effects": false,
+    "flavour": "At 70% health Nyxara starts stealing life on hit. Use ranged attacks and prepare for a stun at 35%."
+  },
+  "aetherion": {
+    "id": "aetherion",
+    "name": "Aetherion, the World Eater",
+    "combat_level": 1050000,
+    "player_reference_combat_level": 470,
+    "hitpoints": 15200,
+    "attack_type": "ranged",
+    "attack_speed": 3.5,
+    "max_hit": 475,
+    "accuracy_rating": 54000,
+    "melee_evasion": 1510,
+    "ranged_evasion": 1510,
+    "magic_evasion": 750,
+    "damage_reduction": 35,
+    "special_attacks": [
+      "astral_rend"
+    ],
+    "passives": [],
+    "weak_to": [
+      "melee"
+    ],
+    "resists": [
+      "magic"
+    ],
+    "phases": [
+      {
+        "name": "Starfire - use Ranged",
+        "at_hp_percent": 66,
+        "effects": {
+          "attack_type": "magic",
+          "attack_speed_multiplier": 1.08
+        }
+      },
+      {
+        "name": "Armored Maw - use Magic",
+        "at_hp_percent": 33,
+        "effects": {
+          "attack_type": "melee",
+          "max_hit_multiplier": 1.14,
+          "add_passives": [
+            "armored"
+          ]
+        }
+      }
+    ],
+    "loot_table": [
+      {
+        "item_id": "worldscale",
+        "quantity": 1,
+        "chance": 1.0
+      }
+    ],
+    "bone_type": "dragon_bones",
+    "slayer_xp": 18000,
+    "is_boss": true,
+    "respawn_time": 5,
+    "can_be_stunned": false,
+    "is_immune_to_effects": false,
+    "flavour": "The dragon shifts its guard at 66% and 33% health. Start with melee, then switch to ranged and finally magic. Gear changes are allowed. Countering its current style doubles your damage.",
+    "rotating_guard": true
   }
 }

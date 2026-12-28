@@ -77,6 +77,11 @@ func run_all(host: Node) -> int:
 	GameManager.start_new_game("standard")
 	_ok(PlayerData.get_level("hitpoints") == 1 and PlayerData.get_combat_level() == 1,
 		"a new character starts at Vitality 1 and combat level 1")
+	_test_activity_etas()
+	_test_rookwood_investment()
+	_test_bounded_combat_orders()
+	_test_defeat_recap_and_salvage()
+	_deterministic(true)
 	_test_xp_and_levels()
 	_test_currency_boundaries()
 	_test_atomic_consumption()
@@ -122,6 +127,17 @@ func run_all(host: Node) -> int:
 	_test_monster_ladder()
 	_test_dungeon_ladder()
 	_test_raw_fish_are_consumed()
+	_test_fishing_expansion()
+	_test_resource_rarity()
+	_test_gathering_variants()
+	_test_extended_gathering_variants()
+	_test_gathered_gear()
+	_test_artifice_sets()
+	_test_mythic_ascension()
+	_test_auto_gather()
+	_test_refill_chains()
+	_test_artifice_expeditions()
+	_test_gathered_weapons()
 	_test_outputs_are_consumed()
 	_test_balance_report_builds()
 	_test_bottleneck_declarations()
@@ -162,12 +178,14 @@ func run_all(host: Node) -> int:
 	_test_survey_minigame()
 	_test_map_polish()
 	_test_responsive_layouts(host)
+	_test_activity_eta_strip(host)
 	# After the layout suite, which is what assembles the shell the tests share: a screen test run
 	# before it would navigate a shell with no panels built and no sidebar to find a tab in.
 	await _flush_frees(host)
 	_test_general_store_screen(host)
 	await _test_task_feedback_layout(host)
 	_test_combat_screen_split(host)
+	_test_first_roost_handoff(host)
 	test_chapters(host)
 	await test_detail_popup(host)
 	await test_grimoire_widgets(host)
@@ -182,6 +200,7 @@ func run_all(host: Node) -> int:
 	await test_reward_moments(host)
 	test_suite_runs_without_motion()
 	_test_prayer_expansion(host)
+	_test_utility_prayers()
 	_test_husbandry(host)
 	_test_scroll_position_preserved(host)
 	_test_favorites()
@@ -195,6 +214,7 @@ func run_all(host: Node) -> int:
 	_test_frontier_expansions(host)
 	await _flush_frees(host)
 	_test_audio()
+	_test_panel_lifetime()
 	_test_settings_gap_keys()
 	_test_content_validation()
 	_test_game_modes()
@@ -248,6 +268,193 @@ func run_all(host: Node) -> int:
 	return _failed
 
 ## Regressions from the gameplay audit: each assertion fails on the pre-fix code.
+func _test_rookwood_investment() -> void:
+	_heading("Rookwood investment")
+	var manager: Variant = CaravaneeringManager
+	_ok(manager.has_method("choose_rookwood"), "Rookwood offers a regional investment")
+	if not manager.has_method("choose_rookwood"):
+		return
+	var quests: Dictionary = Quests.serialize()
+	var caravans: Dictionary = CaravaneeringManager.serialize()
+	var day: int = CaravaneeringManager.today()
+	var base: float = CaravaneeringManager.demand_factor("tollgate_road", "oak_shortbow")
+	_ok(not CaravaneeringManager.choose_rookwood("watch"), "Rookwood requires its final quest")
+	Quests._claimed["rookwood_restore_5"] = true
+	var gp: float = PlayerData.gp
+	_ok(CaravaneeringManager.choose_rookwood("watch") and PlayerData.gp == gp, "first investment is free")
+	_ok(int(CaravaneeringManager.route("tollgate_road").risk) == 30, "watch reduces Tollgate Road risk")
+	PlayerData.add_gp(5000)
+	_ok(CaravaneeringManager.choose_rookwood("waystation"), "watch can be rebuilt as a waystation")
+	_ok(PlayerData.gp == gp and CaravaneeringManager.demand_factor("tollgate_road", "oak_shortbow") > base,
+		"waystation charges the rebuild cost and adds local demand")
+	var saved: Dictionary = CaravaneeringManager.serialize()
+	CaravaneeringManager.deserialize({})
+	_ok(CaravaneeringManager.rookwood_investment == "", "older saves start without an investment")
+	CaravaneeringManager.deserialize(saved)
+	_ok(CaravaneeringManager.rookwood_investment == "waystation" and CaravaneeringManager.unit_price("tollgate_road", "trout", day) > 0.0,
+		"waystation survives a save round trip")
+	Quests.deserialize(quests)
+	CaravaneeringManager.deserialize(caravans)
+
+func _test_bounded_combat_orders() -> void:
+	_heading("Bounded combat orders")
+	var queue: Variant = ActionQueueManager
+	_ok(queue.has_method("combat_order_stop_reason"), "combat orders define automatic stop conditions")
+	if not queue.has_method("combat_order_stop_reason"):
+		return
+	var snapshot: Dictionary = SaveManager.build_save_data()
+	var context: Dictionary = {"type": "area", "id": "farmlands", "monsters": ["chicken"], "endless": true}
+	_ok(not queue.add_skill_step("woodcutting", "normal_tree", "normal_log", 1).is_empty(), "preparation can be queued")
+	_ok(not queue.add_combat_step(context, "", "", {"mode": "item", "item_id": "bones", "quantity": 1}).is_empty(), "region item order accepted")
+	_ok(not queue.add_skill_step("woodcutting", "normal_tree", "normal_log", 30).is_empty(), "follow-up work can be queued")
+	_ok(queue.start(), "start authorizes the outing")
+	OfflineProgression.simulate_synchronously(600.0)
+	_ok(BankManager.count_with_variants("bones", true) >= 1 and BankManager.count_with_variants("normal_log", true) >= 30,
+		"offline preparation starts the hunt, reaches the bone target, and continues woodcutting")
+	SaveManager._apply(snapshot)
+	queue.clear()
+	BankManager.add_item_guaranteed("trout", 11)
+	var retreat: Dictionary = queue.add_combat_step(context, "", "", {"mode": "reserve", "food_reserve": 10})
+	_ok(not retreat.is_empty() and queue.start(), "food reserve order starts above its limit")
+	var running: Dictionary = SaveManager.build_save_data()
+	SaveManager._apply(running)
+	BankManager.remove_item("trout", 1)
+	CombatManager.tick(0.5)
+	_ok(queue.current_index == 1 and CombatManager.state == CombatManager.State.IDLE,
+		"restored order retreats at ten food and completes")
+	SaveManager._apply(snapshot)
+	var dungeon: Dictionary = DataLoader.get_dungeon("chicken_coop")
+	var clear_order: Dictionary = queue.add_combat_step(
+		{"type": "dungeon", "id": "chicken_coop", "monsters": dungeon.monsters}, "", "", {"mode": "clear"})
+	_ok(not clear_order.is_empty() and queue.start(), "a finite dungeon accepts a clear-once order")
+	CombatManager.context["index"] = dungeon.monsters.size() - 1
+	CombatManager.state = CombatManager.State.RESPAWNING
+	CombatManager.respawn_timer = 0.1
+	CombatManager.tick(0.5)
+	_ok(queue.current_index == 1 and CombatManager.state == CombatManager.State.IDLE,
+		"the full clear advances the order once and leaves combat idle")
+	SaveManager._apply(snapshot)
+
+func _test_defeat_recap_and_salvage() -> void:
+	_heading("Defeat recap and dungeon salvage")
+	var combat: Variant = CombatManager
+	_ok(combat.has_method("salvage_status"), "expedition offers targeted salvage")
+	if not combat.has_method("salvage_status"):
+		return
+	var snapshot: Dictionary = SaveManager.build_save_data()
+	BankManager.add_item_guaranteed("trout", 12)
+	CombatManager.start_combat({"type": "area", "id": "farmlands", "monsters": ["rookwatch_captain"]})
+	CombatManager.monster_hp = 80
+	CombatManager._fire_due_phases()
+	BankManager.remove_item("trout", 12)
+	var phase_save: Dictionary = SaveManager.build_save_data()
+	SaveManager._apply(phase_save)
+	CombatManager._player_death("Rookwatch Captain")
+	var recap: Dictionary = combat.last_defeat
+	_ok(str(recap.get("monster", "")) == "rookwatch_captain" and int(recap.get("food", -1)) == 0,
+		"defeat captures the foe and actual remaining food")
+	_ok(int(recap.get("phase", {}).get("food", 0)) == 12 and int(recap.get("monster_hp", 0)) == 80,
+		"recap retains phase-entry food and exact enemy health through save and reload")
+	var panel := preload("res://scripts/ui/panels/CombatPanel.gd").new()
+	panel._fight_box = VBoxContainer.new()
+	recap["type"] = "dungeon"
+	recap["encounter"] = "chicken_coop"
+	panel._add_defeat_recap()
+	_ok(panel._fight_box.get_child_count() == 1, "regular dungeon losses show in Combat")
+	recap["encounter"] = "the_hollow_throne"
+	panel._add_defeat_recap()
+	_ok(panel._fight_box.get_child_count() == 1, "high-tier losses stay off the regular Combat screen")
+	panel.expeditions_only = true
+	panel._add_defeat_recap()
+	_ok(panel._fight_box.get_child_count() == 2, "high-tier losses show in Expeditions")
+	panel._fight_box.free()
+	panel.free()
+	CombatManager.player_hp = CombatManager.player_max_hp
+	var id := "the_hollow_throne"
+	var dungeon: Dictionary = DataLoader.get_dungeon(id)
+	_ok(not combat.select_salvage_reward(id, "trout") and combat.select_salvage_reward(id, "hushblade"),
+		"only authored dungeon drops can be targeted")
+	_ok(not combat.claim_salvage_reward(id), "salvage cannot be redeemed before the target")
+	for clear_index in range(12):
+		CombatManager.context = {"id": id, "type": "dungeon", "monsters": dungeon.monsters, "index": dungeon.monsters.size() - 1}
+		CombatManager.state = CombatManager.State.RESPAWNING
+		CombatManager.current_monster_id = str(dungeon.monsters.back())
+		CombatManager.respawn_timer = 0.1
+		if clear_index == 0:
+			OfflineProgression.simulate_synchronously(1.0)
+			_ok(int(combat.salvage_status(id).pieces) == 1, "an offline full clear earns one piece")
+			var saved: Dictionary = SaveManager.build_save_data()
+			SaveManager._apply(saved)
+			_ok(int(combat.salvage_status(id).pieces) == 1, "salvage progress is saved")
+		else:
+			CombatManager.tick(0.5)
+	var count: int = BankManager.count_with_variants("echobound_bow", true)
+	_ok(combat.select_salvage_reward(id, "echobound_bow") and combat.claim_salvage_reward(id), "target can change before spending the pieces")
+	_ok(BankManager.count_with_variants("echobound_bow", true) == count + 1 and not combat.claim_salvage_reward(id),
+		"claim grants one selected item and spends its pieces exactly once")
+	SaveManager._apply(snapshot)
+
+func _test_activity_etas() -> void:
+	_heading("Activity time estimates")
+	var snapshot: Dictionary = SaveManager.build_save_data().duplicate(true)
+	var preview: Dictionary = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_ok(preview.has("supply_seconds"), "forecast returns the supply duration in seconds")
+	if not preview.has("supply_seconds"):
+		return
+	_eq(preview.supply_seconds, 0.0, "an empty ingredient stack stops the recipe immediately")
+	BankManager.add_item_guaranteed("copper_ore", 8)
+	BankManager.add_item_guaranteed("tin_ore", 3)
+	preview = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_eq(preview.limiting_input, "tin_ore", "forecast identifies the first ingredient to run out")
+	_approx(float(preview.supply_seconds), 3.0 * float(preview.effective_interval), 0.001,
+		"three attempts of supply are shown in seconds")
+	_ok(float(preview.next_level_seconds) > 0.0, "a recipe with XP shows a next-level estimate")
+	ModifierManager.register("test:activity_etas", {"smithing_preservation_percent": 50.0})
+	preview = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_approx(float(preview.supply_seconds), 6.0 * float(preview.effective_interval), 0.001,
+		"preservation extends the expected duration of supplies")
+	ModifierManager.update("test:activity_etas", {"smithing_preservation_percent": 100.0})
+	preview = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_eq(preview.supply_seconds, -1.0, "perfect preservation gives no finite depletion time")
+	ModifierManager.unregister("test:activity_etas")
+	BankManager.remove_item("tin_ore", 3)
+	BankManager.add_item_guaranteed("tin_ore" + CraftingQuality.SEPARATOR + "fine", 3)
+	preview = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_approx(float(preview.supply_seconds), 3.0 * float(preview.effective_interval), 0.001,
+		"the forecast counts quality variants the recipe can spend")
+	_eq(ActionEstimates.batch("smithing", "smelt_bronze_bar", 1).worst_limit, 3,
+		"batch limits and the forecast count the same stock")
+	PlayerData.set_level("smithing", PlayerData.get_level_cap("smithing"))
+	preview = ActionEstimates.for_action("smithing", "smelt_bronze_bar")
+	_eq(preview.next_level_seconds, -1.0, "a capped skill gives no next-level ETA")
+	preview = ActionEstimates.for_action("woodcutting", "normal_tree")
+	_eq(preview.supply_seconds, -1.0, "gathering without inputs needs no depletion ETA")
+	SaveManager._apply(snapshot)
+
+func _test_activity_eta_strip(host: Node) -> void:
+	_heading("Live activity time estimates")
+	var snapshot: Dictionary = SaveManager.build_save_data().duplicate(true)
+	var strip: ActivityStrip = host.get("_strip")
+	BankManager.deserialize({})
+	PlayerData.set_level("smithing", 1)
+	BankManager.add_item_guaranteed("copper_ore", 10)
+	BankManager.add_item_guaranteed("tin_ore", 4)
+	_ok(GameManager.request_skill_action("smithing", "smelt_bronze_bar"), "start a timed recipe")
+	strip.refresh()
+	var ingredient: String = str(DataLoader.get_item("tin_ore").get("name", "Tin Ore"))
+	_ok(strip._skill_xp_bar.visible and strip._estimates.text.contains("in ≈") and strip._estimates.text.contains(ingredient + " lasts"),
+		"the activity strip shows level progress and the limiting ingredient together")
+	_ok(strip.get_combined_minimum_size().x <= 420, "the active forecast fits a narrow window")
+	BankManager.remove_item("tin_ore", 4)
+	strip._process(0.5)
+	_ok(strip._estimates.text.contains("Need more " + ingredient), "the running forecast refreshes after a stock change")
+	GameManager.request_skill_action("woodcutting", "normal_tree")
+	_ok(strip._skill_xp_bar.visible and not strip._estimates.text.contains(ingredient),
+		"a gathering action shows level progress without a material countdown")
+	SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+	_ok(not strip._skill_xp_bar.visible, "the idle strip hides the skill XP meter")
+	SaveManager._apply(snapshot)
+
 func _test_audit_fixes() -> void:
 	_heading("Audit fixes")
 	# Stall capes cannot be resold (resale with +GP% printed gold).
@@ -1643,6 +1850,51 @@ func _test_task_feedback_layout(host: Node) -> void:
 			"accepting a task keeps it visible and opens its details")
 	tasks.queue_free()
 
+func _test_first_roost_handoff(host: Node) -> void:
+	_heading("First Roost handoff")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	_ok(Goals._first_roost_suggestion().is_empty(), "Roost guidance waits for the first Scrub Fowl")
+	ProgressTracker.record_kill("chicken")
+	_eq(str(Goals.suggestions(1)[0].route.get("action_id", "")), "copper_ore", "the first suggestion identifies the missing weapon material")
+	BankManager.add_item_guaranteed("bronze_sword", 1)
+	_eq(str(Goals.suggestions(1)[0].route.screen), Screens.EQUIPMENT, "a banked sword can be equipped directly")
+	_ok(EquipmentManager.equip("bronze_sword"), "starter weapon equips")
+	BankManager.add_item_guaranteed("raw_shrimp", 2)
+	_eq(str(Goals.suggestions(1)[0].route.get("action_id", "")), "cook_shrimp", "raw food leads to its cooking action")
+	BankManager.add_item_guaranteed("shrimp", 4)
+	var roost: Dictionary = Goals.suggestions(1)[0]
+	_eq(str(roost.route.get("area_id", "")), Goals.FIRST_DUNGEON, "ready players get the Roost as the top suggestion")
+	host.call("navigate", roost.route)
+	var panel: Control = host.get("_panels")[Screens.COMBAT]
+	_ok(str(panel.get("_selected_area")) == Goals.FIRST_DUNGEON and _card_text(panel.get("_places_box")).contains("Estimate food use"),
+		"the suggestion opens the Roost preparation and food estimate")
+	var estimate: Dictionary = CombatSimulatorManager.first_dungeon_food_forecast()
+	_ok(bool(estimate.get("manual", false)) and int(estimate.get("trials", 0)) > 0, "new players get an explicit manual eating estimate")
+	var manual: Dictionary = {"food": {"shrimp": 30}, "manual_eat_threshold_percent": 70.0}
+	_eq(float(CombatSimulator._auto_eat(manual, 6.0, 10.0).heal), 30.0, "manual food preview uses full food healing below 70 percent")
+	_eq(int(CombatSimulator._auto_eat(manual, 8.0, 10.0).eaten), 0, "manual food preview waits above the threshold")
+	_eq(int(CombatSimulator._auto_eat(manual, 0.0, 10.0).eaten), 0, "manual food preview cannot eat after defeat")
+	var dungeon: Dictionary = DataLoader.get_dungeon(Goals.FIRST_DUNGEON)
+	_ok(GameManager.request_combat({"type": "dungeon", "id": Goals.FIRST_DUNGEON, "monsters": dungeon.monsters}),
+		"the recommended Roost can be entered with starter gear")
+	CombatManager.context["index"] = dungeon.monsters.size() - 1
+	CombatManager.state = CombatManager.State.RESPAWNING
+	CombatManager.respawn_timer = 0.1
+	CombatManager.tick(0.5)
+	_ok(SaveManager.load_game() and CombatManager.state == CombatManager.State.IDLE
+		and PlayerData.get_stat("dungeons_cleared", Goals.FIRST_DUNGEON) == 1.0,
+		"the automatic first-clear save reloads with combat finished and the reward recorded")
+	var next: Dictionary = Goals.suggestions(1)[0]
+	_ok(str(next.reason).contains("Stage III") and str(next.reason).contains("Repair the Fields"), "victory credits the Roost and points to the first available restoration task")
+	host.call("navigate", next.route)
+	var journal: Control = host.get("_panels")[Screens.QUESTS]
+	_eq(str(journal.get("_active_tab")), "restoration", "victory opens the Hearthfall Restoration board")
+	_ok(Quests.is_complete("hearthfall_restore_3") and not Quests.is_available("hearthfall_restore_3"), "a clear records Stage III credit before prerequisites are claimed")
+	_ok(not Goals.suggestions(6).any(func(s): return str(s.get("route", {}).get("quest_id", "")) == "hearthfall_restore_3"),
+		"generic suggestions do not tell players to claim a locked restoration task")
+	SaveManager._apply(saved)
+
 func _test_combat_screen_split(host: Node) -> void:
 	_heading("Combat navigation")
 	# This test asserts sidebar labels match live levels. Earlier suites reset the game, so rebuild
@@ -1742,11 +1994,63 @@ func _test_combat_screen_split(host: Node) -> void:
 	host.call("navigate", {"screen": Screens.COMBAT, "area_id": "air_god_dungeon"})
 	_ok(host.get("_screen") == Screens.EXPEDITIONS, "high-tier dungeon routes open Expeditions")
 
+func _test_utility_prayers() -> void:
+	_heading("Utility prayers")
+	var snapshot: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	var ids: Array[String] = ["quartermasters_blessing", "campfire_grace", "clearblood", "wayfarers_ward", "quiet_focus",
+		"mending_oath", "runekeepers_vow", "vigil_bell", "grave_tithe", "scavengers_litany"]
+	for id in ids:
+		var prayer: Dictionary = PrayerManager.get_prayer(id)
+		_ok(not prayer.is_empty() and PrayerManager.role(id) == "Utility", id + " is a real Utility prayer")
+		if prayer.is_empty():
+			continue
+		_ok(str(prayer.get("icon", id)) == id and AssetRegistry.has_asset("icons/prayers/%s.png" % id),
+			id + " loads its own imported artwork")
+		var level: int = int(prayer.level)
+		PlayerData.set_level("prayer", level - 1)
+		_ok(not PrayerManager.toggle(id), id + " is gated by its Prayer level")
+		PlayerData.set_level("prayer", level)
+		PlayerData.prayer_points = 10.0
+		_ok(PrayerManager.toggle(id), id + " activates at its required level")
+		for key in prayer.effect:
+			_eq(ModifierManager.get_modifier(str(key)), float(prayer.effect[key]), id + " applies " + str(key))
+		PrayerManager.spend_for_attack()
+		var discount: float = float(prayer.effect.get(ModifierKeys.PRAYER_COST_REDUCTION_PERCENT, 0.0))
+		_eq(PlayerData.prayer_points, 10.0 - float(prayer.prayer_point_cost) * (1.0 - discount / 100.0),
+			id + " spends points on attack")
+		PlayerData.prayer_points = 0.0
+		PrayerManager.spend_for_attack()
+		_ok(not PrayerManager.is_active(id), id + " deactivates when points run out")
+		for key in prayer.effect:
+			_eq(ModifierManager.get_modifier(str(key)), 0.0, id + " removes " + str(key))
+	PlayerData.set_level("prayer", 120)
+	PlayerData.prayer_points = 20.0
+	_ok(PrayerManager.toggle("grave_tithe") and PrayerManager.toggle("aegis_6"), "Grave Tithe can pair with an expensive prayer")
+	_eq(PrayerManager.cost_per_attack(), 3.375, "Grave Tithe discounts both active prayers together")
+	PrayerManager.deactivate_all()
+	_ok(PrayerManager.toggle("runekeepers_vow"), "Runekeeper’s Vow can be activated")
+	var magic: Dictionary = CombatSimulatorManager.build_snapshot("area", "farmlands", "magic", "")
+	var ranged: Dictionary = CombatSimulatorManager.build_snapshot("area", "farmlands", "ranged", "")
+	_eq(float(magic.get("ammo_preservation", -1.0)), 25.0, "magic supply simulation includes the rune bonus")
+	_eq(float(ranged.get("ammo_preservation", -1.0)), 0.0, "ranged supply simulation excludes the rune bonus")
+	PrayerManager.deactivate_all()
+	var world_bonus: float = ModifierManager.get_modifier(ModifierKeys.GLOBAL_DOUBLE_LOOT_PERCENT)
+	ModifierManager.register("test:monster_loot", {ModifierKeys.GLOBAL_DOUBLE_LOOT_PERCENT: 92.0})
+	_ok(PrayerManager.toggle("scavengers_litany"), "Scavenger’s Litany can be activated")
+	_eq(ModifierManager.get_modifier(ModifierKeys.GLOBAL_DOUBLE_LOOT_PERCENT), world_bonus + 92.0,
+		"the prayer adds no global doubling")
+	var before: int = BankManager.get_count("bronze_bar")
+	CombatManager._grant_loot({"loot_table": [{"item_id": "bronze_bar", "quantity": 1}]}, true)
+	_eq(BankManager.get_count("bronze_bar"), before + 2, "the prayer stacks with existing monster loot doubling")
+	ModifierManager.unregister("test:monster_loot")
+	SaveManager._apply(snapshot)
+
 func _test_prayer_expansion(host: Node) -> void:
 	_heading("Prayer progression and navigation icons")
 	GameManager.start_new_game("standard")
-	_ok(DataLoader.prayers.size() == 62 and int(DataLoader.prayers["aegis_6"]["level"]) == 120,
-		"sixty-two prayers include unlocks through level 120")
+	_ok(DataLoader.prayers.size() == 72 and int(DataLoader.prayers["aegis_6"]["level"]) == 120,
+		"seventy-two prayers include unlocks through level 120")
 	_ok(not PrayerManager.toggle("aegis_6"), "an endgame prayer is locked at level one")
 	PlayerData.set_level("prayer", 120)
 	PlayerData.prayer_points = 20.0
@@ -1780,10 +2084,14 @@ func _test_prayer_expansion(host: Node) -> void:
 	var list: VBoxContainer = panel.get("_list")
 	filter.select(0)
 	panel.call("_rebuild")
-	_ok(_prayer_cards(list) == 62, "the list previews every future prayer unlock")
+	_ok(_prayer_cards(list) == DataLoader.prayers.size(), "the list previews every future prayer unlock")
+	var utility: Node = list.get_child(list.get_child_count() - 1)
+	_ok(_prayer_cards(utility) == 10, "All prayers displays ten cards under Utility")
 	filter.select(1)
 	panel.call("_rebuild")
 	_ok(_prayer_cards(list) == 1, "Unlocked shows only the level-one prayer on a new save")
+	_ok(not (list.get_child(list.get_child_count() - 1) as Control).visible,
+		"Unlocked hides the Utility heading when none qualify")
 	filter.select(0)
 	panel.call("_rebuild")
 	for screen in [Screens.ACTION_QUEUE, Screens.COMBAT_SIMULATOR, Screens.PRAYERS, Screens.RAIDS, Screens.SETTINGS]:
@@ -2905,6 +3213,18 @@ func _test_audio() -> void:
 		_ok(_pcm_edge_is_quiet(stream.data, 0), "the sound starts from silence (no click)")
 		_ok(_pcm_edge_is_quiet(stream.data, stream.data.size() - 4), "the sound ends at silence (no click)")
 	_ok(not AudioManager.has_method("music_stream") and not AudioManager.has_method("set_music"), "AudioManager has no music player")
+	var signatures := {}
+	for id in ["special_solar_verdict", "special_starfall_rupture", "special_dawnflight",
+			"special_winter_gale", "special_verdant_pulse", "special_event_horizon", "sunrise", "eclipse"]:
+		var cue := AudioManager.sfx_stream(id)
+		_ok(cue != null and cue.get_length() > 0.25, id + " synthesizes")
+		if cue == null:
+			continue
+		var samples := cue.data
+		_ok(_pcm_edge_is_quiet(samples, 0) and _pcm_edge_is_quiet(samples, samples.size() - 4), id + " has quiet edges")
+		signatures[hash(samples)] = true
+	_eq(signatures.size(), 8, "Artifice cues have distinct waveforms")
+	_eq(audio.get("set_sounds", {}), {"legendary": "sunrise", "relic": "eclipse"}, "set sound mapping")
 	# Cache identity: the same recipe is not re-synthesized on every play.
 	_ok(AudioManager.sfx_stream("levelup") == stream, "synthesized sounds are cached")
 	# Throttling: one window honored, a different key unaffected.
@@ -2921,6 +3241,15 @@ func _test_audio() -> void:
 	_ok(sfx_bus >= 0 and AudioServer.get_bus_index("Music") < 0, "the SFX bus exists and there is no Music bus")
 	_ok(AudioServer.is_bus_mute(sfx_bus),
 		"zero volume mutes the bus")
+	AudioManager._ensure_buses()
+	var limiter_count := 0
+	for i in AudioServer.get_bus_effect_count(sfx_bus):
+		var limiter := AudioServer.get_bus_effect(sfx_bus, i) as AudioEffectHardLimiter
+		if limiter != null:
+			limiter_count += 1
+			_ok(AudioServer.is_bus_effect_enabled(sfx_bus, i) and limiter.ceiling_db <= -1.0,
+				"overlapping combat and reward sounds have peak protection")
+	_eq(limiter_count, 1, "reinitializing the SFX bus keeps exactly one limiter")
 	PlayerData.settings["sfx_volume"] = saved_sfx
 	AudioManager.apply_volumes()
 
@@ -4603,7 +4932,43 @@ func _test_content_validation() -> void:
 		if str(DataLoader.get_skill(skill_id).get("category", "")) == "non_combat":
 			_ok(covered.has(skill_id), "%s has a non-combat task" % skill_id)
 	_ok(Achievements.count() >= 380, "the milestone table loaded (%d milestones)" % Achievements.count())
+	_test_non_stronghold_dungeon_requirements()
 	print("  note: %d validation warning(s)" % warnings)
+
+func _test_non_stronghold_dungeon_requirements() -> void:
+	var id: String = "__validator_non_stronghold_requirements_test__"
+	var missing_quest: String = "__validator_missing_quest__"
+	var missing_dream: String = "__validator_missing_dream__"
+	var missing_building: String = "__validator_missing_building__"
+	var missing_item: String = "__validator_missing_entry_item__"
+	var had_original: bool = DataLoader.dungeons.has(id)
+	var original: Variant = DataLoader.dungeons.get(id)
+	DataLoader.dungeons[id] = {
+		"id": id,
+		"monsters": ["chicken"],
+		"requires_quest": missing_quest,
+		"dreamland": missing_dream,
+		"dream_hours": 1.0,
+		"requires_building": {missing_building: 1},
+		"entry_items": {missing_item: 1},
+	}
+	var validator := ContentValidator.new()
+	validator._check_endgame()
+	var messages: Array[String] = []
+	for issue in validator.issues:
+		messages.append(str(issue.get("message", "")))
+	_ok(messages.any(func(message: String) -> bool: return message.contains(id) and message.contains("unknown task")),
+		"non-stronghold dungeon quest requirements are validated")
+	_ok(messages.any(func(message: String) -> bool: return message.contains(id) and message.contains("dream requirements")),
+		"non-stronghold dungeon dream requirements are validated")
+	_ok(messages.any(func(message: String) -> bool: return message.contains(id) and message.contains(missing_building)),
+		"non-stronghold dungeon building requirements are validated")
+	_ok(messages.any(func(message: String) -> bool: return message.contains(id) and message.contains(missing_item)),
+		"non-stronghold dungeon entry items are validated")
+	if had_original:
+		DataLoader.dungeons[id] = original
+	else:
+		DataLoader.dungeons.erase(id)
 
 # =========================================================================
 #  Content lookups
@@ -8170,6 +8535,687 @@ func _test_cooking_failure_burns_materials(host: Node) -> void:
 ## A fish the player catches and cannot use is a dead end: raw_crab and raw_cave_fish were landed by
 ## Fishing and consumed by nothing, and Cookery's unlock ladder had a hole at exactly those two
 ## levels. The check is general, so a new Fishing action cannot quietly reintroduce one.
+func _test_resource_rarity() -> void:
+	_heading("Resource rarity")
+	var rarities_seen: Dictionary = {}
+	for id in DataLoader.items:
+		var item: Dictionary = DataLoader.items[id]
+		if item.get("item_type") != "resource":
+			continue
+		var authored: String = str(item.get("rarity", ""))
+		_ok(UITokens.RARITY.has(authored), "%s has an explicit resource rarity" % id)
+		rarities_seen[authored] = true
+	_ok(rarities_seen.size() == 6 and not rarities_seen.has("mythic"), "resources use all six tiers below Mythic equipment")
+	var examples: Dictionary = {
+		"normal_log": "common",
+		"willow_log": "uncommon",
+		"magic_log": "rare",
+		"raw_whale": "epic",
+		"masterwork_seal": "legendary",
+		"raw_legendary_crownfin": "legendary",
+		"sovereign_core": "relic",
+	}
+	for id in examples:
+		_ok(UIStyle.item_rarity(str(id))["key"] == examples[id], "%s displays its authored rarity" % id)
+	_ok(UITokens.rarity_for_item({"rarity": "rare", "tier": "legendary", "sell_price": 1}) == "rare",
+		"authored rarity takes precedence over legacy tier and price")
+	_ok(UITokens.rarity_for_item({"tier": "legendary", "sell_price": 0}) == "legendary",
+		"legacy rarity tiers still resolve")
+	_ok(UITokens.rarity_for_item({"tier": 6, "sell_price": 2_000}) == "rare",
+		"items with numeric tiers still use the value fallback")
+
+
+func _test_gathered_weapons() -> void:
+	_heading("Artifice weapons and signature attacks")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	for skill in ["attack", "strength", "ranged", "magic", "hitpoints"]:
+		PlayerData.set_level(skill, 120)
+	SkillManager._rng.seed = 9712
+	CombatManager._rng.seed = 7233
+	var specials: Dictionary = {}
+	var fired: Array[String] = []
+	var capture := func(id: String): fired.append(id)
+	EventBus.player_special_attack.connect(capture)
+	for recipe in DataLoader.get_skill_actions("crafting"):
+		if not str(recipe.id).begins_with("forge_find_"):
+			continue
+		var base: String = recipe.output_items.keys()[0]
+		var item: Dictionary = DataLoader.get_item(base)
+		var style: String = "melee"
+		if item.level_requirements.has("magic"):
+			style = "magic"
+		elif item.level_requirements.has("ranged"):
+			style = "ranged"
+		for id in recipe.input_items:
+			BankManager.add_item_guaranteed(id, int(recipe.input_items[id]))
+		PlayerData.set_level("crafting", int(recipe.level_required) - 1)
+		_ok(not SkillManager.check_action("crafting", recipe.id).ok, base + " respects the Artifice gate")
+		PlayerData.set_level("crafting", int(recipe.level_required))
+		_ok(SkillManager.start_action("crafting", recipe.id, 1), base + " starts")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(120.0)
+		SimulationMode.end()
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		var crafted: String = ""
+		for id in BankManager.items:
+			if id == base or str(id).begins_with(base + "__"):
+				crafted = id
+				break
+		_ok(crafted != "" and EquipmentManager.equip(crafted), base + " crafts and equips")
+		if crafted == "":
+			continue
+		_eq(UIStyle.item_rarity(crafted).key, item.rarity, base + " retains rarity")
+		_ok(AssetRegistry.item_icon(crafted).resource_path.ends_with("/items/" + base + ".png"), base + " loads unique art")
+		for supply in item.get("attack_cost_items", {}):
+			BankManager.add_item_guaranteed(supply, 200)
+		var special: Dictionary = EquipmentManager.get_weapon_special_attack(style)
+		_eq(special.get("id", ""), item.special_attack, base + " resolves its special")
+		specials[item.special_attack] = true
+		var snapshot: Dictionary = CombatSimulatorManager.build_snapshot("area", "farmlands", style, "slash")
+		_eq(snapshot.get("weapon_special", {}), special, base + " shares the special with the simulator")
+		fired.clear()
+		CombatManager.start_combat({"type": "area", "id": "farmlands", "monsters": ["chicken"], "attack_style": style})
+		CombatManager.monster_max_hp = 1000000
+		CombatManager.monster_hp = 1000000
+		for swing in range(150):
+			CombatManager._player_attack()
+			if not fired.is_empty():
+				break
+		_ok(fired.has(item.special_attack), base + " triggers its signature in live combat")
+		CombatManager.stop_combat("test")
+		EquipmentManager.unequip(ItemData.EquipmentSlot.WEAPON)
+	EventBus.player_special_attack.disconnect(capture)
+	_eq(specials.size(), 6, "six unique signature attacks")
+	SaveManager._apply(saved)
+
+
+func _test_artifice_expeditions() -> void:
+	_heading("Artifice journal and endgame expeditions")
+	var saved := SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	for skill in ["crafting", "attack", "strength", "defence", "hitpoints", "slayer", "ranged", "magic", "prayer", "summoning"]:
+		PlayerData.set_level(skill, 120)
+	Quests.deserialize({"claimed": {"expedition_charter": true}})
+	var weapon := "sunmane_edge__quality_fine"
+	BankManager.add_item_guaranteed(weapon, 1)
+	_ok(EquipmentManager.equip(weapon), "equip a quality roll for the journal")
+	var journal = load("res://scripts/ui/panels/CollectionPanel.gd").new()
+	Engine.get_main_loop().root.add_child(journal)
+	journal._tabs_box.get_child(1).pressed.emit()
+	var all := _card_text(journal)
+	_ok(all.contains("1 / 12 designs collected") and all.contains("Sunmane Edge") and all.contains("Equipped"), "journal credits a rolled weapon once")
+	_ok(all.contains("Sunrise") and all.contains("Eclipse") and all.contains("Recipe L120"), "set perks and recipe levels are visible")
+	journal._search.text = "gatekeeper pendant"
+	journal._rebuild_list(0)
+	var filtered := _card_text(journal)
+	_ok(filtered.contains("Gatekeeper Pendant") and not filtered.contains("Sunmane Edge"), "filter the journal by design")
+	journal.free()
+	_ok(not CombatManager.dungeon_lock_reason("court_of_night").is_empty(), "Nyxara requires Sunfall Crater")
+	_ok(not CombatManager.dungeon_lock_reason("worlds_end").is_empty(), "Aetherion requires Court of Night")
+	for place in ["sunfall_crater", "court_of_night", "worlds_end"]:
+		var d := DataLoader.get_dungeon(place)
+		CombatManager.player_hp = CombatManager._compute_max_hp()
+		var started := CombatManager.start_combat({"type":"dungeon", "id":place, "monsters":d.monsters, "attack_style":"melee"})
+		_ok(started, "the next expedition opens: " + place)
+		if not started: break
+		var boss := CombatManager.current_monster()
+		var attack: String = boss.special_attacks[0]
+		_ok(AudioManager.sfx_stream("boss_" + attack) != null, attack + " has sound")
+		_ok(AssetRegistry.monster_sprite(boss.id).resource_path.ends_with(boss.id + ".png"), "boss art loads for " + place)
+		var mat: String = boss.loot_table[0].item_id
+		var before := BankManager.get_count(mat)
+		var snapshot := CombatSimulatorManager._monster_record(boss.id)
+		for phase in [0,1,2]:
+			CombatManager.monster_hp = int(boss.hitpoints * [1.0,0.5,0.2][phase])
+			CombatManager._fire_due_phases()
+			_eq(CombatManager.monster_phases_fired, phase, "phase threshold " + place)
+			if place == "worlds_end":
+				var style: String = ["melee","ranged","magic"][phase]
+				_eq(MonsterMechanics.affinity_multiplier(CombatManager.current_monster(), style), 2.0, "live guard rewards " + style)
+				_eq(MonsterMechanics.affinity_multiplier(MonsterMechanics.effective(snapshot, phase), style), 2.0, "simulated guard rewards " + style)
+		CombatManager._on_monster_death()
+		CombatManager.tick(CombatManager.respawn_timer + 0.1)
+		_ok(PlayerData.completion_log.dungeons.has(place) and BankManager.get_count(mat) > before, "clear earns " + mat)
+		CombatManager.stop_combat()
+		var action := DataLoader.get_action("crafting", "refine_" + mat)
+		var output: String = action.output_items.keys()[0]
+		var owned := BankManager.get_count(output)
+		_ok(SkillManager.start_action("crafting", action.id, 1), mat + " can be refined")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(60.0)
+		SimulationMode.end()
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		_ok(BankManager.get_count(output) > owned, "refining grants " + output)
+	SaveManager._apply(saved)
+
+func _test_refill_chains() -> void:
+	_heading("Crafting chains and combat supply")
+	var saved := SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	var queue := ActionQueueManager
+	PlayerData.set_level("smithing", 10)
+	queue.add_skill_step("smithing", "smith_bronze_sword", "bronze_sword", 4, true)
+	queue.start()
+	OfflineProgression.simulate_synchronously(900.0)
+	_ok(BankManager.count_with_variants("bronze_sword") == 4 and not queue.enabled, "mine ores, smelt bars and finish swords offline")
+	queue.clear()
+	queue.add_skill_step("crafting", "craft_leather_body", "leather_body", 2, true)
+	queue.start()
+	_ok(not queue.enabled and CombatManager.state == CombatManager.State.IDLE, "combat requires explicit consent")
+	queue.clear()
+	queue.add_skill_step("crafting", "craft_leather_body", "leather_body", 2, true, true)
+	queue.start()
+	_ok(not queue.enabled and queue.last_error.contains("food"), "food reserve blocks the first fight")
+	BankManager.add_item_guaranteed("shrimp", 30)
+	PlayerData.set_level("attack", 70)
+	PlayerData.set_level("strength", 70)
+	PlayerData.set_level("defence", 70)
+	PlayerData.set_level("hitpoints", 70)
+	queue.start()
+	_ok(CombatManager.state != CombatManager.State.IDLE and CombatManager.current_monster_id == "cow", "farms the monster that drops leather")
+	SaveManager._apply(JSON.parse_string(JSON.stringify(SaveManager.build_save_data())))
+	_ok(queue.current_step().get("refill", {}).has("order"), "active combat supply survives a save round trip")
+	OfflineProgression.simulate_synchronously(900.0)
+	_ok(BankManager.count_with_variants("leather_body") == 2 and not queue.enabled and CombatManager.state == CombatManager.State.IDLE, "offline combat resumes the craft and frees the activity slot")
+	queue.clear()
+	queue.add_skill_step("crafting", "craft_leather_body", "leather_body", 4, true, true)
+	PlayerData.settings["offline_combat_enabled"] = false
+	queue.start()
+	var before := BankManager.count_with_variants("leather_body")
+	OfflineProgression.simulate_synchronously(100.0)
+	_eq(BankManager.count_with_variants("leather_body"), before, "offline combat setting blocks drop farming")
+	queue.pause()
+	_ok(CombatManager.state == CombatManager.State.IDLE, "pause stops a queue-owned combat refill")
+	queue.clear()
+	PlayerData.settings["offline_combat_enabled"] = true
+	queue.add_skill_step("fletching", "fletch_bronze_arrow", "bronze_arrow", 12, true, true)
+	queue.start()
+	OfflineProgression.simulate_synchronously(1600.0)
+	_ok(BankManager.get_count("bronze_arrow") >= 12 and not queue.enabled, "fletching chains logs, smelting byproducts and combat feathers")
+	SaveManager._apply(saved)
+
+func _test_auto_gather() -> void:
+	_heading("Automatic gathering")
+	var saved := SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	var queue := ActionQueueManager
+	queue.clear()
+	queue.add_skill_step("cooking", "cook_shrimp", "shrimp", 10)
+	queue.start()
+	_ok(not queue.enabled and not SkillManager.running, "plain cooking still pauses without fish")
+	queue.clear()
+	queue.add_skill_step("cooking", "cook_shrimp", "shrimp", 10, true)
+	queue.add_skill_step("firemaking", "burn_normal_log", "normal_log", 35, true)
+	queue.start()
+	_ok(queue.is_refilling() and SkillManager.active_action_id == "shrimp", "empty bank starts fishing")
+	var snapshot := queue.serialize()
+	queue.deserialize(snapshot)
+	_ok(queue.is_refilling(), "restore the active gathering job")
+	queue.pause()
+	_ok(not SkillManager.running, "pause stops a restored refill")
+	queue.start()
+	var report := OfflineProgression.simulate_synchronously(1800.0)
+	_ok(BankManager.get_count("shrimp") >= 10, "cook through failures to the output target")
+	_ok(queue.steps[1].completed == 35 and queue.current_index == 2, "burn exactly 35 logs across batches")
+	_ok(not queue.enabled and not SkillManager.running, "finite queue releases its slot")
+	_ok(report.processed_seconds < 1800, "finished early")
+	queue.clear()
+	queue.add_skill_step("firemaking", "burn_normal_log", "normal_log", 0, true)
+	queue.start()
+	var long_run := OfflineProgression.simulate_synchronously(3600.0)
+	_ok(queue.enabled and long_run.processed_seconds >= 3599 and queue.steps[0].completed > 400, "continuous burning gathers across an hour")
+	queue.skip_current()
+	_ok(not SkillManager.running, "skip releases a continuous job")
+	queue.clear()
+	_ok(long_run.get("refills", 0) > 5 and long_run.timeline.size() < 10, "offline report summarizes repeated batches")
+	queue.add_skill_step("smithing", "smelt_bronze_bar", "bronze_bar", 8, true)
+	queue.start()
+	OfflineProgression.simulate_synchronously(500.0)
+	_ok(BankManager.get_count("bronze_bar") >= 8 and not queue.enabled, "mine copper and tin for bronze")
+	queue.clear()
+	_ok(queue.add_skill_step("crafting", "ascend_starcrest_helm", "starcrest_helm", 1, true).is_empty(), "never automate Mythic exchanges")
+	var panel := preload("res://scripts/ui/panels/ActionQueuePanel.gd").new()
+	Engine.get_main_loop().root.add_child(panel)
+	for n in range(panel._skill_picker.item_count):
+		if panel._skill_picker.get_item_metadata(n) == "firemaking":
+			panel._skill_picker.select(n)
+			panel._fill_actions()
+			break
+	_ok(panel._auto_gather.visible and not panel._auto_gather.button_pressed, "queue offers opt-in gathering")
+	panel._auto_gather.button_pressed = true
+	panel._quantity.text = "4"
+	panel._on_add_skill()
+	_ok(queue.current_step().get("auto_gather", false), "UI opts in")
+	var draft := queue.steps.duplicate(true)
+	queue.clear()
+	panel._append_saved(draft)
+	_ok(queue.current_step().get("auto_gather", false), "saved plan preserves refill mode")
+	panel.free()
+	queue.start()
+	for tick in range(100):
+		SkillManager.tick(1.0)
+		queue.resolve_transition_now()
+		if not queue.enabled:
+			break
+	_ok(not queue.enabled and queue.steps[0].get("completed", 0) == 4, "online queue finishes after four burns")
+	queue.clear()
+	BankManager.items.clear()
+	PlayerData.set_level("firemaking", 120)
+	PlayerData.set_level("woodcutting", 1)
+	queue.add_skill_step("firemaking", "burn_yew_log", "yew_log", 4, true)
+	queue.start()
+	_ok(not queue.enabled and not SkillManager.running and queue.last_error.contains("Cannot gather"), "locked trees pause with a reason")
+	queue.clear()
+	BankManager.purchased_slots = -BankManager.BASE_SLOTS + 1
+	BankManager.add_item_guaranteed("copper_ore", 1)
+	queue.add_skill_step("firemaking", "burn_normal_log", "normal_log", 1, true)
+	queue.start()
+	_ok(not queue.enabled and not SkillManager.running and BankManager.get_count("copper_ore") == 1, "full bank pauses safely")
+	queue.clear()
+	BankManager.purchased_slots = 0
+	BankManager.add_item_guaranteed("normal_log", 5)
+	queue.add_skill_step("firemaking", "burn_normal_log", "normal_log", 3, true)
+	queue.start()
+	_ok(SkillManager.active_action_id == "burn_normal_log", "existing logs are used first")
+	queue.deserialize(queue.serialize())
+	queue.pause()
+	_ok(not SkillManager.running, "pause releases restored processing as well as gathering")
+	queue.clear()
+	SaveManager._apply(saved)
+
+func _test_mythic_ascension() -> void:
+	_heading("Mythic ascension and combat breakdown")
+	var saved := SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	for skill in DataLoader.get_skill_ids():
+		PlayerData.set_level(skill, 120)
+	var designs := 0
+	for recipe in DataLoader.get_skill_actions("crafting"):
+		if not recipe.has("upgrade_from"):
+			continue
+		designs += 1
+		var suffix := "__quality_fine__affix_warded"
+		var source := str(recipe.upgrade_from) + suffix
+		var target := str(recipe.output_items.keys()[0]) + suffix
+		BankManager.add_item_guaranteed(source, 1)
+		_ok(not SkillManager.check_action("crafting", recipe.id).ok, "requires boss drops for " + target)
+		for mat in ["fallen_sunheart", "umbra_pearl", "worldscale"]:
+			BankManager.add_item_guaranteed(mat, recipe.input_items[mat])
+		BankManager.set_protected(source)
+		_ok(not SkillManager.check_action("crafting", recipe.id).ok, "protected Relic remains safe")
+		BankManager.set_protected(source, false)
+		_ok(SkillManager.start_action("crafting", recipe.id), "ascend " + source)
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(180.0)
+		SimulationMode.end()
+		_ok(not SkillManager.running and BankManager.get_count(target) == 1 and BankManager.get_count(source) == 0, "one upgraded roll " + target)
+		for mat in ["fallen_sunheart", "umbra_pearl", "worldscale"]:
+			_eq(BankManager.get_count(mat), 0, "no free " + mat)
+		_eq(DataLoader.get_item(target).rarity, "mythic", "retains Mythic rarity")
+		_ok(EquipmentManager.equip(target), "equip " + target)
+	_eq(designs, 12, "all Mythic designs")
+	_eq(EquipmentManager.set_counts.get("relic", 0), 10, "upgrades carry Eclipse")
+	_eq(EquipmentManager.get_weapon_special_attack().get("full_set"), "relic", "Mythic special receives Eclipse")
+	var before := CombatManager.session_readout()
+	CombatManager._record_damage(25)
+	CombatManager._record_damage(50, "special")
+	CombatManager._record_damage(5, "status")
+	CombatManager.player_hp = CombatManager._compute_max_hp() - 4
+	CombatManager._restore_hp(30, "sunrise")
+	var after := CombatManager.session_readout()
+	_eq(after.normal - before.normal, 25.0, "regular subtotal")
+	_eq(after.special - before.special, 50, "special subtotal")
+	_eq(after.status - before.status, 5, "status subtotal")
+	_eq(after.damage_dealt - before.damage_dealt, 80.0, "each hit counted once")
+	_eq(after.healing - before.healing, 4.0, "overheal excluded")
+	_eq(after.sunrise - before.sunrise, 4.0, "Sunrise credit")
+	SaveManager._apply(saved)
+
+func _test_artifice_sets() -> void:
+	_heading("Artifice set bonuses")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	for skill in ["crafting", "attack", "ranged", "magic"]:
+		PlayerData.set_level(skill, 120)
+	var legendary := ["sunmane_helm", "aurora_scalemail", "aurora_platelegs", "phoenix_striders",
+		"dawnbloom_grips", "sunflight_cape", "sunwing_amulet", "deepcurrent_band", "lionheart_shield", "sunmane_edge"]
+	var relic := ["regent_of_masks", "nightstar_carapace", "nightstar_platelegs", "first_wind_sandals",
+		"everflame_gauntlets", "astral_tide_cape", "gatekeeper_pendant", "sovereign_tide_ring", "jade_wyrm_shield", "nightstar_sunderer"]
+	for id in legendary + relic + ["phoenix_arc", "dawn_orchid_staff", "wyrmwind_bow", "first_gate_scepter"]:
+		BankManager.add_item_guaranteed(id + "__quality_fine", 1)
+	var panel: Control = load("res://scripts/ui/panels/EquipmentPanel.gd").new()
+	panel.call("_ready")
+	for tier in ["legendary", "relic"]:
+		var pieces: Array = legendary if tier == "legendary" else relic
+		for n in range(10):
+			_ok(EquipmentManager.equip(pieces[n] + "__quality_fine"), "equip " + pieces[n])
+			for threshold in [2, 4, 6, 8]:
+				_eq(ModifierManager.has_source("artifice:%s:%d" % [tier, threshold]), n + 1 >= threshold,
+					"%s threshold %d with %d pieces" % [tier, threshold, n + 1])
+			if tier == "relic" and n == 4:
+				_ok(ModifierManager.has_source("artifice:legendary:4") and not ModifierManager.has_source("artifice:legendary:6"),
+					"mixed sets keep only their earned bonuses")
+			if n == 8:
+				EquipmentManager.save_current_to_set(0)
+		var full: Dictionary = EquipmentManager.get_weapon_special_attack("melee")
+		var name: String = "Sunrise" if tier == "legendary" else "Eclipse"
+		var field = load("res://scripts/ui/panels/CombatBattlefield.gd").new()
+		Engine.get_main_loop().root.add_child(field)
+		field.build(Control.new())
+		field._build_live(field._body)
+		_eq(field.special("Strike"), "Strike + " + name, "special announces " + name)
+		var crest = field._crest
+		_ok(crest != null and crest.tier == tier and crest.visible, name + " plays the matching emblem")
+		field.special("Strike")
+		_ok(field._crest == crest, "repeat triggers reuse the emblem")
+		crest._process(1.5)
+		_ok(not crest.visible and not crest.is_processing(), "emblem stops when finished")
+		panel.call("refresh")
+		_ok(_card_text(panel).contains(name) and _card_text(panel).contains("10/10"), tier + " full set is visible")
+		if tier == "legendary":
+			_ok(full.get("ignores_accuracy", false) and is_equal_approx(float(full.get("heal_fraction", 0)), 0.15), "Sunrise grants accuracy and healing")
+		else:
+			_approx(float(full.trigger_chance), 28.0, 0.001, "Eclipse boosts trigger chance")
+			_approx(float(full.damage_multiplier), 2.05 * 1.25, 0.001, "Eclipse boosts special damage")
+		var snapshot: Dictionary = CombatSimulatorManager.build_snapshot("area", "farmlands", "melee", "slash")
+		_eq(snapshot.weapon_special, full, "simulator uses the full set effect")
+		EquipmentManager.deserialize(JSON.parse_string(JSON.stringify(EquipmentManager.serialize())))
+		_eq(EquipmentManager.get_weapon_special_attack("melee"), full, "reloading restores exactly one full bonus")
+		var alternatives: Array = ["phoenix_arc", "dawn_orchid_staff"] if tier == "legendary" else ["wyrmwind_bow", "first_gate_scepter"]
+		for id in alternatives:
+			_ok(EquipmentManager.equip(id + "__quality_fine"), "swap to " + id)
+			var special: Dictionary = EquipmentManager.get_weapon_special_attack("magic" if id == alternatives[1] else "ranged")
+			_ok(special != DataLoader.get_special_attack(special.id), id + " gains the full bonus without changing its definition")
+		_ok(EquipmentManager.load_set(0), "load nine-piece preset")
+		_ok(EquipmentManager.get_weapon_special_attack("melee") == DataLoader.get_special_attack(EquipmentManager.get_weapon_special_attack("melee").get("id", "")), "preset removes full bonus")
+		_ok(EquipmentManager.equip(pieces[9] + "__quality_fine"), "restore full set")
+		EquipmentManager.unequip(9)
+		_eq(field.special("Strike"), "Strike", "incomplete set has no combat effect")
+		var reduced = PlayerData.settings.get("reduced_motion", false)
+		var forced := Motion.force_reduced
+		Motion.force_reduced = false
+		PlayerData.settings.reduced_motion = false
+		for weapon in [pieces[9], alternatives[0], alternatives[1]]:
+			var attack_id: String = DataLoader.get_item(weapon).special_attack
+			field.special("Strike", attack_id)
+			var burst = field._weapon_fx
+			_ok(burst != null and burst.visible and burst.attack == attack_id, attack_id + " plays without a full set")
+			if burst == null: continue
+			burst._process(1.5)
+			_ok(not burst.visible and not burst.is_processing(), attack_id + " finishes")
+		field.special("Strike", "unrelated")
+		_ok(field._weapon_fx == null or not field._weapon_fx.visible, "other specials skip Artifice effects")
+		PlayerData.settings.reduced_motion = true
+		field.special("Strike", full.id)
+		_ok(field._weapon_fx == null or not field._weapon_fx.visible, "reduced motion skips weapon bursts")
+		PlayerData.settings.reduced_motion = reduced
+		Motion.force_reduced = forced
+		_ok(not crest.visible, "incomplete set leaves emblem hidden")
+		field.free()
+		_eq(EquipmentManager.get_weapon_special_attack("melee"), DataLoader.get_special_attack(full.id), "removing shield restores normal special")
+		EquipmentManager.equip(pieces[8] + "__quality_fine")
+	panel.free()
+	SaveManager._apply(saved)
+
+
+func _test_gathered_gear() -> void:
+	_heading("Legendary and Relic Artifice equipment")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	SkillManager._rng.seed = 4302
+	var seen: Dictionary = {}
+	var materials: Dictionary = {}
+	for recipe in DataLoader.get_skill_actions("crafting"):
+		if not str(recipe.id).begins_with("bind_find_"):
+			continue
+		var base: String = recipe.output_items.keys()[0]
+		var item: Dictionary = DataLoader.get_item(base)
+		var level: int = int(recipe.level_required)
+		var slot: int = int(item.equipment_slot)
+		var key: String = "%s/%d" % [item.rarity, slot]
+		_ok(not seen.has(key), base + " has its own slot within its tier")
+		seen[key] = true
+		PlayerData.set_level("crafting", level)
+		_ok(not SkillManager.check_action("crafting", recipe.id).ok, base + " requires materials")
+		for id in recipe.input_items:
+			BankManager.add_item_guaranteed(id, int(recipe.input_items[id]))
+			if DataLoader.get_item(id).get("rarity", "") in ["legendary", "relic"]:
+				materials[id] = true
+		PlayerData.set_level("crafting", level - 1)
+		_ok(not SkillManager.check_action("crafting", recipe.id).ok, base + " respects its Artifice level")
+		PlayerData.set_level("crafting", level)
+		# Isolate recipe costs from the player's per-unit preservation rolls.
+		ModifierManager.register("test:gear_cost", {"crafting_preservation_percent": -100})
+		_ok(SkillManager.start_action("crafting", recipe.id, 1), base + " starts")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(120.0)
+		SimulationMode.end()
+		ModifierManager.unregister("test:gear_cost")
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		var crafted: String = ""
+		for id in BankManager.items:
+			if id == base or str(id).begins_with(base + "__"):
+				crafted = id
+				break
+		_ok(crafted != "", base + " reaches storage")
+		if crafted == "":
+			continue
+		for id in recipe.input_items:
+			_eq(BankManager.get_count(id), 0, base + " consumes " + str(id))
+		_eq(UIStyle.item_rarity(crafted).key, item.rarity, base + " keeps its rarity after quality rolls")
+		_ok(AssetRegistry.item_icon(crafted).resource_path.ends_with("/items/" + base + ".png"), base + " has unique artwork")
+		var before: Dictionary = {}
+		for modifier in item.passive_modifiers:
+			before[modifier] = ModifierManager.get_modifier(modifier)
+		_ok(EquipmentManager.equip(crafted), base + " equips")
+		for modifier in item.passive_modifiers:
+			var gain: float = ModifierManager.get_modifier(modifier) - float(before[modifier])
+			_ok(gain >= float(item.passive_modifiers[modifier]), base + " applies " + modifier)
+		_ok(EquipmentManager.unequip(slot), base + " unequips")
+	for tier in ["legendary", "relic"]:
+		for slot in [0, 1, 2, 3, 4, 5, 6, 7, 9]:
+			_ok(seen.has("%s/%d" % [tier, slot]), "%s gear covers slot %d" % [tier, slot])
+	_eq(materials.size(), 26, "every Legendary and Relic gathering find has a gear recipe")
+	SaveManager._apply(saved)
+
+
+func _test_extended_gathering_variants() -> void:
+	_heading("Gathering finds and Artifice yields")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	PlayerData.set_level("crafting", 120)
+	PlayerData.set_level("farming", 120)
+	PlayerData.set_level("ranching", 120)
+	PlayerData.add_gp(100000)
+	# Hold every find, its ordinary drops and the processed outputs in one run.
+	BankManager.purchased_slots = 200
+	SkillManager._rng.seed = 29147
+	FarmingManager._rng.seed = 903
+	RanchingManager._rng.seed = 908
+	SimulationMode.begin()
+	var finds: Array[String] = []
+	for skill in ["woodcutting", "mining", "fishing", "thieving", "agility", "archaeology", "harvesting",
+			"cartography", "lostfinding", "riftkeeping", "farming"]:
+		var legendary_count: int = 0
+		var relic_count: int = 0
+		PlayerData.set_level(skill, 120)
+		var count: int = 0
+		for action in DataLoader.get_skill_actions(skill):
+			for drop in action.get("secondary_outputs", []):
+				var id: String = str(drop.item_id)
+				if DataLoader.get_action("crafting", "process_" + id).is_empty():
+					continue
+				finds.append(id)
+				count += 1
+				if DataLoader.get_item(id).rarity == "legendary":
+					legendary_count += 1
+					_ok(int(action.level_required) >= 110, id + " is a high-level find")
+					_ok(is_equal_approx(float(drop.chance), 0.02 if skill == "farming" else 0.002),
+						id + " has legendary drop odds")
+				if DataLoader.get_item(id).rarity == "relic":
+					relic_count += 1
+					_ok(int(action.level_required) >= 110, id + " is a high-level relic")
+					_ok(is_equal_approx(float(drop.chance), 0.01 if skill == "farming" else 0.0005),
+						id + " has relic drop odds")
+				if skill == "farming":
+					var seed_id: String = FarmingManager.seed_id_for_action(action.id)
+					for attempt in range(1500):
+						var plot: int = FarmingManager.plant_first_free(seed_id, false)
+						if plot < 0:
+							break
+						FarmingManager.plots[plot].alive = true
+						FarmingManager.plots[plot].planted_unix = 1
+						var harvest: Dictionary = FarmingManager.harvest_all()
+						if harvest.items.has(id):
+							break
+				else:
+					for input_id in action.get("input_items", {}):
+						BankManager.add_item_guaranteed(input_id, int(action.input_items[input_id]))
+					_ok(SkillManager.start_action(skill, action.id), action.id + " is selectable")
+					for attempt in range(30000):
+						if SkillManager._produce_outputs(action).has(id):
+							break
+					SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		var expected: int = {"fishing": 1, "woodcutting": 2, "mining": 2}.get(skill, 4)
+		_eq(count, expected, skill + " has Artifice finds")
+		_eq(relic_count, 1, skill + " has a relic find")
+		if skill != "fishing":
+			_eq(legendary_count, 1, skill + " has a legendary find")
+	for animal in ["alpaca", "dusk_kirin", "aurora_drake", "celestial_dragon"]:
+		var species: Dictionary = RanchingManager.species(animal)
+		if animal == "celestial_dragon":
+			_eq(DataLoader.get_item(species.bonus_produce).rarity, "relic", "Celestial Dragon yields a relic horn")
+			_ok(is_equal_approx(float(species.bonus_chance), 0.01), "Celestial Dragon rolls at 1% per cycle")
+		if animal == "aurora_drake":
+			_eq(DataLoader.get_item(species.bonus_produce).rarity, "legendary", "Aurora Drake yields a legendary scale")
+			_ok(is_equal_approx(float(species.bonus_chance), 0.02), "Aurora Drake rolls once at 2% per cycle")
+		var index: int = RanchingManager.pens.size()
+		BankManager.add_item_guaranteed(species.stock, 1)
+		_ok(RanchingManager.build_pen() and RanchingManager.stock(index, animal), animal + " pen stocked")
+		RanchingManager.pens[index].feed = 100000.0
+		RanchingManager.advance(float(species.seconds) * 1200.0)
+		_ok(RanchingManager.collect(index), animal + " produce collected")
+		finds.append(str(species.bonus_produce))
+	SimulationMode.end()
+	_eq(finds.size(), 41, "all gathering variants have sources")
+	for id in finds:
+		_ok(BankManager.get_count(id) > 0, id + " reached storage")
+		_ok(AssetRegistry.item_icon(id).resource_path == "res://assets/icons/items/%s.png" % id, id + " has unique art")
+		var recipe: Dictionary = DataLoader.get_action("crafting", "process_" + id)
+		var quantity: int = {"rare": 4, "epic": 8, "legendary": 16, "relic": 32}[DataLoader.get_item(id).rarity]
+		var product: String = recipe.output_items.keys()[0]
+		var before: int = BankManager.get_count(product)
+		_ok(SkillManager.start_action("crafting", recipe.id, 1), id + " can be processed")
+		SkillManager.simulate_elapsed(120.0)
+		_ok(BankManager.get_count(product) >= before + quantity, id + " produces its full yield")
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+	SaveManager._apply(saved)
+
+
+func _test_gathering_variants() -> void:
+	_heading("Rare and Epic gathering variants")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	var variants: Array[Array] = [
+		["woodcutting", "willow_tree", "willow_log", "figured_silverleaf_log", "rare", 0.03, "fletching", "mill_figured_silverleaf", "willow_log", 4],
+		["woodcutting", "magic_tree", "magic_log", "witchpine_heartwood", "epic", 0.0075, "fletching", "mill_witchpine_heartwood", "magic_log", 8],
+		["mining", "iron_ore", "iron_ore", "rich_iron_ore", "rare", 0.03, "smithing", "smelt_rich_iron", "iron_bar", 4],
+		["mining", "runite_ore", "runite_ore", "pristine_starforge_ore", "epic", 0.0075, "smithing", "smelt_pristine_starforge", "runite_bar", 8],
+		["fishing", "lobster", "raw_lobster", "raw_blue_fen_lobster", "rare", 0.03, "cooking", "cook_blue_fen_lobster", "lobster", 4],
+		["fishing", "whale", "raw_whale", "raw_pearlback_leviathan", "epic", 0.0075, "cooking", "cook_pearlback_leviathan", "whale", 8],
+	]
+	var rng_seed: int = 8942
+	for entry in variants:
+		var skill: String = entry[0]
+		var action_id: String = entry[1]
+		var base: String = entry[2]
+		var variant: String = entry[3]
+		_ok(AssetRegistry.item_icon(variant).resource_path == "res://assets/icons/items/%s.png" % variant,
+			variant + " uses its own imported artwork")
+		var craft_skill: String = entry[6]
+		var recipe_id: String = entry[7]
+		var output: String = entry[8]
+		var action: Dictionary = DataLoader.get_action(skill, action_id)
+		var recipe: Dictionary = DataLoader.get_action(craft_skill, recipe_id)
+		_eq(UIStyle.item_rarity(variant)["key"], entry[4], variant + " displays the authored rarity")
+		var chance: float = 0.0
+		for drop in action.get("secondary_outputs", []):
+			if drop.get("item_id") == variant:
+				chance = float(drop.get("chance"))
+		_ok(is_equal_approx(chance, entry[5]), variant + " is a bonus drop at the intended rate")
+		var level: int = int(action["level_required"])
+		PlayerData.set_level(skill, level)
+		var base_before: int = BankManager.get_count(base)
+		SkillManager._rng.seed = rng_seed
+		rng_seed += 1
+		_ok(SkillManager.start_action(skill, action_id, 1800), action_id + " starts through the normal gathering loop")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(36000.0)
+		SimulationMode.end()
+		_ok(BankManager.get_count(base) > base_before and BankManager.get_count(variant) > 0,
+			variant + " reaches the bank alongside the regular resource")
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		if recipe.is_empty():
+			_ok(false, variant + " has a processing recipe")
+			continue
+		PlayerData.set_level(craft_skill, int(recipe["level_required"]))
+		var variant_before: int = BankManager.get_count(variant)
+		var output_before: int = BankManager.get_count(output)
+		_ok(SkillManager.start_action(craft_skill, recipe_id, 1), recipe_id + " starts with the gathered variant")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(60.0)
+		SimulationMode.end()
+		_ok(BankManager.get_count(variant) == variant_before - 1
+			and BankManager.get_count(output) >= output_before + int(entry[9]),
+			variant + " processes into the advertised yield")
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+	SaveManager._apply(saved)
+
+
+func _test_fishing_expansion() -> void:
+	_heading("New and legendary catches")
+	var saved: Dictionary = SaveManager.build_save_data().duplicate(true)
+	GameManager.start_new_game("standard")
+	var catches: Dictionary = {"glimmer_dace": 16, "saffron_snapper": 57, "rimefin_grayling": 82,
+		"blackwater_tarpon": 97, "moonveil_oarfish": 112, "thunderjaw_gar": 110,
+		"abyssglass_coelacanth": 115, "legendary_crownfin": 120}
+	_ok(AssetRegistry.item_icon("raw_whale").resource_path.ends_with("icons/items/raw_whale.png"), "the Leviathan activity resolves to the redrawn raw catch icon")
+	for id in catches:
+		var fish_id: String = str(id)
+		var raw_id: String = "raw_" + fish_id
+		var action_id: String = "fish_" + fish_id
+		var cooking_id: String = "cook_" + fish_id
+		var level: int = int(catches[id])
+		var action: Dictionary = DataLoader.get_action("fishing", action_id)
+		var recipe: Dictionary = DataLoader.get_action("cooking", cooking_id)
+		if action.is_empty() or recipe.is_empty():
+			_ok(false, fish_id + " has both fishing and cooking actions")
+			continue
+		PlayerData.set_level("fishing", level - 1)
+		_ok(not SkillManager.start_action("fishing", action_id, 4), fish_id + " remains locked below its level")
+		PlayerData.set_level("fishing", level)
+		SkillManager._rng.seed = 7829 + level
+		_ok(SkillManager.start_action("fishing", action_id, 4), fish_id + " unlocks on schedule")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(1800.0)
+		SimulationMode.end()
+		_ok(BankManager.get_count(raw_id) >= 4, fish_id + " can be caught through the normal loop")
+		_ok(AssetRegistry.item_icon(raw_id).resource_path.ends_with("/" + raw_id + ".png"), fish_id + " loads its own imported artwork")
+		_eq(int(recipe.level_required), level, fish_id + " has a matching Cookery unlock")
+		PlayerData.set_level("cooking", level)
+		_ok(SkillManager.start_action("cooking", cooking_id, 0), fish_id + " can enter Cookery")
+		SimulationMode.begin()
+		SkillManager.simulate_elapsed(600.0)
+		SimulationMode.end()
+		_ok(BankManager.get_count(fish_id) > 0 and BankManager.get_count(raw_id) == 0, fish_id + " produces edible food and uses the raw catch")
+		if fish_id in ["thunderjaw_gar", "abyssglass_coelacanth", "legendary_crownfin"]:
+			_eq(UITokens.rarity_for_item(DataLoader.get_item(raw_id)), "legendary", fish_id + " displays its legendary tier")
+			_ok(float(action.get("success_chance", 1.0)) < 0.5, fish_id + " has a rare landing chance")
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+	_eq(int(DataLoader.get_skill("fishing").mastery_challenge_reward.legendary_crownfin), 5, "the original Crownfin mastery reward still grants five")
+	SaveManager._apply(saved)
+
 func _test_raw_fish_are_consumed() -> void:
 	_heading("Every raw fish is consumed by something")
 	var consumed: Dictionary = {}
@@ -9717,6 +10763,17 @@ func _test_lifetime_stats_screen(host: Node) -> void:
 # =========================================================================
 #  Settings gaps: autosave cadence, game speed, notification categories
 # =========================================================================
+
+func _test_panel_lifetime() -> void:
+	_heading("Workspace panel lifetime")
+	var shell = load("res://scripts/ui/MainUI.gd").new()
+	var recovery: Control = shell._panel_for(Screens.RECOVERY)
+	_ok(shell._panel_for(Screens.RECOVERY) == recovery, "recovery reuses its cached panel")
+	_ok(recovery.get_signal_connection_list("navigated").size() == 1, "recovery navigation is wired once")
+	shell.free()
+	_ok(not is_instance_valid(recovery), "destroying the shell releases detached screens")
+	if is_instance_valid(recovery):
+		recovery.free()
 
 ## The three settings added to Settings (autosave cadence, game speed, notification categories)
 ## have the three properties every setting must have, and the reset action has one more: it must

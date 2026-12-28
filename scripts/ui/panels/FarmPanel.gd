@@ -230,7 +230,7 @@ func _plot_card(index: int, name_text: String) -> Control:
 	col.add_child(identity)
 
 	var scene := UIStyle.hbox(UITokens.SP_4)
-	scene.add_child(Art.plot_picture(plot["type"], state))
+	scene.add_child(Art.plot_picture(plot["type"], state, seed))
 	var details := UIStyle.vbox(UITokens.SP_2)
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -243,6 +243,12 @@ func _plot_card(index: int, name_text: String) -> Control:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	crop_row.add_child(title)
 	details.add_child(crop_row)
+	if seed != "":
+		var action: Dictionary = DataLoader.get_action("farming", FarmingManager.action_id_for_seed(seed))
+		for drop in action.get("secondary_outputs", []):
+			var id: String = str(drop.item_id)
+			details.add_child(Art.label("%s · %.0f%% at harvest" % [DataLoader.get_item(id).name,
+				100.0 * float(drop.chance)], UIStyle.item_rarity(id).color, UITokens.FONT_SMALL))
 	var state_label := Art.label(_state_text(index, state))
 	details.add_child(state_label)
 	var bar: ProgressBar = null
