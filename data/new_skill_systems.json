@@ -54,6 +54,8 @@
     },
     {
       "id": "alpaca",
+      "bonus_produce": "silken_fleece",
+      "bonus_chance": 0.15,
       "name": "Alpaca",
       "level": 22,
       "stock": "ranch_alpaca",
@@ -210,6 +212,8 @@
     },
     {
       "id": "dusk_kirin",
+      "bonus_produce": "amethyst_antlers",
+      "bonus_chance": 0.05,
       "name": "Dusk Kirin",
       "level": 92,
       "stock": "ranch_dusk_kirin",
@@ -249,6 +253,8 @@
     },
     {
       "id": "celestial_dragon",
+      "bonus_produce": "celestial_dragon_horn",
+      "bonus_chance": 0.01,
       "name": "Celestial Dragon",
       "level": 115,
       "stock": "ranch_celestial_dragon",
@@ -262,6 +268,8 @@
     },
     {
       "id": "aurora_drake",
+      "bonus_produce": "aurora_drake_scale",
+      "bonus_chance": 0.02,
       "name": "Aurora Drake",
       "level": 118,
       "stock": "ranch_aurora_drake",

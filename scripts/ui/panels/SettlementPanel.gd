@@ -5,6 +5,7 @@ signal navigated(route: Dictionary)
 signal context_changed(ctx: Dictionary)
 
 const Art = preload("res://scripts/ui/panels/SettlementArt.gd")
+const Lanternfen = preload("res://scripts/ui/panels/LanternfenStory.gd")
 const PAGES := {
 	"town": ["Locations", "township_building_homes"],
 	"stores": ["Stores", "township_building_storehouse"],
@@ -24,6 +25,8 @@ var _hero_role: Label
 var _tick_label: Label
 var _tick_progress: ProgressBar
 var _landscapes: Dictionary = {}
+var _lanternfen: Lanternfen
+var _marsh_landscapes: Array[Texture2D] = []
 var _location := TownshipManager.DEFAULT_LOCATION
 var _location_grid: GridContainer
 var _location_buttons: Dictionary = {}
@@ -44,6 +47,8 @@ func _ready() -> void:
 	for id in TownshipManager.LOCATIONS:
 		_landscapes[id] = Art.art(TownshipManager.LOCATIONS[id].art)
 	_wonder_art = Art.art("wonders.webp")
+	for image in Lanternfen.LANDSCAPES:
+		_marsh_landscapes.append(Art.art(image))
 	_build_hero()
 	_build_navigation()
 
@@ -53,6 +58,12 @@ func _ready() -> void:
 	_location_grid = Art.grid()
 	places.add_child(_location_grid)
 	_build_location_buttons()
+	_lanternfen = Lanternfen.new()
+	_lanternfen.hide()
+	town.add_child(_lanternfen)
+	_lanternfen.navigated.connect(func(route): navigated.emit(route))
+	_lanternfen.market_requested.connect(func(): _select_page("trader"))
+	EventBus.quest_reward_claimed.connect(_lanternfen_claimed)
 	var stores := Art.section("Shared stores", Art.resource_icon("goods"),
 		"All locations produce into and build from these same stores.")
 	_pages["stores"].add_child(stores)
@@ -193,6 +204,12 @@ func _update_location_header() -> void:
 	_hero_role.text = TownshipManager.LOCATIONS[_location].role
 	_hero_art.texture = _wonder_art if _page == "wonders" else (
 		_landscapes[_location] if using_location else _landscapes[TownshipManager.DEFAULT_LOCATION])
+	_lanternfen.visible = using_location and _location == "marsh"
+	if _lanternfen.visible:
+		var current := Lanternfen.stage()
+		_hero_role.text = Lanternfen.TITLES[current]
+		if _marsh_landscapes[current] != null:
+			_hero_art.texture = _marsh_landscapes[current]
 	match _page:
 		"town":
 			_hero_title.text = TownshipManager.LOCATIONS[_location].name
@@ -263,6 +280,7 @@ func refresh() -> void:
 		return
 	_hero_details.text = "Township Lv %d  ·  %d residents  ·  %s XP/h" % [
 		PlayerData.get_level("township"), TownshipManager.productions_population(), UIStyle.fmt(TownshipManager.xp_per_hour())]
+	_update_location_header()
 	_update_clock()
 	match _page:
 		"town":
@@ -284,6 +302,12 @@ func _update_clock() -> void:
 	var seconds: float = TownshipManager.seconds_to_next_tick()
 	_tick_label.text = "Production in %s" % UIStyle.fmt_duration(ceilf(seconds))
 	_tick_progress.value = TownshipManager.SECONDS_PER_TICK - seconds
+	_lanternfen.refresh()
+
+
+func _lanternfen_claimed(id: String) -> void:
+	if id in [Lanternfen.TIMBER, Lanternfen.REOPEN]:
+		refresh()
 
 
 func _refresh_project_costs() -> void:

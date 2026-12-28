@@ -442,7 +442,7 @@ func _item_row(r: Dictionary) -> Control:
 	name_row.add_child(UIStyle.label(str(item.get("name", item_id)), false, UITokens.FONT_BODY))
 	var rarity: Dictionary = UIStyle.item_rarity(item_id)
 	name_row.add_child(Widgets.badge(str(rarity["label"]), rarity["color"],
-		"Presentation rarity derived from tier and value"))
+		"Item rarity"))
 	if bool(r["protected"]):
 		name_row.add_child(Widgets.badge("Protected", UITokens.GREEN, "Never sold by bulk actions"))
 	if bool(r["favorite"]):

@@ -26,7 +26,7 @@ const STATUS_FAMILIES := {
 
 static func affinity_multiplier(monster: Dictionary, style: String) -> float:
     if (monster.get("weak_to", []) as Array).has(style):
-        return WEAK_MULTIPLIER
+        return 2.0 if monster.get("rotating_guard", false) else WEAK_MULTIPLIER
     if (monster.get("resists", []) as Array).has(style):
         return RESIST_MULTIPLIER
     return 1.0
@@ -69,6 +69,10 @@ static func effective(monster: Dictionary, fired: int) -> Dictionary:
             result["max_hit"] = roundi(float(result.get("max_hit", 0)) * float(phase["max_hit_multiplier"]))
         if phase.has("attack_type"):
             result["attack_type"] = phase["attack_type"]
+            if monster.get("rotating_guard", false):
+                var counter := {"melee": "magic", "magic": "ranged", "ranged": "melee"}
+                result["weak_to"] = [counter[result.attack_type]]
+                result["resists"] = [counter[result.weak_to[0]]]
         if phase.has("add_passives"):
             var passives: Array = result.get("passives", []).duplicate()
             for passive_id in phase["add_passives"]:

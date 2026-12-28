@@ -72,7 +72,7 @@ func cost_per_attack() -> float:
     var total: float = 0.0
     for prayer_id in PlayerData.active_prayers:
         total += float(get_prayer(prayer_id).get("prayer_point_cost", 0.0))
-    var reduction: float = ModifierManager.get_modifier(ModifierKeys.PRAYER_COST_REDUCTION_PERCENT)
+    var reduction: float = clampf(ModifierManager.get_modifier(ModifierKeys.PRAYER_COST_REDUCTION_PERCENT), 0.0, 100.0)
     return total * (1.0 - reduction / 100.0)
 
 ## Spend points for one attack. Deactivates prayers if points run out.
@@ -91,6 +91,7 @@ func spend_for_attack() -> void:
 func role(prayer_id: String) -> String:
     var prayer: Dictionary = get_prayer(prayer_id)
     if str(prayer.get("type", "")).begins_with("protect"): return "Protection"
+    if str(prayer.get("role", "")) == "Utility": return "Utility"
     for key in prayer.get("effect", {}):
         if "evasion" in str(key) or "damage_reduction" in str(key) or "hitpoints" in str(key): return "Defensive"
     for key in prayer.get("effect", {}):

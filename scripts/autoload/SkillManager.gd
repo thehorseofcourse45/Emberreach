@@ -30,6 +30,7 @@ enum StopReason {
 	OFFLINE_LIMIT,       ## the bounded offline simulation ran out of budget
 }
 
+const BrewStages = preload("res://scripts/core/BrewStages.gd")
 const RuneWards = preload("res://scripts/core/RuneWards.gd")
 const CraftQualityScript = preload("res://scripts/core/CraftingQuality.gd")
 
@@ -52,6 +53,9 @@ var total_action_count: int = 0    ## completed actions since the action last st
 var repeat_target: int = 0         ## 0 == repeat until stopped; >0 == stop at this count
 var stop_reason: int = StopReason.NONE
 var stop_detail: String = ""
+var brew_hands_on: bool = false
+var brew_step: int = 0
+var _brew_stage_count: int = 0
 
 # Mining / harvesting node state (nodes deplete and respawn).
 var node_hp: int = 0
@@ -143,7 +147,7 @@ func project_blocker(data: Dictionary) -> String:
 func can_perform(skill_id: String, action_id: String) -> bool:
 	return bool(check_action(skill_id, action_id)["ok"])
 
-func start_action(skill_id: String, action_id: String, target_quantity: int = 0) -> bool:
+func start_action(skill_id: String, action_id: String, target_quantity: int = 0, hands_on: bool = false) -> bool:
 	if skill_id != "enchanting" or str(EnchantingManager.pending.get("action", "")) != action_id:
 		EnchantingManager.pending = {}
 	var check: Dictionary = check_action(skill_id, action_id)
@@ -163,6 +167,7 @@ func start_action(skill_id: String, action_id: String, target_quantity: int = 0)
 	total_action_count = 0
 	current_interval = _compute_interval()
 	var data: Dictionary = DataLoader.get_action(skill_id, action_id)
+	_set_brewing(hands_on and skill_id == BrewStages.SKILL, data)
 	_roll_richness()
 	node_respawn_timer = 0.0
 	stun_timer = 0.0
@@ -187,6 +192,7 @@ func stop_action(reason: int = StopReason.PLAYER, detail: String = "") -> void:
 	paused = false
 	active_skill = ""
 	active_action_id = ""
+	_set_brewing(false)
 	progress = 0.0
 	stun_timer = 0.0
 	node_hp = 0
@@ -202,6 +208,23 @@ func stop_action(reason: int = StopReason.PLAYER, detail: String = "") -> void:
 				EventBus.notify(detail, "warn" if reason != StopReason.PLAYER else "info")
 			EventBus.action_stopped.emit(prev_skill, prev_action)
 			EventBus.activity_changed.emit()
+
+func _set_brewing(hands_on: bool, action: Dictionary = {}) -> void:
+	brew_hands_on = hands_on
+	brew_step = 0
+	_brew_stage_count = BrewStages.recipe(action).size() if hands_on else 0
+
+func _brew_stage_end() -> float:
+	return current_interval * float(brew_step + 1) / float(_brew_stage_count)
+
+func brew_waiting() -> bool:
+	return running and brew_hands_on and brew_step < _brew_stage_count and progress >= _brew_stage_end()
+
+func confirm_brew_step() -> bool:
+	if GameManager.is_paused or paused or not brew_waiting():
+		return false
+	brew_step += 1
+	return true
 
 func get_action_data() -> Dictionary:
 	if active_skill == "":
@@ -267,12 +290,22 @@ func tick(delta: float, emit_progress: bool = true) -> void:
 		delta -= respawning
 	if delta <= 0.0:
 		return
+	if brew_hands_on and brew_step < _brew_stage_count:
+		var previous := progress
+		progress = minf(progress + delta, _brew_stage_end())
+		if emit_progress and progress != previous and not SimulationMode.is_silent():
+			EventBus.action_tick.emit(active_skill, active_action_id, progress / current_interval)
+		return
 	progress += delta
 	if emit_progress and not SimulationMode.is_silent():
 		EventBus.action_tick.emit(active_skill, active_action_id, progress / maxf(current_interval, 0.001))
 	while running and not paused and progress >= current_interval:
 		progress -= current_interval
+		if brew_hands_on:
+			# A fresh batch requires its own timed stages and confirmations.
+			progress = 0.0
 		perform_action()
+		brew_step = 0
 		if not running:
 			return
 		current_interval = _compute_interval()
@@ -300,6 +333,8 @@ func _success_chance(data: Dictionary) -> float:
 
 ## Complete one action. Returns {success, xp, items, stop}.
 func perform_action() -> Dictionary:
+	if brew_hands_on and brew_step < _brew_stage_count:
+		return {"success": false, "stop": "brewing_step"}
 	var data: Dictionary = get_action_data()
 	if data.is_empty():
 		stop_action(StopReason.PLAYER)
@@ -351,19 +386,37 @@ func perform_action() -> Dictionary:
 	#    EventDirector claims one-shot card effects here — on a real attempt only, never on an
 	#    early stop — and draws no RNG of its own, so the stream order below is unchanged.
 	var event_mods: Dictionary = EventDirector.begin_action(active_skill, active_action_id)
-	if _rng.randf() > _success_chance(data) + float(event_mods["success_delta"]):
+	if not data.has("upgrade_from") and _rng.randf() > _success_chance(data) + float(event_mods["success_delta"]):
 		var waste: Dictionary = _on_action_failure(data)
 		if not SimulationMode.is_silent():
 			EventBus.action_completed.emit(active_skill, active_action_id,
 				{"success": false, "items": waste})
+		if ActionQueueManager.needs_refill(active_skill, active_action_id, data, false):
+			stop_action(StopReason.TARGET_REACHED)
 		return {"success": false, "stop": "", "items": waste}
 
 	# Momentum: this attempt SUCCEEDED — climb BEFORE granting, so the reward reflects the streak
 	# it just extended (capped). The failure branch above wiped it through _on_action_failure.
 	_apply_momentum(true)
 	# 2) Consume inputs (with preservation chance), then produce outputs (with doubling).
-	_consume_inputs(data, bool(data.get("enchant_job", false)))
-	var produced: Dictionary = _produce_outputs(data)
+	var produced: Dictionary
+	if data.has("upgrade_from"):
+		# Resolve before spending. Exactly one roll transfers, including its affix.
+		var base := str(data.upgrade_from)
+		var source := str(space.source)
+		var result := str(space.result)
+		var cost: Dictionary = data.input_items.duplicate()
+		cost.erase(base)
+		_consume_inputs({"input_items": cost}, true)
+		BankManager.remove_item(source, 1)
+		SimulationMode.bump(SimulationMode.BUCKET_ITEMS_CONSUMED, source, 1.0)
+		BankManager.add_item_guaranteed(result, 1)
+		ProgressTracker.record_item_crafted(result.get_slice("__", 0), 1)
+		SimulationMode.bump(SimulationMode.BUCKET_ITEMS_PRODUCED, result, 1.0)
+		produced = {result: 1}
+	else:
+		_consume_inputs(data, bool(data.get("enchant_job", false)))
+		produced = _produce_outputs(data)
 
 	# 3) Grant skill XP (multipliers applied) and mastery XP.
 	var xp: float = float(data.get("base_xp", 0.0)) * ModifierManager.get_skill_xp_multiplier(active_skill)
@@ -396,16 +449,34 @@ func perform_action() -> Dictionary:
 		EventBus.action_completed.emit(active_skill, active_action_id, rewards)
 	# 4) Queue/target handling. A target occupies the same single activity slot; it does not
 	#    create a parallel worker.
-	if data.has("research_unlock") or bool(data.get("enchant_job", false)):
+	if data.has("upgrade_from"):
+		stop_action(StopReason.TARGET_REACHED, "Mythic upgrade complete")
+	elif data.has("research_unlock") or bool(data.get("enchant_job", false)):
 		stop_action(StopReason.TARGET_REACHED, "Research complete" if data.has("research_unlock") else "Enchantment work complete")
 	elif repeat_target > 0 and total_action_count >= repeat_target:
 		stop_action(StopReason.TARGET_REACHED, "%s ×%d complete" % [str(data.get("name", active_action_id)), repeat_target])
+	elif ActionQueueManager.needs_refill(active_skill, active_action_id, data, true):
+		stop_action(StopReason.TARGET_REACHED)
 	elif ActionQueueManager.skill_target_reached(active_skill, active_action_id):
 		stop_action(StopReason.TARGET_REACHED, "Queue target reached")
 	return rewards
 
 ## Refuse an action whose output cannot be stored, rather than creating then deleting items.
 func _check_output_space(data: Dictionary) -> Dictionary:
+	if data.has("upgrade_from"):
+		var base := str(data.upgrade_from)
+		var source := ""
+		for id in BankManager.items:
+			if str(id).get_slice("__", 0) != base or BankManager.is_protected(id):
+				continue
+			if source == "" or id == base:
+				source = id
+		if source == "":
+			return {"ok": false, "reason": "protected", "detail": "Unprotect a banked Relic to ascend it."}
+		var result := str(data.output_items.keys()[0]) + source.substr(base.length())
+		if BankManager.is_full() and not BankManager.items.has(result) and BankManager.get_count(source) > 1:
+			return {"ok": false, "reason": "storage", "detail": "Free a slot for the Mythic upgrade."}
+		return {"ok": true, "reason": "", "detail": "", "source": source, "result": result}
 	for item_id in (data.get("output_items", {}) as Dictionary).keys():
 		if not BankManager.items.has(str(item_id)) and BankManager.is_full():
 			return {"ok": false, "reason": "storage",
@@ -451,7 +522,8 @@ func _on_action_failure(data: Dictionary) -> Dictionary:
 	if not SimulationMode.is_silent():
 		# Name what the failure left behind, so the player sees the loss rather than a bare
 		# "Failed". A failure that quietly eats a fish reads as a bug, not as cooking.
-		var note: String = "Failed: %s" % str(data.get("name", active_action_id))
+		var action_name: String = str(data.get("name", active_action_id))
+		var note: String = "%s slipped the line." % action_name if active_skill == "fishing" else "Failed: %s" % action_name
 		if not waste.is_empty():
 			var names: Array[String] = []
 			for item_id in waste.keys():
@@ -545,6 +617,9 @@ func _produce_outputs(data: Dictionary) -> Dictionary:
 				if float(stolen.get("chance", 1.0)) <= SimulationMode.RARE_DROP_CHANCE_THRESHOLD:
 					SimulationMode.bump(SimulationMode.BUCKET_RARE_DROPS, stolen_id, float(accepted))
 					PlayerData.record_rare_drop(stolen_id, accepted, active_skill)
+	# Planted crops roll their secondary yields when a living plot is harvested.
+	if active_skill == "farming":
+		return produced
 	for sec in data.get("secondary_outputs", []):
 		if typeof(sec) != TYPE_DICTIONARY:
 			continue
@@ -674,6 +749,9 @@ func simulate_elapsed(elapsed: float) -> Dictionary:
 		var slice: float = minf(remaining, step_cap)
 		tick(slice, false)
 		remaining -= slice
+		if brew_waiting():
+			# No further work is possible before the player confirms this stage.
+			remaining = 0.0
 	out["seconds_processed"] = elapsed - remaining
 	out["actions"] = last_action_count - before_actions
 	out["stopped"] = not running
@@ -689,6 +767,7 @@ func serialize() -> Dictionary:
 		"active_skill": active_skill, "active_action_id": active_action_id,
 		"progress": progress, "running": running, "last_action_count": last_action_count,
 		"total_action_count": total_action_count, "repeat_target": repeat_target,
+		"brew_hands_on": brew_hands_on, "brew_step": brew_step,
 		"node_hp": node_hp, "node_respawn_timer": node_respawn_timer, "stun_timer": stun_timer,
 		"node_richness": node_richness,
 	}
@@ -696,6 +775,7 @@ func serialize() -> Dictionary:
 func deserialize(d: Dictionary) -> void:
 	active_skill = str(d.get("active_skill", ""))
 	active_action_id = str(d.get("active_action_id", ""))
+	_set_brewing(false)
 	progress = maxf(0.0, float(d.get("progress", 0.0)))
 	running = bool(d.get("running", false))
 	last_action_count = maxi(0, int(d.get("last_action_count", 0)))
@@ -714,6 +794,11 @@ func deserialize(d: Dictionary) -> void:
 	node_max_hp = _scaled_hp(int(data.get("node_hp", 0)))
 	node_hp = clampi(int(d.get("node_hp", node_max_hp)), 0, maxi(node_max_hp, 0))
 	current_interval = _compute_interval()
+	if running and active_skill == BrewStages.SKILL and bool(d.get("brew_hands_on", false)):
+		_set_brewing(true, data)
+		brew_step = clampi(int(d.get("brew_step", 0)), 0, _brew_stage_count)
+		var phase_start := current_interval * float(brew_step) / float(_brew_stage_count)
+		progress = clampf(progress, phase_start, minf(current_interval, _brew_stage_end()))
 	# SaveManager._apply deserializes PlayerData BEFORE SkillManager, so the per-skill streak
 	# record is already authoritative here — a reload restores the streak with the session.
 	momentum_streak = maxi(0, int(PlayerData.momentum.get(active_skill, 0)))

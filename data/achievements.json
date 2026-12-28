@@ -13652,5 +13652,47 @@
     "reward": {
       "gp": 500000
     }
+  },
+  "dungeon_sunfall_crater_clear": {
+    "id": "dungeon_sunfall_crater_clear",
+    "name": "Sunfall Crater Cleared",
+    "description": "Clear Sunfall Crater.",
+    "category": "combat",
+    "condition": {
+      "kind": "dungeons_cleared",
+      "dungeon_id": "sunfall_crater",
+      "value": 1
+    },
+    "reward": {
+      "gp": 150000
+    }
+  },
+  "dungeon_court_of_night_clear": {
+    "id": "dungeon_court_of_night_clear",
+    "name": "Court of Night Cleared",
+    "description": "Clear Court of Night.",
+    "category": "combat",
+    "condition": {
+      "kind": "dungeons_cleared",
+      "dungeon_id": "court_of_night",
+      "value": 1
+    },
+    "reward": {
+      "gp": 150000
+    }
+  },
+  "dungeon_worlds_end_clear": {
+    "id": "dungeon_worlds_end_clear",
+    "name": "World’s End Cleared",
+    "description": "Clear World’s End.",
+    "category": "combat",
+    "condition": {
+      "kind": "dungeons_cleared",
+      "dungeon_id": "worlds_end",
+      "value": 1
+    },
+    "reward": {
+      "gp": 150000
+    }
   }
 }

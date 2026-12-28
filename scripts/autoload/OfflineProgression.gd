@@ -212,6 +212,8 @@ func _run_active(seconds: float, summary: Dictionary) -> Dictionary:
 				summary["stopped_reason"] = "Offline combat is disabled in settings"
 				summary["timeline"].append("Combat stopped: offline combat is disabled in settings")
 				return {"seconds": total, "stopped": true, "exhausted": false}
+			var combat_index: int = ActionQueueManager.current_index
+			var supply: Dictionary = ActionQueueManager.current_step().get("refill", {})
 			var res: Dictionary = CombatManager.simulate_elapsed(left)
 			ActionQueueManager.after_simulation_slice()
 			summary["activity"] = "combat"
@@ -219,9 +221,15 @@ func _run_active(seconds: float, summary: Dictionary) -> Dictionary:
 			total += took
 			left -= took
 			if bool(res["stopped"]):
-				# A fight that ends leaves the queue in its explicit waiting state; the
-				# player's Continue/Skip decides what follows, offline as well as online.
-				summary["stopped_reason"] = str(res["reason"])
+				if supply.has("context") and ActionQueueManager.enabled and ActionQueueManager.resolve_transition_now():
+					summary.refills = int(summary.get("refills", 0)) + 1
+					continue
+				if ActionQueueManager.current_index > combat_index:
+					var finished: Dictionary = ActionQueueManager.steps[combat_index]
+					summary["timeline"].append("Queue step finished: " + ActionQueueManager.step_label(finished))
+					if ActionQueueManager.resolve_transition_now():
+						continue
+				summary["stopped_reason"] = ActionQueueManager.last_error if ActionQueueManager.last_error != "" else str(res["reason"])
 				summary["timeline"].append("Combat stopped: " + str(res["reason"]))
 				return {"seconds": total, "stopped": true, "exhausted": false}
 		elif SkillManager.running:
@@ -229,7 +237,8 @@ func _run_active(seconds: float, summary: Dictionary) -> Dictionary:
 			var action_id: String = SkillManager.active_action_id
 			var step_index: int = ActionQueueManager.current_index
 			var step: Dictionary = ActionQueueManager.current_step()
-			var queued: bool = ActionQueueManager.enabled and str(step.get("kind", "")) == "skill" and str(step.get("skill_id", "")) == skill_id and str(step.get("action_id", "")) == action_id
+			var gathering := ActionQueueManager.is_refilling()
+			var queued: bool = gathering or (ActionQueueManager.enabled and str(step.get("kind", "")) == "skill" and str(step.get("skill_id", "")) == skill_id and str(step.get("action_id", "")) == action_id)
 			var res2: Dictionary = SkillManager.simulate_elapsed(left)
 			ActionQueueManager.after_simulation_slice()
 			summary["activity"] = "skill"
@@ -249,6 +258,9 @@ func _run_active(seconds: float, summary: Dictionary) -> Dictionary:
 						var finished: Dictionary = ActionQueueManager.steps[i]
 						var finished_name: String = str(DataLoader.get_action(str(finished.get("skill_id", "")), str(finished.get("action_id", ""))).get("name", finished.get("action_id", "")))
 						timeline.append("Queue step finished: %s%s" % [finished_name, " · " + reason if i == step_index and reason != "" else " · target already met"])
+				elif continued and queued and step.get("auto_gather", false):
+					if gathering:
+						summary.refills = int(summary.get("refills", 0)) + 1
 				else:
 					timeline.append("Stopped: %s · %s" % [action_name, reason])
 				if not ActionQueueManager.enabled and ActionQueueManager.last_error != "":
@@ -257,11 +269,13 @@ func _run_active(seconds: float, summary: Dictionary) -> Dictionary:
 					timeline.append("Queue paused%s: %s" % [" before " + blocked_name if blocked_name != "" else "", ActionQueueManager.last_error])
 				elif ActionQueueManager.waiting_for_combat():
 					timeline.append("Queue waiting at the next combat step when offline catch-up ended")
-				if continued and SkillManager.running:
+				if continued:
 					continue   # the next queued step inherits the rest of this window
 				summary["stopped_reason"] = ActionQueueManager.last_error if queued and not ActionQueueManager.enabled and ActionQueueManager.last_error != "" else reason
 				return {"seconds": total, "stopped": true, "exhausted": false}
 		else:
+			if ActionQueueManager.enabled and ActionQueueManager.current_step().get("auto_gather", false) and ActionQueueManager.resolve_transition_now():
+				continue
 			summary["activity"] = "none"
 			if SkillManager.stop_reason == SkillManager.StopReason.MISSING_MATERIALS and SkillManager.active_action_id != "":
 				summary["stopped_reason"] = SkillManager.stop_reason_text()
@@ -298,6 +312,8 @@ func _finish() -> void:
 	is_running = false
 	var summary: Dictionary = _job["summary"]
 	var processed: float = minf(float(_job["processed"]), float(_job["target_seconds"]))
+	if summary.get("refills", 0) > 0:
+		summary.timeline.append("Auto-gather completed %d supply runs." % summary.refills)
 	summary["processed_seconds"] = processed
 	summary["active_unprocessed_seconds"] = maxf(0.0, float(_job["target_seconds"]) - processed)
 	summary["capped_seconds"] = maxf(0.0, float(summary.get("capped_seconds", 0.0))

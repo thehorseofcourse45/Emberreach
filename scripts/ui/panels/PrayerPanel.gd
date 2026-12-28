@@ -73,8 +73,10 @@ func _rebuild() -> void:
 	var any_shown: bool = false
 	var role_boxes: Dictionary = {}
 	for role in ["Offensive", "Defensive", "Protection", "Utility"]:
-		role_boxes[role] = UIStyle.section(role)
-		_list.add_child(role_boxes[role])
+		var section := UIStyle.section(role)
+		section.hide()
+		role_boxes[role] = section
+		_list.add_child(section)
 	for id in ids:
 		var p: Dictionary = DataLoader.prayers[id]
 		if p.is_empty() or p.has("_comment"):
@@ -85,7 +87,9 @@ func _rebuild() -> void:
 		if _filter.selected == 2 and not PrayerManager.is_active(str(id)):
 			continue
 		any_shown = true
-		role_boxes[PrayerManager.role(str(id))].add_child(_row(str(id), p, level))
+		var section: VBoxContainer = role_boxes[PrayerManager.role(str(id))]
+		section.add_child(_row(str(id), p, level))
+		section.show()
 	if not any_shown:
 		_list.add_child(Widgets.empty_state("No prayers in this filter",
 			"Choose All prayers to see every unlock, or activate an unlocked prayer."))
@@ -95,7 +99,7 @@ func _row(id: String, p: Dictionary, level: int) -> Control:
 	var card: PanelContainer = UIStyle.card(is_active)
 	var row := UIStyle.hbox(UITokens.SP_4)
 	card.add_child(row)
-	row.add_child(UIStyle.icon_texture("prayers", id))
+	row.add_child(UIStyle.icon_texture("prayers", str(p.get("icon", id))))
 	var text := UIStyle.vbox(0)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)
@@ -132,6 +136,9 @@ func _benefit_text(prayer: Dictionary) -> String:
 		return "Reduces incoming %s damage" % str(prayer.get("style", ""))
 	if prayer.get("type", "") == "protect_item":
 		return "Protects equipment on defeat"
+	var description: String = str(prayer.get("description", ""))
+	if not description.is_empty():
+		return description
 	return _effect_text(prayer.get("effect", {}))
 
 ## Modifier effect dict -> one readable line, so the panel needs no per-prayer special-casing.

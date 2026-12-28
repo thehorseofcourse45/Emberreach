@@ -7,6 +7,8 @@ extends VBoxContainer
 signal navigated(route: Dictionary)
 signal context_changed(ctx: Dictionary)
 
+const EquipmentView = preload("res://scripts/ui/panels/EquipmentPanel.gd")
+
 var _tabs_box: HFlowContainer
 var _list: VBoxContainer
 var _summary: VBoxContainer
@@ -23,7 +25,7 @@ func _ready() -> void:
 	add_child(_search)
 	_tabs_box = HFlowContainer.new()
 	add_child(_tabs_box)
-	for entry in [["pursuits", "Pursuits"], ["items", "Items"], ["missing", "Missing items"], ["monsters", "Enemies"], ["dungeons", "Expeditions"], ["pets", "Companions"], ["history", "Unlock history"]]:
+	for entry in [["pursuits", "Pursuits"], ["sets", "Set journal"], ["items", "Items"], ["missing", "Missing items"], ["monsters", "Enemies"], ["dungeons", "Expeditions"], ["pets", "Companions"], ["history", "Unlock history"]]:
 		var b := UIStyle.mini_button(str(entry[1]))
 		var key: String = str(entry[0])
 		b.pressed.connect(func():
@@ -35,6 +37,8 @@ func _ready() -> void:
 	_list = UIStyle.vbox(UITokens.SP_2)
 	add_child(_list)
 	EventBus.item_discovered.connect(func(_i): _rebuild())
+	EventBus.item_equipped.connect(func(_slot, _id): _refresh_sets())
+	EventBus.item_unequipped.connect(func(_slot, _id): _refresh_sets())
 	EventBus.monster_discovered.connect(func(_i): _rebuild())
 	EventBus.dungeon_discovered.connect(func(_i): _rebuild())
 	EventBus.pet_unlocked.connect(func(_i): _rebuild())
@@ -80,6 +84,9 @@ func _rebuild_list(_depth: int) -> void:
 		_list.remove_child(c)
 		c.queue_free()
 	var query: String = _search.text.to_lower().strip_edges()
+	if _tab == "sets":
+		_rebuild_sets(query)
+		return
 	if _tab == "pursuits":
 		_rebuild_pursuits(query)
 		return
@@ -147,6 +154,89 @@ func _rebuild_list(_depth: int) -> void:
 				track.pressed.connect(func(): Goals.pin("item", iid2))
 				row.add_child(track)
 		_list.add_child(card)
+
+func _refresh_sets() -> void:
+	if _tab == "sets":
+		Widgets.rebuild_once_per_frame(_rebuild)
+
+func _rebuild_sets(query: String) -> void:
+	var help := UIStyle.label("Search by set, slot, material or status. Select an ingredient to see where to find it.", true, UITokens.FONT_SMALL)
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_list.add_child(help)
+	var found := {}
+	for id in PlayerData.completion_log.get("items", {}):
+		found[str(id).get_slice("__", 0)] = true
+	var recipes := {}
+	for recipe in DataLoader.get_skill_actions("crafting"):
+		for id in recipe.get("output_items", {}):
+			if DataLoader.get_item(id).has("gear_set"):
+				recipes[id] = recipe
+	var any_match := false
+	for tier in EquipmentManager.SET_BONUSES.keys() + ["mythic"]:
+		var pieces: Array[String] = []
+		var collected := 0
+		for id in recipes:
+			var item := DataLoader.get_item(id)
+			if item.rarity != tier:
+				continue
+			pieces.append(id)
+			if found.has(id):
+				collected += 1
+		var box: VBoxContainer
+		if tier == "mythic":
+			box = UIStyle.section("Mythic Ascension")
+			box.add_child(UIStyle.colored_label("Counts toward Relic Artifice and Eclipse", UITokens.rarity("mythic").color, UITokens.FONT_SMALL))
+		else:
+			box = EquipmentView.set_progress(tier, int(EquipmentManager.set_counts.get(tier, 0)))
+		var card := UIStyle.card()
+		card.add_child(box)
+		box.add_child(UIStyle.colored_label("%d / %d designs collected" % [collected, pieces.size()], UITokens.GOLD_BRIGHT, UITokens.FONT_SMALL))
+		var matches := 0
+		for id in pieces:
+			var item := DataLoader.get_item(id)
+			var slot: int = item.equipment_slot
+			var label := "%s / %s" % [EquipmentView.SLOT_NAMES[slot], item.name]
+			var worn := EquipmentManager.get_equipped(slot).get_slice("__", 0) == id
+			var status := "Equipped" if worn else ("Collected" if found.has(id) else "Missing")
+			var search := "%s %s %s %s" % [tier, label, status, recipes[id].name]
+			for material in recipes[id].input_items:
+				search += " " + str(DataLoader.get_item(material).name)
+			if not query.is_empty() and not search.to_lower().contains(query):
+				continue
+			matches += 1
+			_set_piece(box, id, recipes[id], label, status)
+		if matches == 0:
+			card.free()
+		else:
+			any_match = true
+			_list.add_child(card)
+	if not any_match:
+		_list.add_child(UIStyle.label("No matching designs.", true, UITokens.FONT_SMALL))
+
+func _set_piece(box: VBoxContainer, id: String, recipe: Dictionary, title: String, status: String) -> void:
+	var row := UIStyle.hbox(UITokens.SP_3)
+	box.add_child(row)
+	row.add_child(Widgets.item_icon(id, 40))
+	var body := UIStyle.vbox(UITokens.SP_1)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(body)
+	var label := UIStyle.colored_label(title + " - " + status, UITokens.TEAL if status == "Equipped" else UITokens.TEXT_STRONG, UITokens.FONT_SMALL)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(label)
+	var controls := HFlowContainer.new()
+	body.add_child(controls)
+	var craft := UIStyle.mini_button("Recipe L%d" % int(recipe.level_required))
+	craft.pressed.connect(func(): navigated.emit({"screen": Screens.SKILLS, "skill_id": "crafting", "action_id": recipe.id}))
+	controls.add_child(craft)
+	var inspect := UIStyle.mini_button("Details")
+	inspect.pressed.connect(func(): context_changed.emit({"kind": "item", "item_id": id}))
+	controls.add_child(inspect)
+	for key in recipe.input_items:
+		var material := str(key)
+		var source := UIStyle.mini_button("%s x%d" % [DataLoader.get_item(material).name, int(recipe.input_items[key])])
+		source.tooltip_text = "Show sources for " + str(DataLoader.get_item(material).name)
+		source.pressed.connect(func(): context_changed.emit({"kind": "item", "item_id": material}))
+		controls.add_child(source)
 
 func _rebuild_missing(query: String) -> void:
 	var intro := UIStyle.label("Choose an undiscovered item to track its first acquisition. Sources can include drops, activities, shops, and rewards.", true, UITokens.FONT_SMALL)

@@ -4,6 +4,7 @@
     "id": "normal_log",
     "name": "Emberpine Log",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -11,6 +12,7 @@
     "id": "oak_log",
     "name": "Ironbark Log",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 4,
     "is_stackable": true
   },
@@ -18,6 +20,7 @@
     "id": "willow_log",
     "name": "Silverleaf Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 9,
     "is_stackable": true
   },
@@ -25,6 +28,7 @@
     "id": "teak_log",
     "name": "Reedwood Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 14,
     "is_stackable": true
   },
@@ -32,6 +36,7 @@
     "id": "maple_log",
     "name": "Amberwood Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 20,
     "is_stackable": true
   },
@@ -39,6 +44,7 @@
     "id": "mahogany_log",
     "name": "Blackgrain Log",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 30,
     "is_stackable": true
   },
@@ -46,6 +52,7 @@
     "id": "yew_log",
     "name": "Gravewood Log",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 40,
     "is_stackable": true
   },
@@ -53,6 +60,7 @@
     "id": "magic_log",
     "name": "Witchpine Log",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 80,
     "is_stackable": true
   },
@@ -60,6 +68,7 @@
     "id": "redwood_log",
     "name": "Bloodwood Log",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 120,
     "is_stackable": true
   },
@@ -67,6 +76,7 @@
     "id": "cinderbark_log",
     "name": "Cinderbark Log",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 200,
     "is_stackable": true
   },
@@ -74,6 +84,7 @@
     "id": "voidwood_log",
     "name": "Voidwood Log",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 320,
     "is_stackable": true
   },
@@ -94,6 +105,7 @@
     "id": "raw_shrimp",
     "name": "Raw Marsh Shrimp",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -101,6 +113,7 @@
     "id": "raw_sardine",
     "name": "Raw Silverfin",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 2,
     "is_stackable": true
   },
@@ -108,6 +121,7 @@
     "id": "raw_herring",
     "name": "Raw Reedfish",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 3,
     "is_stackable": true
   },
@@ -115,6 +129,7 @@
     "id": "raw_trout",
     "name": "Raw Speckled Trout",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 5,
     "is_stackable": true
   },
@@ -122,6 +137,7 @@
     "id": "raw_salmon",
     "name": "Raw Ember Salmon",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 8,
     "is_stackable": true
   },
@@ -129,6 +145,7 @@
     "id": "raw_lobster",
     "name": "Raw Fen Lobster",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 12,
     "is_stackable": true
   },
@@ -136,6 +153,7 @@
     "id": "raw_swordfish",
     "name": "Raw Bladefin",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 18,
     "is_stackable": true
   },
@@ -143,6 +161,7 @@
     "id": "raw_crab",
     "name": "Raw Mudcrab",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 25,
     "is_stackable": true
   },
@@ -150,6 +169,7 @@
     "id": "raw_shark",
     "name": "Raw Gale Shark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 35,
     "is_stackable": true
   },
@@ -157,6 +177,7 @@
     "id": "raw_cave_fish",
     "name": "Raw Cavern Char",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 45,
     "is_stackable": true
   },
@@ -164,6 +185,7 @@
     "id": "raw_manta_ray",
     "name": "Raw Void Ray",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -171,6 +193,7 @@
     "id": "raw_whale",
     "name": "Raw Leviathan",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 80,
     "is_stackable": true
   },
@@ -178,6 +201,7 @@
     "id": "raw_dreadfin",
     "name": "Raw Dreadfin",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 140,
     "is_stackable": true
   },
@@ -185,6 +209,7 @@
     "id": "raw_abyssal_eel",
     "name": "Raw Abyssal Eel",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 220,
     "is_stackable": true
   },
@@ -305,6 +330,7 @@
     "id": "copper_ore",
     "name": "Copper Ore",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 2,
     "is_stackable": true
   },
@@ -312,6 +338,7 @@
     "id": "tin_ore",
     "name": "Tin Ore",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 2,
     "is_stackable": true
   },
@@ -319,6 +346,7 @@
     "id": "iron_ore",
     "name": "Iron Ore",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 6,
     "is_stackable": true
   },
@@ -326,6 +354,7 @@
     "id": "coal",
     "name": "Coal Ore",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -333,6 +362,7 @@
     "id": "rune_essence",
     "name": "Raw Glyph Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -340,6 +370,7 @@
     "id": "bronze_bar",
     "name": "Bronze Bar",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 6,
     "is_stackable": true
   },
@@ -347,6 +378,7 @@
     "id": "iron_bar",
     "name": "Iron Bar",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 15,
     "is_stackable": true
   },
@@ -354,6 +386,7 @@
     "id": "steel_bar",
     "name": "Steel Bar",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 30,
     "is_stackable": true
   },
@@ -361,6 +394,7 @@
     "id": "silver_bar",
     "name": "Silver Bar",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 40,
     "is_stackable": true
   },
@@ -368,6 +402,7 @@
     "id": "gold_bar",
     "name": "Gold Bar",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -390,6 +425,7 @@
     "id": "feather",
     "name": "Feather",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -397,6 +433,7 @@
     "id": "arrow_shaft",
     "name": "Arrow Shaft",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -404,6 +441,7 @@
     "id": "bronze_arrowtips",
     "name": "Bronze Arrowtips",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true
   },
@@ -422,6 +460,7 @@
     "id": "leather",
     "name": "Leather",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 5,
     "is_stackable": true
   },
@@ -437,6 +476,7 @@
     "id": "ash",
     "name": "Ash",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true,
     "description": "The ash left by every firemaking action. Worth almost nothing, but it can be buried for Prayer Points.",
@@ -473,6 +513,7 @@
     "id": "garum_herb",
     "name": "Emberleaf",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 8,
     "is_stackable": true
   },
@@ -493,6 +534,7 @@
     "id": "ent_mark",
     "name": "Oldroot Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -500,6 +542,7 @@
     "id": "summoning_shard_green",
     "name": "Verdant Binding Shard",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -514,6 +557,7 @@
     "id": "stardust",
     "name": "Stardust",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -521,6 +565,7 @@
     "id": "artefact_shard",
     "name": "Artefact Shard",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 20,
     "is_stackable": true,
     "terminal_reason": "dig fragment from every excavation action; vendor scrap next to the four graded artefacts"
@@ -529,6 +574,7 @@
     "id": "harvested_essence",
     "name": "Harvested Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 28,
     "is_stackable": true
   },
@@ -732,6 +778,7 @@
     "id": "silver_ore",
     "name": "Silver Ore",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 14,
     "is_stackable": true
   },
@@ -739,6 +786,7 @@
     "id": "gold_ore",
     "name": "Gold Ore",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 20,
     "is_stackable": true
   },
@@ -746,6 +794,7 @@
     "id": "mithril_ore",
     "name": "Ghoststeel Ore",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 28,
     "is_stackable": true
   },
@@ -753,6 +802,7 @@
     "id": "adamantite_ore",
     "name": "Skyiron Ore",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 40,
     "is_stackable": true
   },
@@ -760,6 +810,7 @@
     "id": "runite_ore",
     "name": "Starforge Ore",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -767,6 +818,7 @@
     "id": "dragonite_ore",
     "name": "Wyrmsteel Ore",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 90,
     "is_stackable": true
   },
@@ -774,6 +826,7 @@
     "id": "umbral_ore",
     "name": "Umbral Ore",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 130,
     "is_stackable": true
   },
@@ -781,6 +834,7 @@
     "id": "herald_ore",
     "name": "Herald Ore",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 200,
     "is_stackable": true
   },
@@ -788,6 +842,7 @@
     "id": "mithril_bar",
     "name": "Ghoststeel Bar",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 50,
     "is_stackable": true
   },
@@ -795,6 +850,7 @@
     "id": "adamantite_bar",
     "name": "Skyiron Bar",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 70,
     "is_stackable": true
   },
@@ -802,6 +858,7 @@
     "id": "runite_bar",
     "name": "Starforge Bar",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 95,
     "is_stackable": true
   },
@@ -809,6 +866,7 @@
     "id": "dragonite_bar",
     "name": "Wyrmsteel Bar",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 125,
     "is_stackable": true
   },
@@ -816,6 +874,7 @@
     "id": "umbral_bar",
     "name": "Umbral Bar",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 180,
     "is_stackable": true
   },
@@ -823,6 +882,7 @@
     "id": "herald_bar",
     "name": "Herald Bar",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 280,
     "is_stackable": true
   },
@@ -1015,6 +1075,7 @@
     "id": "pure_essence",
     "name": "Refined Glyph Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 5,
     "is_stackable": true
   },
@@ -1619,6 +1680,7 @@
     "id": "bowstring",
     "name": "Bowstring",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -1626,6 +1688,7 @@
     "id": "iron_arrowtips",
     "name": "Iron Arrowtips",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 3,
     "is_stackable": true
   },
@@ -1633,6 +1696,7 @@
     "id": "steel_arrowtips",
     "name": "Steel Arrowtips",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 6,
     "is_stackable": true
   },
@@ -1662,6 +1726,7 @@
     "id": "mithril_arrowtips",
     "name": "Ghoststeel Arrowtips",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 3,
     "is_stackable": true
   },
@@ -1680,6 +1745,7 @@
     "id": "adamantite_arrowtips",
     "name": "Skyiron Arrowtips",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 4,
     "is_stackable": true
   },
@@ -1698,6 +1764,7 @@
     "id": "runite_arrowtips",
     "name": "Starforge Arrowtips",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 6,
     "is_stackable": true
   },
@@ -1716,6 +1783,7 @@
     "id": "dragonite_arrowtips",
     "name": "Wyrmsteel Arrowtips",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 8,
     "is_stackable": true
   },
@@ -1734,6 +1802,7 @@
     "id": "herald_arrowtips",
     "name": "Herald Arrowtips",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 18,
     "is_stackable": true
   },
@@ -1746,8 +1815,7 @@
       "ranged_strength": 28
     },
     "sell_price": 21,
-    "is_stackable": true,
-    "bottleneck_reason": "Top-tier arrow: every tier-8 bow spends it by design, and active_ammo falls back to lower arrows the bow accepts, so one Fletching recipe feeding many bows is intended"
+    "is_stackable": true
   },
   "normal_shortbow": {
     "id": "normal_shortbow",
@@ -2057,6 +2125,7 @@
     "id": "topaz",
     "name": "Topaz",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 20,
     "is_stackable": true
   },
@@ -2064,6 +2133,7 @@
     "id": "sapphire",
     "name": "Sapphire",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 50,
     "is_stackable": true
   },
@@ -2071,6 +2141,7 @@
     "id": "emerald",
     "name": "Emerald",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 120,
     "is_stackable": true
   },
@@ -2078,6 +2149,7 @@
     "id": "ruby",
     "name": "Ruby",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 250,
     "is_stackable": true
   },
@@ -2085,6 +2157,7 @@
     "id": "diamond",
     "name": "Diamond",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 500,
     "is_stackable": true
   },
@@ -2496,6 +2569,7 @@
     "id": "green_dragonhide",
     "name": "Verdant Wyrmhide",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -2580,6 +2654,7 @@
     "id": "blue_dragonhide",
     "name": "Azure Wyrmhide",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -2663,6 +2738,7 @@
     "id": "red_dragonhide",
     "name": "Crimson Wyrmhide",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -2746,6 +2822,7 @@
     "id": "black_dragonhide",
     "name": "Umbral Wyrmhide",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 60,
     "is_stackable": true
   },
@@ -3471,6 +3548,7 @@
     "id": "sourweed",
     "name": "Sourthistle",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 18,
     "is_stackable": true
   },
@@ -3491,6 +3569,7 @@
     "id": "mantalyme",
     "name": "Mirebloom",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 33,
     "is_stackable": true
   },
@@ -3511,6 +3590,7 @@
     "id": "lemontyle",
     "name": "Goldpetal",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 48,
     "is_stackable": true
   },
@@ -3531,6 +3611,7 @@
     "id": "oxilyme",
     "name": "Fenblossom",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 63,
     "is_stackable": true
   },
@@ -3551,6 +3632,7 @@
     "id": "poraxx",
     "name": "Ashcap Herb",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 78,
     "is_stackable": true
   },
@@ -3571,6 +3653,7 @@
     "id": "barrentoe",
     "name": "Gravemoss Herb",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 93,
     "is_stackable": true
   },
@@ -3880,6 +3963,7 @@
     "id": "mole_mark",
     "name": "Ashmole Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3894,6 +3978,7 @@
     "id": "octopus_mark",
     "name": "Tidegrasp Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3908,6 +3993,7 @@
     "id": "pig_mark",
     "name": "Sootsow Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3922,6 +4008,7 @@
     "id": "crow_mark",
     "name": "Cindercrow Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3936,6 +4023,7 @@
     "id": "leprechaun_mark",
     "name": "Glimmerkin Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3950,6 +4038,7 @@
     "id": "monkey_mark",
     "name": "Riftmonkey Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3964,6 +4053,7 @@
     "id": "salamander_mark",
     "name": "Cinderling Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3978,6 +4068,7 @@
     "id": "bear_mark",
     "name": "Ashbear Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -3992,6 +4083,7 @@
     "id": "devil_mark",
     "name": "Ashfiend Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4006,6 +4098,7 @@
     "id": "eagle_mark",
     "name": "Galecrest Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4020,6 +4113,7 @@
     "id": "owl_mark",
     "name": "Duskwing Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4034,6 +4128,7 @@
     "id": "beaver_mark",
     "name": "Muddam Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4048,6 +4143,7 @@
     "id": "fox_mark",
     "name": "Ashfox Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4062,6 +4158,7 @@
     "id": "golbin_thief_mark",
     "name": "Cinderkin Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4076,6 +4173,7 @@
     "id": "occultist_mark",
     "name": "Ashcaller Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4090,6 +4188,7 @@
     "id": "wolf_mark",
     "name": "Dustwolf Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4104,6 +4203,7 @@
     "id": "minotaur_mark",
     "name": "Sunderhorn Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4118,6 +4218,7 @@
     "id": "centaur_mark",
     "name": "Windhoof Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4132,6 +4233,7 @@
     "id": "witch_mark",
     "name": "Hexweaver Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4146,6 +4248,7 @@
     "id": "cyclops_mark",
     "name": "Stonegaze Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4160,6 +4263,7 @@
     "id": "yak_mark",
     "name": "Rimeyak Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4174,6 +4278,7 @@
     "id": "unicorn_mark",
     "name": "Starfoil Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4188,6 +4293,7 @@
     "id": "dragon_mark",
     "name": "Ashwyrm Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4202,6 +4308,7 @@
     "id": "tortoise_mark",
     "name": "Mossback Mark",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4216,6 +4323,7 @@
     "id": "summoning_shard_crimson",
     "name": "Crimson Binding Shard",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -4223,6 +4331,7 @@
     "id": "summoning_shard_blue",
     "name": "Azure Binding Shard",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -4230,6 +4339,7 @@
     "id": "summoning_shard_silver",
     "name": "Silver Binding Shard",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -4237,6 +4347,7 @@
     "id": "summoning_shard_black",
     "name": "Umbral Binding Shard",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -4244,6 +4355,7 @@
     "id": "summoning_shard_gold",
     "name": "Gilded Binding Shard",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -4251,6 +4363,7 @@
     "id": "golden_stardust",
     "name": "Golden Stardust",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "is_stackable": true
   },
@@ -4309,6 +4422,7 @@
     "id": "artefact_common",
     "name": "Common Artefact",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 50,
     "is_stackable": true
   },
@@ -4316,6 +4430,7 @@
     "id": "artefact_uncommon",
     "name": "Uncommon Artefact",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 200,
     "is_stackable": true
   },
@@ -4323,6 +4438,7 @@
     "id": "artefact_rare",
     "name": "Rare Artefact",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 1000,
     "is_stackable": true
   },
@@ -4330,6 +4446,7 @@
     "id": "artefact_unique",
     "name": "Unique Artefact",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 5000,
     "is_stackable": true
   },
@@ -4337,6 +4454,7 @@
     "id": "prismatic_essence",
     "name": "Prismatic Essence",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 150,
     "is_stackable": true
   },
@@ -4344,6 +4462,7 @@
     "id": "umbral_essence",
     "name": "Umbral Essence",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 220,
     "is_stackable": true
   },
@@ -4351,6 +4470,7 @@
     "id": "herald_essence",
     "name": "Herald Essence",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 320,
     "is_stackable": true
   },
@@ -5388,6 +5508,7 @@
     "id": "shard_air",
     "name": "Gale Shard",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 500,
     "is_stackable": true
   },
@@ -5492,6 +5613,7 @@
     "id": "shard_water",
     "name": "Tide Shard",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 500,
     "is_stackable": true
   },
@@ -5596,6 +5718,7 @@
     "id": "shard_earth",
     "name": "Stone Shard",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 500,
     "is_stackable": true
   },
@@ -5700,6 +5823,7 @@
     "id": "shard_fire",
     "name": "Ember Shard",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 500,
     "is_stackable": true
   },
@@ -5805,6 +5929,7 @@
     "id": "abyssal_essence",
     "name": "Umbral Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 35,
     "is_stackable": true,
     "equipment_slot": -1,
@@ -5942,6 +6067,7 @@
     "id": "resonance_trace",
     "name": "Resonance Trace",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 8,
     "is_stackable": true,
     "description": "The impression a place leaves behind when the same work is done there again and again."
@@ -5950,6 +6076,7 @@
     "id": "echo_arrangement",
     "name": "Played Arrangement",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 45,
     "is_stackable": true,
     "description": "A short repeating program of traces, threaded onto a rack in a deliberate order."
@@ -5958,6 +6085,7 @@
     "id": "echo_charge",
     "name": "Resonance Charge",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 28,
     "is_stackable": true,
     "description": "Stored resonance, ready to be spent alongside another activity."
@@ -5994,6 +6122,7 @@
     "id": "route_survey",
     "name": "Route Survey",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true,
     "description": "Measurements of a stretch of country: what passes, and what it costs to move."
@@ -6002,6 +6131,7 @@
     "id": "fold_anchor",
     "name": "Fold Anchor",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 31,
     "is_stackable": true,
     "description": "A fixed point a passage may be drawn from. Worthless alone; everything needs two."
@@ -6010,6 +6140,7 @@
     "id": "wayfold_link",
     "name": "Wayfold Link",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 76,
     "is_stackable": true,
     "description": "A stitched shortcut between two anchored places."
@@ -6018,6 +6149,7 @@
     "id": "freight_manifest",
     "name": "Freight Manifest",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 119,
     "is_stackable": true,
     "description": "A record of what a completed delivery actually moved, and who signed for it."
@@ -6026,6 +6158,7 @@
     "id": "condensed_route",
     "name": "Condensed Route",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 1758,
     "is_stackable": true,
     "description": "A whole supply line folded into an afternoon."
@@ -6034,6 +6167,7 @@
     "id": "weather_starter",
     "name": "Weather Starter",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 12,
     "is_stackable": true,
     "description": "Morning mist, hillside wind or greenhouse warmth, caught before it disperses."
@@ -6042,6 +6176,7 @@
     "id": "charged_vessel",
     "name": "Charged Vessel",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 33,
     "is_stackable": true,
     "description": "A vessel pressurised around a starter, ready to be fed."
@@ -6050,6 +6185,7 @@
     "id": "matured_culture",
     "name": "Matured Culture",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 58,
     "is_stackable": true,
     "description": "A lineage of weather that has been fed toward one particular temperament."
@@ -6058,6 +6194,7 @@
     "id": "weather_charge",
     "name": "Weather Charge",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 53,
     "is_stackable": true,
     "description": "A released local climate: drizzle, crosswind, fog, warmth or frost."
@@ -6080,6 +6217,7 @@
     "id": "custom_proposal",
     "name": "Custom Proposal",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 9,
     "is_stackable": true,
     "description": "A written suggestion that a settlement might keep a habit."
@@ -6088,6 +6226,7 @@
     "id": "custom_provisions",
     "name": "Custom Provisions",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 30,
     "is_stackable": true,
     "description": "Materials brought to a first practice, before anyone is really attending."
@@ -6096,6 +6235,7 @@
     "id": "tradition_progress",
     "name": "Tradition Progress",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 45,
     "is_stackable": true,
     "description": "Participation earned the hard way, by showing up repeatedly."
@@ -6104,6 +6244,7 @@
     "id": "paired_tradition",
     "name": "Paired Tradition",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 350,
     "is_stackable": true,
     "description": "Two customs that feed each other, and the settlement that keeps both."
@@ -6112,6 +6253,7 @@
     "id": "established_tradition",
     "name": "Established Tradition",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 263,
     "is_stackable": true,
     "description": "A routine the settlement now runs on its own."
@@ -6120,6 +6262,7 @@
     "id": "case_file",
     "name": "Case File",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 14,
     "is_stackable": true,
     "description": "Someone's missing object, and the few facts that are certain."
@@ -6128,6 +6271,7 @@
     "id": "trace_evidence",
     "name": "Trace Evidence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 35,
     "is_stackable": true,
     "description": "One eliminated possibility. Small, but progress that never regresses."
@@ -6136,6 +6280,7 @@
     "id": "witness_timeline",
     "name": "Witness Timeline",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 59,
     "is_stackable": true,
     "description": "A narrow, defensible window of time in which the object moved."
@@ -6144,6 +6289,7 @@
     "id": "restored_label",
     "name": "Restored Label",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 150,
     "is_stackable": true,
     "description": "A shipping mark or a ticket, pressed readable again."
@@ -6241,6 +6387,7 @@
     "id": "grand_vintage",
     "name": "Grand Vintage",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 2061,
     "is_stackable": true,
     "description": "A weather kept a decade too long. It pours like a decision."
@@ -6249,6 +6396,7 @@
     "id": "herald_cask",
     "name": "Herald Cask",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 6688,
     "is_stackable": true,
     "description": "Sealed against the ashfall. Whatever is inside has finished becoming."
@@ -6271,6 +6419,7 @@
     "id": "herald_echo",
     "name": "Herald Echo",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 1802,
     "is_stackable": true,
     "description": "The sound the ashfall made, kept. Nobody plays it twice."
@@ -6308,6 +6457,7 @@
     "id": "living_legend",
     "name": "Living Legend",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 2124,
     "is_stackable": true,
     "description": "A tradition still being told by the person it happened to."
@@ -6331,6 +6481,7 @@
     "id": "cold_trail",
     "name": "Cold Trail",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 1069,
     "is_stackable": true,
     "description": "Years old and still warm at the edges. Follow it quietly."
@@ -6857,6 +7008,7 @@
     "id": "burnt_food",
     "name": "Burnt Food",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 0,
     "is_stackable": true,
     "description": "Ruined food. It cannot be eaten and nobody wants it.",
@@ -6866,6 +7018,7 @@
     "id": "duskroot",
     "name": "Hushroot",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 108,
     "is_stackable": true
   },
@@ -6886,6 +7039,7 @@
     "id": "herald_bloom",
     "name": "Herald Bloom",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 123,
     "is_stackable": true
   },
@@ -6906,6 +7060,7 @@
     "id": "emberbloom",
     "name": "Emberbloom",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 138,
     "is_stackable": true
   },
@@ -6913,6 +7068,7 @@
     "id": "hearthroot",
     "name": "Hearthroot",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 3,
     "is_stackable": true,
     "description": "A squat brown tuber that grows anywhere the soil has been warmed."
@@ -6921,6 +7077,7 @@
     "id": "ashbulb",
     "name": "Ashbulb",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 8,
     "is_stackable": true,
     "description": "A sharp grey bulb. It makes your eyes water even through the skin."
@@ -6929,6 +7086,7 @@
     "id": "stormcabbage",
     "name": "Stormcabbage",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 15,
     "is_stackable": true,
     "description": "Tight blue-green leaves that crackle faintly when you peel them."
@@ -6937,6 +7095,7 @@
     "id": "sunmelon",
     "name": "Sunmelon",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 25,
     "is_stackable": true,
     "description": "Heavy, gold-striped and warm to the touch long after it is picked."
@@ -6945,6 +7104,7 @@
     "id": "starcorn",
     "name": "Starcorn",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 40,
     "is_stackable": true,
     "description": "Pale kernels that glint like frost. Sweet when cooked, bitter raw."
@@ -6953,6 +7113,7 @@
     "id": "herald_gourd",
     "name": "Herald Gourd",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 60,
     "is_stackable": true,
     "description": "A gourd the colour of old brass. The vine always grows toward the throne."
@@ -7162,6 +7323,7 @@
     "id": "ranch_egg",
     "name": "Egg",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7177,6 +7339,7 @@
     "id": "ranch_milk",
     "name": "Milk",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7192,6 +7355,7 @@
     "id": "ranch_wool",
     "name": "Wool",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7207,6 +7371,7 @@
     "id": "ranch_tusk",
     "name": "Boar Tusk",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7222,6 +7387,7 @@
     "id": "ranch_antler",
     "name": "Moon Antler",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7237,6 +7403,7 @@
     "id": "ranch_plume",
     "name": "Griffin Plume",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true,
     "icon_id": "ranch_plume"
@@ -7253,6 +7420,7 @@
     "id": "ranch_scale",
     "name": "Wyvern Scale",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7268,6 +7436,7 @@
     "id": "ranch_ember",
     "name": "Dragon Ember",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7283,6 +7452,7 @@
     "id": "ranch_star_scale",
     "name": "Star Scale",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7290,6 +7460,7 @@
     "id": "ranch_feed",
     "name": "Ranch Feed",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7306,6 +7477,7 @@
     "id": "ranch_meat",
     "name": "Raw Ranch Meat",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7337,6 +7509,7 @@
     "id": "scribe_paper",
     "name": "Scribe Paper",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 8,
     "is_stackable": true
   },
@@ -7344,6 +7517,7 @@
     "id": "scribe_ink",
     "name": "Crude Ink",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 7,
     "is_stackable": true
   },
@@ -7351,6 +7525,7 @@
     "id": "scribe_blue_ink",
     "name": "Azure Ink",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true,
     "bottleneck_reason": "one azure press at Inscription 25; crude ink below it already has two sources, so the skill widens as it climbs"
@@ -7359,6 +7534,7 @@
     "id": "scribe_celestial_ink",
     "name": "Celestial Ink",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7366,6 +7542,7 @@
     "id": "raw_squid",
     "name": "Raw Ink Squid",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true,
     "icon_id": "raw_squid"
@@ -7914,6 +8091,7 @@
     "id": "clockwork_gear",
     "name": "Clockwork Gear",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true,
     "bottleneck_reason": "Deliberate common assembly component: gears take two seconds to forge and are paid once per reusable device. Uninstalling returns the intact device; operation consumes fuel and work materials, not additional gears."
@@ -7922,6 +8100,7 @@
     "id": "clockwork_frame",
     "name": "Clockwork Frame",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -7929,6 +8108,7 @@
     "id": "clockwork_spring",
     "name": "Clockwork Spring",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true,
     "bottleneck_reason": "Deliberate common assembly component: springs take two seconds to forge and are paid once per reusable device. Uninstalling returns the intact device; operation consumes fuel and work materials, not additional springs."
@@ -8009,6 +8189,7 @@
     "id": "enchant_martial_essence",
     "name": "Martial Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -8016,6 +8197,7 @@
     "id": "enchant_warding_essence",
     "name": "Warding Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -8023,6 +8205,7 @@
     "id": "enchant_arcane_essence",
     "name": "Arcane Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -8030,6 +8213,7 @@
     "id": "enchant_verdant_essence",
     "name": "Verdant Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -8037,6 +8221,7 @@
     "id": "enchant_catalyst",
     "name": "Enchantment Catalyst",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true,
     "description": "A dungeon boss catalyst for high-tier enchantments.",
@@ -8515,6 +8700,7 @@
     "id": "raw_pond_perch",
     "name": "Raw Pond Perch",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 2,
     "is_stackable": true
   },
@@ -8531,6 +8717,7 @@
     "id": "raw_willow_roach",
     "name": "Raw Willow Roach",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 4,
     "is_stackable": true
   },
@@ -8547,6 +8734,7 @@
     "id": "raw_bronze_carp",
     "name": "Raw Bronze Carp",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 7,
     "is_stackable": true
   },
@@ -8563,6 +8751,7 @@
     "id": "raw_dusk_bass",
     "name": "Raw Dusk Bass",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 10,
     "is_stackable": true
   },
@@ -8579,6 +8768,7 @@
     "id": "raw_moon_eel",
     "name": "Raw Moon Eel",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 15,
     "is_stackable": true
   },
@@ -8595,6 +8785,7 @@
     "id": "raw_coral_bream",
     "name": "Raw Coral Bream",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 23,
     "is_stackable": true
   },
@@ -8611,6 +8802,7 @@
     "id": "raw_storm_tuna",
     "name": "Raw Storm Tuna",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 30,
     "is_stackable": true
   },
@@ -8627,6 +8819,7 @@
     "id": "raw_frost_pike",
     "name": "Raw Frost Pike",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 48,
     "is_stackable": true
   },
@@ -8643,6 +8836,7 @@
     "id": "raw_sunscale_koi",
     "name": "Raw Sunscale Koi",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 65,
     "is_stackable": true
   },
@@ -8659,6 +8853,7 @@
     "id": "raw_obsidian_sturgeon",
     "name": "Raw Obsidian Sturgeon",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 105,
     "is_stackable": true
   },
@@ -8675,6 +8870,7 @@
     "id": "raw_aurora_lionfish",
     "name": "Raw Aurora Lionfish",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 185,
     "is_stackable": true
   },
@@ -8691,6 +8887,7 @@
     "id": "raw_celestial_marlin",
     "name": "Raw Celestial Marlin",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 280,
     "is_stackable": true
   },
@@ -9050,6 +9247,7 @@
     "id": "mosswillow_log",
     "name": "Mosswillow Log",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 7,
     "is_stackable": true
   },
@@ -9057,6 +9255,7 @@
     "id": "frostcedar_log",
     "name": "Frostcedar Log",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 55,
     "is_stackable": true
   },
@@ -9064,6 +9263,7 @@
     "id": "stormwood_log",
     "name": "Stormwood Log",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 110,
     "is_stackable": true
   },
@@ -9071,6 +9271,7 @@
     "id": "sunheart_log",
     "name": "Sunheart Log",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 400,
     "is_stackable": true
   },
@@ -9435,6 +9636,7 @@
     "id": "masterwork_seal",
     "name": "Masterwork Seal",
     "item_type": "resource",
+    "rarity": "legendary",
     "is_stackable": true,
     "sell_price": 0,
     "icon_id": "masterwork_seal",
@@ -9524,7 +9726,8 @@
     "is_stackable": true,
     "sell_price": 0,
     "icon_id": "legendary_crownfin",
-    "description": "Claimed from Angling activity mastery challenges.",
+    "tier": "legendary",
+    "description": "Cooked from a Crownfin caught at Angling 120. Also awarded for Angling activity mastery challenges.",
     "heal_amount": 650
   },
   "masterwork_feast": {
@@ -9541,6 +9744,7 @@
     "id": "masterwork_relic",
     "name": "Pristine Astral Relic",
     "item_type": "resource",
+    "rarity": "legendary",
     "is_stackable": true,
     "sell_price": 0,
     "icon_id": "masterwork_relic",
@@ -9550,6 +9754,7 @@
     "id": "masterwork_gyro",
     "name": "Perfect Sky Gyroscope",
     "item_type": "resource",
+    "rarity": "legendary",
     "is_stackable": true,
     "sell_price": 0,
     "icon_id": "masterwork_gyro",
@@ -9559,6 +9764,7 @@
     "id": "masterwork_ingot",
     "name": "Flawless Masterwork Ingot",
     "item_type": "resource",
+    "rarity": "legendary",
     "is_stackable": true,
     "sell_price": 0,
     "icon_id": "masterwork_ingot",
@@ -9568,6 +9774,7 @@
     "id": "sundered_sigil",
     "name": "Sundered Sigil",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "sundered_sigil",
     "description": "Earned from this regional threat; used in legendary crafting."
@@ -9576,6 +9783,7 @@
     "id": "tidal_sigil",
     "name": "Tidal Sigil",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "tidal_sigil",
     "description": "Earned from this regional threat; used in legendary crafting."
@@ -9584,6 +9792,7 @@
     "id": "march_sigil",
     "name": "March Sigil",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "march_sigil",
     "description": "Earned from this regional threat; used in legendary crafting."
@@ -9592,6 +9801,7 @@
     "id": "stormglass_cargo",
     "name": "Stormglass Cargo",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "stormglass_cargo",
     "description": "Dangerous caravan cargo used for legendary equipment. Cargo damage reduces the haul."
@@ -9600,6 +9810,7 @@
     "id": "nightveil_silk",
     "name": "Nightveil Silk",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "nightveil_silk",
     "description": "Dangerous caravan cargo used for legendary equipment. Cargo damage reduces the haul."
@@ -9608,6 +9819,7 @@
     "id": "worldheart_ore",
     "name": "Worldheart Ore",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "worldheart_ore",
     "description": "Dangerous caravan cargo used for legendary equipment. Cargo damage reduces the haul."
@@ -9616,6 +9828,7 @@
     "id": "choir_core",
     "name": "Choir Core",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "choir_core",
     "description": "Dream boss core used to bind legendary equipment."
@@ -9624,6 +9837,7 @@
     "id": "astral_core",
     "name": "Astral Core",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "astral_core",
     "description": "Dream boss core used to bind legendary equipment."
@@ -9632,6 +9846,7 @@
     "id": "sovereign_core",
     "name": "Sovereign Core",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "sovereign_core",
     "description": "Dream boss core used to bind legendary equipment."
@@ -9640,6 +9855,7 @@
     "id": "ash_depth_shard",
     "name": "Ash Depth Shard",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "ash_depth_shard",
     "description": "Awarded for every completed floor. Legendary crafting consumes these shards."
@@ -9648,6 +9864,7 @@
     "id": "tide_depth_shard",
     "name": "Tide Depth Shard",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "tide_depth_shard",
     "description": "Awarded for every completed floor. Legendary crafting consumes these shards."
@@ -9656,6 +9873,7 @@
     "id": "star_depth_shard",
     "name": "Star Depth Shard",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "star_depth_shard",
     "description": "Awarded for every completed floor. Legendary crafting consumes these shards."
@@ -9664,6 +9882,7 @@
     "id": "sunforged_frame",
     "name": "Sunforged Frame",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "sunforged_frame",
     "description": "Forgecraft component for a legendary weapon."
@@ -9672,6 +9891,7 @@
     "id": "sunforged_focus",
     "name": "Sunforged Focus",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "sunforged_focus",
     "description": "Attuned component for a legendary weapon."
@@ -9705,6 +9925,7 @@
     "id": "nightweaver_frame",
     "name": "Nightweaver Frame",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "nightweaver_frame",
     "description": "Forgecraft component for a legendary weapon."
@@ -9713,6 +9934,7 @@
     "id": "nightweaver_focus",
     "name": "Nightweaver Focus",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "nightweaver_focus",
     "description": "Attuned component for a legendary weapon."
@@ -9745,6 +9967,7 @@
     "id": "starbound_frame",
     "name": "Starbound Frame",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "starbound_frame",
     "description": "Forgecraft component for a legendary weapon."
@@ -9753,6 +9976,7 @@
     "id": "starbound_focus",
     "name": "Starbound Focus",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 0,
     "icon_id": "starbound_focus",
     "description": "Attuned component for a legendary weapon."
@@ -9784,6 +10008,7 @@
     "id": "trophy_gemkeeper",
     "name": "Gemkeeper Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_gemkeeper",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -9793,6 +10018,7 @@
     "id": "trophy_threatbreaker",
     "name": "Threatbreaker Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_threatbreaker",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -9802,6 +10028,7 @@
     "id": "trophy_dreamhunter",
     "name": "Dreamhunter Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_dreamhunter",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -9811,6 +10038,7 @@
     "id": "trophy_far_traveller",
     "name": "Far Traveller Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_far_traveller",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -9820,6 +10048,7 @@
     "id": "trophy_master_artisan",
     "name": "Master Artisan Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_master_artisan",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -9829,6 +10058,7 @@
     "id": "trophy_legendary_explorer",
     "name": "Legendary Explorer Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_legendary_explorer",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -10024,6 +10254,7 @@
     "id": "masterwork_codex",
     "name": "Masterwork Codex",
     "item_type": "resource",
+    "rarity": "legendary",
     "sell_price": 0,
     "icon_id": "masterwork_codex",
     "description": "Final specialist material for the Archive of Echoes. Awarded by a Scribing mastery challenge."
@@ -10032,6 +10263,7 @@
     "id": "trophy_archivist",
     "name": "Archivist Trophy",
     "item_type": "resource",
+    "rarity": "relic",
     "sell_price": 0,
     "icon_id": "trophy_archivist",
     "description": "Permanent collection keepsake. View your pursuit in Collection → Pursuits.",
@@ -10041,6 +10273,7 @@
     "id": "aether_candle_fracture",
     "name": "Candle Fracture Aether",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 5,
     "description": "Harvested with Riftkeeping. Used to weave Ember Dart."
   },
@@ -10048,6 +10281,7 @@
     "id": "woven_ember_dart_pattern",
     "name": "Ember Dart Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 40,
     "description": "Crafting this pattern once permanently teaches Ember Dart. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10056,6 +10290,7 @@
     "id": "aether_brook_tear",
     "name": "Brook Tear Aether",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 17,
     "description": "Harvested with Riftkeeping. Used to weave Tidal Lance."
   },
@@ -10063,6 +10298,7 @@
     "id": "woven_tidal_lance_pattern",
     "name": "Tidal Lance Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 100,
     "description": "Crafting this pattern once permanently teaches Tidal Lance. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10071,6 +10307,7 @@
     "id": "aether_storm_seam",
     "name": "Storm Seam Aether",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 29,
     "description": "Harvested with Riftkeeping. Used to weave Storm Chain."
   },
@@ -10078,6 +10315,7 @@
     "id": "woven_storm_chain_pattern",
     "name": "Storm Chain Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 160,
     "description": "Crafting this pattern once permanently teaches Storm Chain. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10086,6 +10324,7 @@
     "id": "aether_verdant_fold",
     "name": "Verdant Fold Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 41,
     "description": "Harvested with Riftkeeping. Used to weave Thorn Spiral."
   },
@@ -10093,6 +10332,7 @@
     "id": "woven_thorn_spiral_pattern",
     "name": "Thorn Spiral Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 220,
     "description": "Crafting this pattern once permanently teaches Thorn Spiral. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10101,6 +10341,7 @@
     "id": "aether_cinder_fissure",
     "name": "Cinder Fissure Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 53,
     "description": "Harvested with Riftkeeping. Used to weave Cinder Beam."
   },
@@ -10108,6 +10349,7 @@
     "id": "woven_cinder_beam_pattern",
     "name": "Cinder Beam Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 280,
     "description": "Crafting this pattern once permanently teaches Cinder Beam. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10116,6 +10358,7 @@
     "id": "aether_rime_breach",
     "name": "Rime Breach Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 65,
     "description": "Harvested with Riftkeeping. Used to weave Rime Snare."
   },
@@ -10123,6 +10366,7 @@
     "id": "woven_rime_snare_pattern",
     "name": "Rime Snare Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 340,
     "description": "Crafting this pattern once permanently teaches Rime Snare. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10131,6 +10375,7 @@
     "id": "aether_prismatic_rift",
     "name": "Prismatic Rift Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 77,
     "description": "Harvested with Riftkeeping. Used to weave Prism Fan."
   },
@@ -10138,6 +10383,7 @@
     "id": "woven_prism_fan_pattern",
     "name": "Prism Fan Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 400,
     "description": "Crafting this pattern once permanently teaches Prism Fan. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10146,6 +10392,7 @@
     "id": "aether_gravity_well",
     "name": "Gravity Well Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 89,
     "description": "Harvested with Riftkeeping. Used to weave Gravity Pulse."
   },
@@ -10153,6 +10400,7 @@
     "id": "woven_gravity_pulse_pattern",
     "name": "Gravity Pulse Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 460,
     "description": "Crafting this pattern once permanently teaches Gravity Pulse. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10161,6 +10409,7 @@
     "id": "aether_nightveil_breach",
     "name": "Nightveil Breach Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 101,
     "description": "Harvested with Riftkeeping. Used to weave Nightveil Needle."
   },
@@ -10168,6 +10417,7 @@
     "id": "woven_nightveil_needle_pattern",
     "name": "Nightveil Needle Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 520,
     "description": "Crafting this pattern once permanently teaches Nightveil Needle. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10176,6 +10426,7 @@
     "id": "aether_sunscar_rift",
     "name": "Sunscar Rift Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 113,
     "description": "Harvested with Riftkeeping. Used to weave Sunburst."
   },
@@ -10183,6 +10434,7 @@
     "id": "woven_sunburst_pattern",
     "name": "Sunburst Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 580,
     "description": "Crafting this pattern once permanently teaches Sunburst. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10191,6 +10443,7 @@
     "id": "aether_astral_gate",
     "name": "Astral Gate Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 125,
     "description": "Harvested with Riftkeeping. Used to weave Astral Cascade."
   },
@@ -10198,6 +10451,7 @@
     "id": "woven_astral_cascade_pattern",
     "name": "Astral Cascade Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 640,
     "description": "Crafting this pattern once permanently teaches Astral Cascade. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10206,6 +10460,7 @@
     "id": "aether_worldheart_rupture",
     "name": "Worldheart Rupture Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 137,
     "description": "Harvested with Riftkeeping. Used to weave Worldheart Nova."
   },
@@ -10213,6 +10468,7 @@
     "id": "woven_worldheart_nova_pattern",
     "name": "Worldheart Nova Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 700,
     "description": "Crafting this pattern once permanently teaches Worldheart Nova. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10221,6 +10477,7 @@
     "id": "aether_copperglow_slit",
     "name": "Copperglow Slit Aether",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 10,
     "description": "Riftkeeping aether used to weave Spark Needle."
   },
@@ -10228,6 +10485,7 @@
     "id": "woven_spark_needle_pattern",
     "name": "Spark Needle Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 70,
     "description": "Crafting this pattern once permanently teaches Spark Needle. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10236,6 +10494,7 @@
     "id": "aether_saltglass_window",
     "name": "Saltglass Window Aether",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 20,
     "description": "Riftkeeping aether used to weave Brine Bolt."
   },
@@ -10243,6 +10502,7 @@
     "id": "woven_brine_bolt_pattern",
     "name": "Brine Bolt Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 125,
     "description": "Crafting this pattern once permanently teaches Brine Bolt. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10251,6 +10511,7 @@
     "id": "aether_rootbound_scar",
     "name": "Rootbound Scar Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 30,
     "description": "Riftkeeping aether used to weave Briar Fang."
   },
@@ -10258,6 +10519,7 @@
     "id": "woven_briar_fang_pattern",
     "name": "Briar Fang Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 182,
     "description": "Crafting this pattern once permanently teaches Briar Fang. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10266,6 +10528,7 @@
     "id": "aether_ashen_mirror",
     "name": "Ashen Mirror Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 40,
     "description": "Riftkeeping aether used to weave Ash Comet."
   },
@@ -10273,6 +10536,7 @@
     "id": "woven_ash_comet_pattern",
     "name": "Ash Comet Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 250,
     "description": "Crafting this pattern once permanently teaches Ash Comet. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10281,6 +10545,7 @@
     "id": "aether_clockwork_aperture",
     "name": "Clockwork Aperture Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 50,
     "description": "Riftkeeping aether used to weave Clockbolt."
   },
@@ -10288,6 +10553,7 @@
     "id": "woven_clockbolt_pattern",
     "name": "Clockbolt Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 310,
     "description": "Crafting this pattern once permanently teaches Clockbolt. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10296,6 +10562,7 @@
     "id": "aether_mistbound_hollow",
     "name": "Mistbound Hollow Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 60,
     "description": "Riftkeeping aether used to weave Fog Needle."
   },
@@ -10303,6 +10570,7 @@
     "id": "woven_fog_needle_pattern",
     "name": "Fog Needle Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 370,
     "description": "Crafting this pattern once permanently teaches Fog Needle. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10311,6 +10579,7 @@
     "id": "aether_bonewhite_breach",
     "name": "Bonewhite Breach Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 70,
     "description": "Riftkeeping aether used to weave Grave Lance."
   },
@@ -10318,6 +10587,7 @@
     "id": "woven_grave_lance_pattern",
     "name": "Grave Lance Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 430,
     "description": "Crafting this pattern once permanently teaches Grave Lance. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10326,6 +10596,7 @@
     "id": "aether_gilded_nexus",
     "name": "Gilded Nexus Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 75,
     "description": "Riftkeeping aether used to weave Gilded Verdict."
   },
@@ -10333,6 +10604,7 @@
     "id": "woven_gilded_verdict_pattern",
     "name": "Gilded Verdict Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 460,
     "description": "Crafting this pattern once permanently teaches Gilded Verdict. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10341,6 +10613,7 @@
     "id": "aether_bloodmoon_cleft",
     "name": "Bloodmoon Cleft Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 85,
     "description": "Riftkeeping aether used to weave Crimson Brand."
   },
@@ -10348,6 +10621,7 @@
     "id": "woven_crimson_brand_pattern",
     "name": "Crimson Brand Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 520,
     "description": "Crafting this pattern once permanently teaches Crimson Brand. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10356,6 +10630,7 @@
     "id": "aether_thunderhead_rift",
     "name": "Thunderhead Rift Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 95,
     "description": "Riftkeeping aether used to weave Thunder Seal."
   },
@@ -10363,6 +10638,7 @@
     "id": "woven_thunder_seal_pattern",
     "name": "Thunder Seal Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 580,
     "description": "Crafting this pattern once permanently teaches Thunder Seal. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10371,6 +10647,7 @@
     "id": "aether_soulglass_crossing",
     "name": "Soulglass Crossing Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 100,
     "description": "Riftkeeping aether used to weave Spirit Pin."
   },
@@ -10378,6 +10655,7 @@
     "id": "woven_spirit_pin_pattern",
     "name": "Spirit Pin Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 610,
     "description": "Crafting this pattern once permanently teaches Spirit Pin. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10386,6 +10664,7 @@
     "id": "aether_umbral_crown_gate",
     "name": "Umbral Crown Gate Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 120,
     "description": "Riftkeeping aether used to weave Eclipse Spear."
   },
@@ -10393,6 +10672,7 @@
     "id": "woven_eclipse_spear_pattern",
     "name": "Eclipse Spear Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 730,
     "description": "Crafting this pattern once permanently teaches Eclipse Spear. Select it in Spellweaving to cast with a magic weapon. Extra copies can be sold.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; further copies train mastery and can be sold."
@@ -10534,6 +10814,7 @@
     "id": "copperleaf_log",
     "name": "Copperleaf Log",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 2,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -10542,6 +10823,7 @@
     "id": "malachite_mineral",
     "name": "Malachite Mineral",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 5,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -10550,6 +10832,7 @@
     "id": "copper_mint",
     "name": "Copper Mint",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 5,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -10622,6 +10905,7 @@
     "id": "aether_lantern_splinter",
     "name": "Lantern Splinter Aether",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 5,
     "description": "Riftkeeping aether used to weave Wickshot."
@@ -10630,6 +10914,7 @@
     "id": "woven_wickshot_pattern",
     "name": "Wickshot Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 40,
     "description": "Craft once to permanently learn Wickshot. Select in Spellweaving with a magic weapon.",
@@ -10639,6 +10924,7 @@
     "id": "silver_birch_log",
     "name": "Silver Birch Log",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 7,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -10647,6 +10933,7 @@
     "id": "hematite_mineral",
     "name": "Hematite Mineral",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 13,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -10655,6 +10942,7 @@
     "id": "honeycap",
     "name": "Honeycap",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 10,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -10728,6 +11016,7 @@
     "id": "aether_reedwater_scar",
     "name": "Reedwater Scar Aether",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 8,
     "description": "Riftkeeping aether used to weave Reedwater Coil."
@@ -10736,6 +11025,7 @@
     "id": "woven_reedwater_coil_pattern",
     "name": "Reedwater Coil Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "is_stackable": true,
     "sell_price": 55,
     "description": "Craft once to permanently learn Reedwater Coil. Select in Spellweaving with a magic weapon.",
@@ -10745,6 +11035,7 @@
     "id": "amber_acacia_log",
     "name": "Amber Acacia Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 12,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -10753,6 +11044,7 @@
     "id": "fluorite_mineral",
     "name": "Fluorite Mineral",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 21,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -10761,6 +11053,7 @@
     "id": "frost_pea",
     "name": "Frost Pea",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 15,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -10833,6 +11126,7 @@
     "id": "aether_amber_fault",
     "name": "Amber Fault Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 11,
     "description": "Riftkeeping aether used to weave Amber Shards."
@@ -10841,6 +11135,7 @@
     "id": "woven_amber_shards_pattern",
     "name": "Amber Shards Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 70,
     "description": "Craft once to permanently learn Amber Shards. Select in Spellweaving with a magic weapon.",
@@ -10850,6 +11145,7 @@
     "id": "duskwillow_log",
     "name": "Duskwillow Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 17,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -10858,6 +11154,7 @@
     "id": "citrine_mineral",
     "name": "Citrine Mineral",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 29,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -10866,6 +11163,7 @@
     "id": "sun_saffron",
     "name": "Sun Saffron",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 20,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -10938,6 +11236,7 @@
     "id": "aether_thistle_window",
     "name": "Thistle Window Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 14,
     "description": "Riftkeeping aether used to weave Thistle Volley."
@@ -10946,6 +11245,7 @@
     "id": "woven_thistle_volley_pattern",
     "name": "Thistle Volley Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 85,
     "description": "Craft once to permanently learn Thistle Volley. Select in Spellweaving with a magic weapon.",
@@ -10955,6 +11255,7 @@
     "id": "sequoia_log",
     "name": "Sequoia Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 22,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -10963,6 +11264,7 @@
     "id": "lapis_mineral",
     "name": "Lapis Mineral",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 37,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -10971,6 +11273,7 @@
     "id": "sageberry",
     "name": "Sageberry",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 25,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11044,6 +11347,7 @@
     "id": "aether_ironwind_tear",
     "name": "Ironwind Tear Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 17,
     "description": "Riftkeeping aether used to weave Ironwind Disc."
@@ -11052,6 +11356,7 @@
     "id": "woven_ironwind_disc_pattern",
     "name": "Ironwind Disc Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 100,
     "description": "Craft once to permanently learn Ironwind Disc. Select in Spellweaving with a magic weapon.",
@@ -11061,6 +11366,7 @@
     "id": "jade_cypress_log",
     "name": "Jade Cypress Log",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 27,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11069,6 +11375,7 @@
     "id": "tourmaline_mineral",
     "name": "Tourmaline Mineral",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 45,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11077,6 +11384,7 @@
     "id": "glass_lily",
     "name": "Glass Lily",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 30,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11142,6 +11450,7 @@
     "id": "aether_hailglass_fold",
     "name": "Hailglass Fold Aether",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 20,
     "description": "Riftkeeping aether used to weave Hailglass Spear."
@@ -11150,6 +11459,7 @@
     "id": "woven_hailglass_spear_pattern",
     "name": "Hailglass Spear Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "is_stackable": true,
     "sell_price": 115,
     "description": "Craft once to permanently learn Hailglass Spear. Select in Spellweaving with a magic weapon.",
@@ -11159,6 +11469,7 @@
     "id": "bloodthorn_log",
     "name": "Bloodthorn Log",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 32,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11167,6 +11478,7 @@
     "id": "garnet_mineral",
     "name": "Garnet Mineral",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 53,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11175,6 +11487,7 @@
     "id": "blood_ginger",
     "name": "Blood Ginger",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 35,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11247,6 +11560,7 @@
     "id": "aether_gloomroot_breach",
     "name": "Gloomroot Breach Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 23,
     "description": "Riftkeeping aether used to weave Gloomroot Bind."
@@ -11255,6 +11569,7 @@
     "id": "woven_gloomroot_bind_pattern",
     "name": "Gloomroot Bind Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 130,
     "description": "Craft once to permanently learn Gloomroot Bind. Select in Spellweaving with a magic weapon.",
@@ -11264,6 +11579,7 @@
     "id": "moonbark_log",
     "name": "Moonbark Log",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 37,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11272,6 +11588,7 @@
     "id": "moonstone_mineral",
     "name": "Moonstone Mineral",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 61,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11280,6 +11597,7 @@
     "id": "moon_lotus",
     "name": "Moon Lotus",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 40,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11352,6 +11670,7 @@
     "id": "aether_moonwake_crossing",
     "name": "Moonwake Crossing Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 26,
     "description": "Riftkeeping aether used to weave Moonwake Arc."
@@ -11360,6 +11679,7 @@
     "id": "woven_moonwake_arc_pattern",
     "name": "Moonwake Arc Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 145,
     "description": "Craft once to permanently learn Moonwake Arc. Select in Spellweaving with a magic weapon.",
@@ -11369,6 +11689,7 @@
     "id": "thunder_ash_log",
     "name": "Thunder Ash Log",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 42,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11377,6 +11698,7 @@
     "id": "storm_opal_mineral",
     "name": "Storm Opal Mineral",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 69,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11385,6 +11707,7 @@
     "id": "storm_lavender",
     "name": "Storm Lavender",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 45,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11457,6 +11780,7 @@
     "id": "aether_stormforge_cleft",
     "name": "Stormforge Cleft Aether",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 29,
     "description": "Riftkeeping aether used to weave Stormforge Hammer."
@@ -11465,6 +11789,7 @@
     "id": "woven_stormforge_hammer_pattern",
     "name": "Stormforge Hammer Pattern",
     "item_type": "resource",
+    "rarity": "rare",
     "is_stackable": true,
     "sell_price": 160,
     "description": "Craft once to permanently learn Stormforge Hammer. Select in Spellweaving with a magic weapon.",
@@ -11474,6 +11799,7 @@
     "id": "obsidian_mangrove_log",
     "name": "Obsidian Mangrove Log",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 47,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11482,6 +11808,7 @@
     "id": "obsidian_mineral",
     "name": "Obsidian Mineral",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 77,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11490,6 +11817,7 @@
     "id": "night_pepper",
     "name": "Night Pepper",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 50,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11562,6 +11890,7 @@
     "id": "aether_obsidian_aperture",
     "name": "Obsidian Aperture Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 32,
     "description": "Riftkeeping aether used to weave Obsidian Rain."
@@ -11570,6 +11899,7 @@
     "id": "woven_obsidian_rain_pattern",
     "name": "Obsidian Rain Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 175,
     "description": "Craft once to permanently learn Obsidian Rain. Select in Spellweaving with a magic weapon.",
@@ -11579,6 +11909,7 @@
     "id": "astral_ebony_log",
     "name": "Astral Ebony Log",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 52,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11587,6 +11918,7 @@
     "id": "astralite_mineral",
     "name": "Astralite Mineral",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 85,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11595,6 +11927,7 @@
     "id": "astral_fennel",
     "name": "Astral Fennel",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 55,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11667,6 +12000,7 @@
     "id": "aether_starling_nexus",
     "name": "Starling Nexus Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 35,
     "description": "Riftkeeping aether used to weave Starling Spiral."
@@ -11675,6 +12009,7 @@
     "id": "woven_starling_spiral_pattern",
     "name": "Starling Spiral Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 190,
     "description": "Craft once to permanently learn Starling Spiral. Select in Spellweaving with a magic weapon.",
@@ -11684,6 +12019,7 @@
     "id": "dawnbloom_log",
     "name": "Dawnbloom Log",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 57,
     "description": "Cut with Timbercraft; burn with Kilncraft or shape into a bow."
@@ -11692,6 +12028,7 @@
     "id": "dawn_prism_mineral",
     "name": "Dawn Prism Mineral",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 93,
     "description": "Delved mineral used in Engineering devices and Attunement."
@@ -11700,6 +12037,7 @@
     "id": "dawn_orchid",
     "name": "Dawn Orchid",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 60,
     "description": "Cultivated ingredient for Apothecary and Fermentation; can also be made into ranch feed."
@@ -11772,6 +12110,7 @@
     "id": "aether_dawnheart_seam",
     "name": "Dawnheart Seam Aether",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 38,
     "description": "Riftkeeping aether used to weave Dawnheart Lance."
@@ -11780,6 +12119,7 @@
     "id": "woven_dawnheart_lance_pattern",
     "name": "Dawnheart Lance Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "is_stackable": true,
     "sell_price": 205,
     "description": "Craft once to permanently learn Dawnheart Lance. Select in Spellweaving with a magic weapon.",
@@ -12004,6 +12344,7 @@
     "id": "metallic_essence",
     "name": "Metallic Essence",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 8–20). Refine in Attunement into Martial Essence."
@@ -12012,6 +12353,7 @@
     "id": "argent_essence",
     "name": "Argent Essence",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 25–32). Refine in Attunement into Warding Essence."
@@ -12020,6 +12362,7 @@
     "id": "gilded_essence",
     "name": "Gilded Essence",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 40–48). Refine in Attunement into Martial Essence."
@@ -12028,6 +12371,7 @@
     "id": "azure_essence",
     "name": "Azure Essence",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 55–60). Refine in Attunement into Arcane Essence."
@@ -12036,6 +12380,7 @@
     "id": "frost_essence",
     "name": "Frost Essence",
     "item_type": "resource",
+    "rarity": "rare",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 65–72). Refine in Attunement into Warding Essence."
@@ -12044,6 +12389,7 @@
     "id": "ember_essence",
     "name": "Ember Essence",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 88). Refine in Attunement into Martial Essence."
@@ -12052,6 +12398,7 @@
     "id": "void_essence",
     "name": "Void Essence",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 95). Refine in Attunement into Arcane Essence."
@@ -12060,6 +12407,7 @@
     "id": "crown_essence",
     "name": "Crown Essence",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 1,
     "is_stackable": true,
     "description": "Specialist essence from Prospecting veins (levels 110). Refine in Attunement into Warding Essence."
@@ -17340,6 +17688,7 @@
     "id": "woven_briar_hex_pattern",
     "name": "Briar Hex Pattern",
     "item_type": "resource",
+    "rarity": "common",
     "sell_price": 130,
     "description": "Weave once to permanently learn Briar Hex. Equip a magic weapon and select it in Spellweaving.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; extra copies train mastery and can be sold."
@@ -17348,6 +17697,7 @@
     "id": "woven_frostglass_prism_pattern",
     "name": "Frostglass Prism Pattern",
     "item_type": "resource",
+    "rarity": "uncommon",
     "sell_price": 300,
     "description": "Weave once to permanently learn Frostglass Prism. Equip a magic weapon and select it in Spellweaving.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; extra copies train mastery and can be sold."
@@ -17356,6 +17706,7 @@
     "id": "woven_thunderbrand_pattern",
     "name": "Thunderbrand Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 480,
     "description": "Weave once to permanently learn Thunderbrand. Equip a magic weapon and select it in Spellweaving.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; extra copies train mastery and can be sold."
@@ -17364,8 +17715,1476 @@
     "id": "woven_astral_cinder_pattern",
     "name": "Astral Cinder Pattern",
     "item_type": "resource",
+    "rarity": "epic",
     "sell_price": 620,
     "description": "Weave once to permanently learn Astral Cinder. Equip a magic weapon and select it in Spellweaving.",
     "terminal_reason": "Crafting teaches this permanent spell pattern; extra copies train mastery and can be sold."
+  },
+  "raw_glimmer_dace": {
+    "id": "raw_glimmer_dace",
+    "name": "Raw Glimmer Dace",
+    "item_type": "resource",
+    "rarity": "common",
+    "sell_price": 4,
+    "is_stackable": true
+  },
+  "glimmer_dace": {
+    "id": "glimmer_dace",
+    "name": "Pan-Seared Glimmer Dace",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 8,
+    "icon_id": "trout",
+    "heal_amount": 62
+  },
+  "raw_saffron_snapper": {
+    "id": "raw_saffron_snapper",
+    "name": "Raw Saffron Snapper",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 22,
+    "is_stackable": true
+  },
+  "saffron_snapper": {
+    "id": "saffron_snapper",
+    "name": "Grilled Saffron Snapper",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 30,
+    "icon_id": "swordfish",
+    "heal_amount": 168
+  },
+  "raw_rimefin_grayling": {
+    "id": "raw_rimefin_grayling",
+    "name": "Raw Rimefin Grayling",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 49,
+    "is_stackable": true
+  },
+  "rimefin_grayling": {
+    "id": "rimefin_grayling",
+    "name": "Smoked Rimefin Grayling",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 58,
+    "icon_id": "manta_ray",
+    "heal_amount": 232
+  },
+  "raw_blackwater_tarpon": {
+    "id": "raw_blackwater_tarpon",
+    "name": "Raw Blackwater Tarpon",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 90,
+    "is_stackable": true
+  },
+  "blackwater_tarpon": {
+    "id": "blackwater_tarpon",
+    "name": "Blackwater Tarpon Steak",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 110,
+    "icon_id": "whale",
+    "heal_amount": 320
+  },
+  "raw_moonveil_oarfish": {
+    "id": "raw_moonveil_oarfish",
+    "name": "Raw Moonveil Oarfish",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 190,
+    "is_stackable": true
+  },
+  "moonveil_oarfish": {
+    "id": "moonveil_oarfish",
+    "name": "Roasted Moonveil Oarfish",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 225,
+    "icon_id": "abyssal_eel",
+    "heal_amount": 430
+  },
+  "raw_thunderjaw_gar": {
+    "id": "raw_thunderjaw_gar",
+    "name": "Raw Legendary Thunderjaw Gar",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 230,
+    "is_stackable": true,
+    "tier": "legendary"
+  },
+  "thunderjaw_gar": {
+    "id": "thunderjaw_gar",
+    "name": "Thunderjaw Gar Steak",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 290,
+    "icon_id": "shark",
+    "heal_amount": 500,
+    "tier": "legendary"
+  },
+  "raw_abyssglass_coelacanth": {
+    "id": "raw_abyssglass_coelacanth",
+    "name": "Raw Legendary Abyssglass Coelacanth",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 310,
+    "is_stackable": true,
+    "tier": "legendary"
+  },
+  "abyssglass_coelacanth": {
+    "id": "abyssglass_coelacanth",
+    "name": "Abyssglass Coelacanth Fillet",
+    "item_type": "food",
+    "is_stackable": true,
+    "sell_price": 390,
+    "icon_id": "celestial_marlin",
+    "heal_amount": 575,
+    "tier": "legendary"
+  },
+  "raw_legendary_crownfin": {
+    "id": "raw_legendary_crownfin",
+    "name": "Raw Legendary Crownfin",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 390,
+    "is_stackable": true,
+    "tier": "legendary"
+  },
+  "figured_silverleaf_log": {
+    "id": "figured_silverleaf_log",
+    "name": "Figured Silverleaf Log",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 27,
+    "is_stackable": true,
+    "description": "Found while gathering Silverleaf Log. You can mill it with Bowyering for 4 × Silverleaf Log."
+  },
+  "witchpine_heartwood": {
+    "id": "witchpine_heartwood",
+    "name": "Witchpine Heartwood",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 480,
+    "is_stackable": true,
+    "description": "Found while gathering Witchpine Log. You can mill it with Bowyering for 8 × Witchpine Log."
+  },
+  "rich_iron_ore": {
+    "id": "rich_iron_ore",
+    "name": "Rich Iron Ore",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 18,
+    "is_stackable": true,
+    "description": "Found while gathering Iron Ore. You can smelt it with Forgecraft for 4 × Iron Bar."
+  },
+  "pristine_starforge_ore": {
+    "id": "pristine_starforge_ore",
+    "name": "Pristine Starforge Ore",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 360,
+    "is_stackable": true,
+    "description": "Found while gathering Starforge Ore. You can smelt it with Forgecraft for 8 × Starforge Bar."
+  },
+  "raw_blue_fen_lobster": {
+    "id": "raw_blue_fen_lobster",
+    "name": "Raw Blue Fen Lobster",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 36,
+    "is_stackable": true,
+    "description": "Found while gathering Raw Fen Lobster. You can prepare it with Cookery for 4 × Fen Lobster."
+  },
+  "raw_pearlback_leviathan": {
+    "id": "raw_pearlback_leviathan",
+    "name": "Raw Pearlback Leviathan",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 480,
+    "is_stackable": true,
+    "description": "Found while gathering Raw Leviathan. You can prepare it with Cookery for 8 × Leviathan Steak."
+  },
+  "gilded_honeycap": {
+    "id": "gilded_honeycap",
+    "name": "Gilded Honeycap",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 30,
+    "is_stackable": true,
+    "description": "Found at Honeycap. Process in Artifice for 4 × Honeycap."
+  },
+  "eclipse_lotus": {
+    "id": "eclipse_lotus",
+    "name": "Eclipse Lotus",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 280,
+    "is_stackable": true,
+    "description": "Found at Moon Lotus. Process in Artifice for 8 × Moon Lotus."
+  },
+  "filigree_emerald": {
+    "id": "filigree_emerald",
+    "name": "Filigree Emerald",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 360,
+    "is_stackable": true,
+    "description": "Found at Jeweller. Process in Artifice for 4 × Emerald."
+  },
+  "crownfire_diamond": {
+    "id": "crownfire_diamond",
+    "name": "Crownfire Diamond",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 3500,
+    "is_stackable": true,
+    "description": "Found at Royal Treasurer. Process in Artifice for 8 × Diamond."
+  },
+  "sunberry_sprig": {
+    "id": "sunberry_sprig",
+    "name": "Sunberry Sprig",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 15,
+    "is_stackable": true,
+    "description": "Found at Trail Run. Process in Artifice for 4 × Copper Mint."
+  },
+  "stormswift_feather": {
+    "id": "stormswift_feather",
+    "name": "Stormswift Feather",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 70,
+    "is_stackable": true,
+    "description": "Found at Stormline Run. Process in Artifice for 8 × Griffin Plume."
+  },
+  "argent_crescent": {
+    "id": "argent_crescent",
+    "name": "Argent Crescent",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 10,
+    "is_stackable": true,
+    "description": "Found at Argent Seam. Process in Artifice for 4 × Argent Essence."
+  },
+  "emberheart_geode": {
+    "id": "emberheart_geode",
+    "name": "Emberheart Geode",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 10,
+    "is_stackable": true,
+    "description": "Found at Ember Seam. Process in Artifice for 8 × Ember Essence."
+  },
+  "amber_scarab": {
+    "id": "amber_scarab",
+    "name": "Amber Scarab",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 600,
+    "is_stackable": true,
+    "description": "Found at Amber Catacomb. Process in Artifice for 4 × Uncommon Artefact."
+  },
+  "obsidian_death_mask": {
+    "id": "obsidian_death_mask",
+    "name": "Obsidian Death Mask",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 7000,
+    "is_stackable": true,
+    "description": "Found at Obsidian Necropolis. Process in Artifice for 8 × Rare Artefact."
+  },
+  "red_ribbon_chart": {
+    "id": "red_ribbon_chart",
+    "name": "Red Ribbon Chart",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 24,
+    "is_stackable": true,
+    "description": "Found at Chart Waters. Process in Artifice for 4 × Scribe Paper."
+  },
+  "tempest_compass": {
+    "id": "tempest_compass",
+    "name": "Tempest Compass",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 70,
+    "is_stackable": true,
+    "description": "Found at Chart the Storms. Process in Artifice for 8 × Celestial Ink."
+  },
+  "foxmark_seal": {
+    "id": "foxmark_seal",
+    "name": "Foxmark Seal",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 375,
+    "is_stackable": true,
+    "description": "Found at Investigate The Counterfeit Seal. Process in Artifice for 4 × Finder's Fee I."
+  },
+  "stormglass_cipher_wheel": {
+    "id": "stormglass_cipher_wheel",
+    "name": "Stormglass Cipher Wheel",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 1050,
+    "is_stackable": true,
+    "description": "Found at Investigate The Stormglass Cipher. Process in Artifice for 8 × Restored Label."
+  },
+  "silken_fleece": {
+    "id": "silken_fleece",
+    "name": "Silken Fleece",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 30,
+    "is_stackable": true,
+    "description": "Found at Alpaca. Process in Artifice for 4 × Wool."
+  },
+  "amethyst_antlers": {
+    "id": "amethyst_antlers",
+    "name": "Amethyst Antlers",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 70,
+    "is_stackable": true,
+    "description": "Found at Dusk Kirin. Process in Artifice for 8 × Moon Antler."
+  },
+  "amber_vortex": {
+    "id": "amber_vortex",
+    "name": "Amber Vortex",
+    "item_type": "resource",
+    "rarity": "rare",
+    "sell_price": 33,
+    "is_stackable": true,
+    "description": "Found at Amber Fault. Process in Artifice for 4 × Amber Fault Aether."
+  },
+  "nightveil_crescent": {
+    "id": "nightveil_crescent",
+    "name": "Nightveil Crescent",
+    "item_type": "resource",
+    "rarity": "epic",
+    "sell_price": 707,
+    "is_stackable": true,
+    "description": "Found at Nightveil Breach. Process in Artifice for 8 × Nightveil Breach Aether."
+  },
+  "sunring_dawnbloom_log": {
+    "id": "sunring_dawnbloom_log",
+    "name": "Sunring Dawnbloom Log",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 855,
+    "is_stackable": true,
+    "description": "Found at Dawnbloom Tree. Process in Artifice for 16 × Dawnbloom Log."
+  },
+  "aurora_dawn_prism": {
+    "id": "aurora_dawn_prism",
+    "name": "Aurora Dawn Prism",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 1395,
+    "is_stackable": true,
+    "description": "Found at Mine Dawn Prism. Process in Artifice for 16 × Dawn Prism Mineral."
+  },
+  "orchid_of_first_light": {
+    "id": "orchid_of_first_light",
+    "name": "Orchid of First Light",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 900,
+    "is_stackable": true,
+    "description": "Found at Dawn Orchid. Process in Artifice for 16 × Dawn Orchid."
+  },
+  "heralds_lion_signet": {
+    "id": "heralds_lion_signet",
+    "name": "Herald’s Lion Signet",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 4200,
+    "is_stackable": true,
+    "description": "Found at Herald. Process in Artifice for 16 × Herald Bar."
+  },
+  "phoenix_flight_feather": {
+    "id": "phoenix_flight_feather",
+    "name": "Phoenix Flight Feather",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 150,
+    "is_stackable": true,
+    "description": "Found at Herald Ascent. Process in Artifice for 16 × Griffin Plume."
+  },
+  "crownstone_heart": {
+    "id": "crownstone_heart",
+    "name": "Crownstone Heart",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 100,
+    "is_stackable": true,
+    "description": "Found at Crownstone Seam. Process in Artifice for 16 × Crown Essence."
+  },
+  "sunwing_scarab": {
+    "id": "sunwing_scarab",
+    "name": "Sunwing Scarab",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 75000,
+    "is_stackable": true,
+    "description": "Found at Dawn Throne Vault. Process in Artifice for 16 × Unique Artefact."
+  },
+  "compass_of_silence": {
+    "id": "compass_of_silence",
+    "name": "Compass of Silence",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 150,
+    "is_stackable": true,
+    "description": "Found at Chart the Silence. Process in Artifice for 16 × Celestial Ink."
+  },
+  "last_coronation_decree": {
+    "id": "last_coronation_decree",
+    "name": "Last Coronation Decree",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 43290,
+    "is_stackable": true,
+    "description": "Found at Investigate The Last Coronation. Process in Artifice for 16 × Herald Case I."
+  },
+  "aurora_drake_scale": {
+    "id": "aurora_drake_scale",
+    "name": "Aurora Drake Scale",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 150,
+    "is_stackable": true,
+    "description": "Found at Aurora Drake. Process in Artifice for 16 × Star Scale."
+  },
+  "worldheart_orb": {
+    "id": "worldheart_orb",
+    "name": "Worldheart Orb",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 2055,
+    "is_stackable": true,
+    "description": "Found at Worldheart Rupture. Process in Artifice for 16 × Worldheart Rupture Aether."
+  },
+  "firstroot_heartwood": {
+    "id": "firstroot_heartwood",
+    "name": "Firstroot Heartwood",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 12400,
+    "is_stackable": true,
+    "description": "Found at Sunheart Tree. Process in Artifice for 32 × Sunheart Log."
+  },
+  "nightstar_prism": {
+    "id": "nightstar_prism",
+    "name": "Nightstar Prism",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 2883,
+    "is_stackable": true,
+    "description": "Found at Mine Dawn Prism. Process in Artifice for 32 × Dawn Prism Mineral."
+  },
+  "everflame_lotus": {
+    "id": "everflame_lotus",
+    "name": "Everflame Lotus",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 4278,
+    "is_stackable": true,
+    "description": "Found at Emberbloom. Process in Artifice for 32 × Emberbloom."
+  },
+  "ivory_fox_mask": {
+    "id": "ivory_fox_mask",
+    "name": "Ivory Fox Mask",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 8680,
+    "is_stackable": true,
+    "description": "Found at Herald. Process in Artifice for 32 × Herald Bar."
+  },
+  "sandal_of_the_first_wind": {
+    "id": "sandal_of_the_first_wind",
+    "name": "Sandal of the First Wind",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 310,
+    "is_stackable": true,
+    "description": "Found at Herald Ascent. Process in Artifice for 32 × Griffin Plume."
+  },
+  "heraldspire_crystal": {
+    "id": "heraldspire_crystal",
+    "name": "Heraldspire Crystal",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 9920,
+    "is_stackable": true,
+    "description": "Found at Herald Vein. Process in Artifice for 32 × Herald Essence."
+  },
+  "jade_chalice_of_dawn": {
+    "id": "jade_chalice_of_dawn",
+    "name": "Jade Chalice of Dawn",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 155000,
+    "is_stackable": true,
+    "description": "Found at Dawn Throne Vault. Process in Artifice for 32 × Unique Artefact."
+  },
+  "silent_sky_astrolabe": {
+    "id": "silent_sky_astrolabe",
+    "name": "Silent Sky Astrolabe",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 310,
+    "is_stackable": true,
+    "description": "Found at Chart the Silence. Process in Artifice for 32 × Celestial Ink."
+  },
+  "key_of_the_last_regent": {
+    "id": "key_of_the_last_regent",
+    "name": "Key of the Last Regent",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 89466,
+    "is_stackable": true,
+    "description": "Found at Investigate The Last Coronation. Process in Artifice for 32 × Herald Case I."
+  },
+  "celestial_dragon_horn": {
+    "id": "celestial_dragon_horn",
+    "name": "Celestial Dragon Horn",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 310,
+    "is_stackable": true,
+    "description": "Found at Celestial Dragon. Process in Artifice for 32 × Star Scale."
+  },
+  "shard_of_the_first_gate": {
+    "id": "shard_of_the_first_gate",
+    "name": "Shard of the First Gate",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 4247,
+    "is_stackable": true,
+    "description": "Found at Worldheart Rupture. Process in Artifice for 32 × Worldheart Rupture Aether."
+  },
+  "sovereign_crownfin": {
+    "id": "sovereign_crownfin",
+    "name": "Sovereign Crownfin",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 12090,
+    "is_stackable": true,
+    "description": "Found at Legendary Crownfin. Process in Artifice for 32 × Raw Legendary Crownfin."
+  },
+  "sunmane_helm": {
+    "id": "sunmane_helm",
+    "name": "Sunmane Helm",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 0,
+    "equipment_stats": {
+      "melee_defence": 62,
+      "ranged_defence": 62,
+      "magic_defence": 62,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "global_accuracy_percent": 8,
+      "damage_to_monsters_percent": 4
+    },
+    "level_requirements": {
+      "crafting": 112
+    },
+    "description": "The Herald’s lion watches over the last coronation."
+  },
+  "regent_of_masks": {
+    "id": "regent_of_masks",
+    "name": "Regent of Masks",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 0,
+    "equipment_stats": {
+      "melee_defence": 84,
+      "ranged_defence": 84,
+      "magic_defence": 84,
+      "damage_reduction": 5
+    },
+    "passive_modifiers": {
+      "global_accuracy_percent": 12,
+      "damage_to_monsters_percent": 7
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "The Regent’s key locks this ivory mask into place."
+  },
+  "aurora_scalemail": {
+    "id": "aurora_scalemail",
+    "name": "Aurora Scalemail",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 1,
+    "equipment_stats": {
+      "melee_defence": 78,
+      "ranged_defence": 78,
+      "magic_defence": 78,
+      "damage_reduction": 6
+    },
+    "passive_modifiers": {
+      "food_healing_percent": 12,
+      "auto_eat_efficiency_percent": 8
+    },
+    "level_requirements": {
+      "crafting": 115
+    },
+    "description": "Dawn prisms scatter light across overlapping drake scales."
+  },
+  "nightstar_carapace": {
+    "id": "nightstar_carapace",
+    "name": "Nightstar Carapace",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 1,
+    "equipment_stats": {
+      "melee_defence": 105,
+      "ranged_defence": 105,
+      "magic_defence": 105,
+      "damage_reduction": 8
+    },
+    "passive_modifiers": {
+      "food_healing_percent": 20,
+      "auto_eat_efficiency_percent": 15
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "A nightstar refracts through plates of celestial horn."
+  },
+  "phoenix_striders": {
+    "id": "phoenix_striders",
+    "name": "Phoenix Striders",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 3,
+    "equipment_stats": {
+      "melee_defence": 32,
+      "ranged_defence": 32,
+      "magic_defence": 32,
+      "damage_reduction": 3
+    },
+    "passive_modifiers": {
+      "global_skill_interval_percent": 5,
+      "global_gp_percent": 8
+    },
+    "level_requirements": {
+      "crafting": 110
+    },
+    "description": "A silent compass guides every swift step."
+  },
+  "first_wind_sandals": {
+    "id": "first_wind_sandals",
+    "name": "First Wind Sandals",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 3,
+    "equipment_stats": {
+      "melee_defence": 48,
+      "ranged_defence": 48,
+      "magic_defence": 48,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "global_skill_interval_percent": 8,
+      "global_gp_percent": 14
+    },
+    "level_requirements": {
+      "crafting": 118
+    },
+    "description": "The astrolabe turns with the wind beneath your feet."
+  },
+  "dawnbloom_grips": {
+    "id": "dawnbloom_grips",
+    "name": "Dawnbloom Grips",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 4,
+    "equipment_stats": {
+      "melee_defence": 34,
+      "ranged_defence": 34,
+      "magic_defence": 34,
+      "damage_reduction": 3
+    },
+    "passive_modifiers": {
+      "crafting_preservation_percent": 12,
+      "crafting_doubling_percent": 6
+    },
+    "level_requirements": {
+      "crafting": 113
+    },
+    "description": "Orchid roots bind flexible strips of dawnbloom wood."
+  },
+  "everflame_gauntlets": {
+    "id": "everflame_gauntlets",
+    "name": "Everflame Gauntlets",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 4,
+    "equipment_stats": {
+      "melee_defence": 52,
+      "ranged_defence": 52,
+      "magic_defence": 52,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "crafting_preservation_percent": 18,
+      "crafting_doubling_percent": 10
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "An undying lotus blooms from the living heartwood."
+  },
+  "sunwing_amulet": {
+    "id": "sunwing_amulet",
+    "name": "Sunwing Amulet",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 6,
+    "equipment_stats": {
+      "melee_defence": 28,
+      "ranged_defence": 28,
+      "magic_defence": 28,
+      "damage_reduction": 2,
+      "slash": 24,
+      "stab": 24,
+      "block": 24,
+      "ranged_attack": 24,
+      "magic_attack": 24,
+      "melee_strength": 16,
+      "ranged_strength": 16,
+      "magic_damage_percent": 11
+    },
+    "passive_modifiers": {
+      "global_skill_xp_percent": 6,
+      "global_mastery_xp_percent": 6
+    },
+    "level_requirements": {
+      "crafting": 116
+    },
+    "description": "A crownstone scarab cradles the Worldheart."
+  },
+  "gatekeeper_pendant": {
+    "id": "gatekeeper_pendant",
+    "name": "Gatekeeper Pendant",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 6,
+    "equipment_stats": {
+      "melee_defence": 32,
+      "ranged_defence": 32,
+      "magic_defence": 32,
+      "damage_reduction": 3,
+      "slash": 29,
+      "stab": 29,
+      "block": 29,
+      "ranged_attack": 29,
+      "magic_attack": 29,
+      "melee_strength": 21,
+      "ranged_strength": 21,
+      "magic_damage_percent": 16
+    },
+    "passive_modifiers": {
+      "global_skill_xp_percent": 10,
+      "global_mastery_xp_percent": 10
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "The chalice’s carved jade holds a sliver of the First Gate."
+  },
+  "deepcurrent_band": {
+    "id": "deepcurrent_band",
+    "name": "Deepcurrent Band",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 7,
+    "equipment_stats": {
+      "melee_defence": 10,
+      "ranged_defence": 10,
+      "magic_defence": 10,
+      "damage_reduction": 2
+    },
+    "passive_modifiers": {
+      "fishing_doubling_percent": 15,
+      "global_double_loot_percent": 5
+    },
+    "level_requirements": {
+      "crafting": 115
+    },
+    "description": "Three legendary catches lend their scales to this band."
+  },
+  "sovereign_tide_ring": {
+    "id": "sovereign_tide_ring",
+    "name": "Sovereign Tide Ring",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 7,
+    "equipment_stats": {
+      "melee_defence": 18,
+      "ranged_defence": 18,
+      "magic_defence": 18,
+      "damage_reduction": 3
+    },
+    "passive_modifiers": {
+      "fishing_doubling_percent": 25,
+      "global_double_loot_percent": 9
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "A Crownfin curls around a pearl cut from Heraldspire crystal."
+  },
+  "sunmane_edge": {
+    "id": "sunmane_edge",
+    "name": "Sunmane Edge",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "attack": 118
+    },
+    "equipment_stats": {
+      "slash": 156,
+      "stab": 120,
+      "block": 112,
+      "melee_strength": 192
+    },
+    "attack_speed": 3.1,
+    "special_attack": "solar_verdict",
+    "description": "Solar Verdict · 20% chance to deal 1.65× damage. Burns for 6 seconds."
+  },
+  "phoenix_arc": {
+    "id": "phoenix_arc",
+    "name": "Phoenix Arc",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "ranged": 118
+    },
+    "equipment_stats": {
+      "ranged_attack": 184,
+      "ranged_strength": 137
+    },
+    "attack_speed": 3.2,
+    "special_attack": "dawnflight",
+    "description": "Dawnflight · 22% chance to deal 1.7× damage. Bypasses accuracy.",
+    "ammo_tier_max": 8,
+    "attack_cost_items": {
+      "herald_arrow": 1
+    }
+  },
+  "dawn_orchid_staff": {
+    "id": "dawn_orchid_staff",
+    "name": "Dawn Orchid Staff",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "magic": 118
+    },
+    "equipment_stats": {
+      "magic_attack": 213,
+      "magic_damage_percent": 51
+    },
+    "attack_speed": 2.9,
+    "special_attack": "verdant_pulse",
+    "description": "Verdant Pulse · 24% chance to deal 1.45× damage. Restores 35% of the strike as health. An active woven spell replaces this special.",
+    "spell_max_hit": 105,
+    "attack_cost_items": {
+      "umbral_rune": 1
+    }
+  },
+  "nightstar_sunderer": {
+    "id": "nightstar_sunderer",
+    "name": "Nightstar Sunderer",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "attack": 120
+    },
+    "equipment_stats": {
+      "slash": 194,
+      "stab": 158,
+      "block": 142,
+      "melee_strength": 244
+    },
+    "attack_speed": 3.3,
+    "special_attack": "starfall_rupture",
+    "description": "Starfall Rupture · 18% chance to deal 2.05× damage. Stuns for 1.5 seconds."
+  },
+  "wyrmwind_bow": {
+    "id": "wyrmwind_bow",
+    "name": "Wyrmwind Bow",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "ranged": 120
+    },
+    "equipment_stats": {
+      "ranged_attack": 224,
+      "ranged_strength": 174
+    },
+    "attack_speed": 3.2,
+    "special_attack": "winter_gale",
+    "description": "Winter Gale · 25% chance to deal 1.8× damage. Bypasses accuracy and slows for 5 seconds.",
+    "ammo_tier_max": 8,
+    "attack_cost_items": {
+      "herald_arrow": 1
+    }
+  },
+  "first_gate_scepter": {
+    "id": "first_gate_scepter",
+    "name": "First Gate Scepter",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "magic": 120
+    },
+    "equipment_stats": {
+      "magic_attack": 248,
+      "magic_damage_percent": 51
+    },
+    "attack_speed": 3.1,
+    "special_attack": "event_horizon",
+    "description": "Event Horizon · 20% chance to deal 2.15× damage. Bypasses accuracy and restores 25% of the strike as health. An active woven spell replaces this special.",
+    "spell_max_hit": 115,
+    "attack_cost_items": {
+      "umbral_rune": 1
+    }
+  },
+  "aurora_platelegs": {
+    "id": "aurora_platelegs",
+    "name": "Aurora Platelegs",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 2,
+    "equipment_stats": {
+      "melee_defence": 65,
+      "ranged_defence": 65,
+      "magic_defence": 65,
+      "damage_reduction": 5
+    },
+    "passive_modifiers": {
+      "stun_resistance_percent": 18,
+      "burn_resistance_percent": 15
+    },
+    "level_requirements": {
+      "crafting": 115
+    },
+    "description": "Overlapping drake scales flex around knees braced with crownstone."
+  },
+  "sunflight_cape": {
+    "id": "sunflight_cape",
+    "name": "Sunflight Cape",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 5,
+    "equipment_stats": {
+      "melee_defence": 42,
+      "ranged_defence": 42,
+      "magic_defence": 42,
+      "damage_reduction": 3
+    },
+    "passive_modifiers": {
+      "combat_max_hit_percent": 6,
+      "prayer_cost_reduction_percent": 10
+    },
+    "level_requirements": {
+      "crafting": 116
+    },
+    "description": "A sunwing scarab fastens this cape of phoenix plumage."
+  },
+  "lionheart_shield": {
+    "id": "lionheart_shield",
+    "name": "Lionheart Shield",
+    "item_type": "equipment",
+    "gear_set": "legendary",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 9,
+    "equipment_stats": {
+      "melee_defence": 78,
+      "ranged_defence": 78,
+      "magic_defence": 78,
+      "damage_reduction": 6
+    },
+    "passive_modifiers": {
+      "life_steal_percent": 3,
+      "poison_resistance_percent": 20
+    },
+    "level_requirements": {
+      "crafting": 118
+    },
+    "description": "The Herald’s lion guards a dawnbloom core studded with dawn prisms."
+  },
+  "nightstar_platelegs": {
+    "id": "nightstar_platelegs",
+    "name": "Nightstar Platelegs",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 2,
+    "equipment_stats": {
+      "melee_defence": 88,
+      "ranged_defence": 88,
+      "magic_defence": 88,
+      "damage_reduction": 7
+    },
+    "passive_modifiers": {
+      "stun_resistance_percent": 30,
+      "burn_resistance_percent": 25
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Nightstar crystals spread the force of a blow across the layered plates."
+  },
+  "astral_tide_cape": {
+    "id": "astral_tide_cape",
+    "name": "Astral Tide Cape",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 5,
+    "equipment_stats": {
+      "melee_defence": 60,
+      "ranged_defence": 60,
+      "magic_defence": 60,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "combat_max_hit_percent": 10,
+      "prayer_cost_reduction_percent": 16
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Crownfin scales trace the constellations of the Silent Sky Astrolabe."
+  },
+  "jade_wyrm_shield": {
+    "id": "jade_wyrm_shield",
+    "name": "Jade Wyrm Shield",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 9,
+    "equipment_stats": {
+      "melee_defence": 98,
+      "ranged_defence": 98,
+      "magic_defence": 98,
+      "damage_reduction": 8
+    },
+    "passive_modifiers": {
+      "life_steal_percent": 5,
+      "poison_resistance_percent": 35
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "A dragon carved from celestial horn encircles a fragment of the First Gate."
+  },
+  "fallen_sunheart": {
+    "id": "fallen_sunheart",
+    "bottleneck_reason": "Every Mythic upgrade requires repeated clears of all three expeditions. Solarius guarantees this material.",
+    "name": "Fallen Sunheart",
+    "item_type": "resource",
+    "rarity": "legendary",
+    "sell_price": 0,
+    "is_stackable": true,
+    "description": "Recovered from Solarius, the Fallen Sun in Sunfall Crater."
+  },
+  "umbra_pearl": {
+    "id": "umbra_pearl",
+    "bottleneck_reason": "Every Mythic upgrade requires repeated clears of all three expeditions. Nyxara guarantees this material.",
+    "name": "Umbra Pearl",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": true,
+    "description": "Recovered from Nyxara, the Void Empress in Court of Night."
+  },
+  "worldscale": {
+    "id": "worldscale",
+    "bottleneck_reason": "Every Mythic upgrade requires repeated clears of all three expeditions. Aetherion guarantees this material.",
+    "name": "Worldscale",
+    "item_type": "resource",
+    "rarity": "relic",
+    "sell_price": 0,
+    "is_stackable": true,
+    "description": "Recovered from Aetherion, the World Eater in World’s End."
+  },
+  "starcrest_helm": {
+    "id": "starcrest_helm",
+    "name": "Starcrest Helm",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 0,
+    "equipment_stats": {
+      "melee_defence": 91,
+      "ranged_defence": 91,
+      "magic_defence": 91,
+      "damage_reduction": 5
+    },
+    "passive_modifiers": {
+      "global_accuracy_percent": 12,
+      "damage_to_monsters_percent": 7
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Regent of Masks."
+  },
+  "starcrest_cuirass": {
+    "id": "starcrest_cuirass",
+    "name": "Starcrest Cuirass",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 1,
+    "equipment_stats": {
+      "melee_defence": 113,
+      "ranged_defence": 113,
+      "magic_defence": 113,
+      "damage_reduction": 8
+    },
+    "passive_modifiers": {
+      "food_healing_percent": 20,
+      "auto_eat_efficiency_percent": 15
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Nightstar Carapace."
+  },
+  "starcrest_greaves": {
+    "id": "starcrest_greaves",
+    "name": "Starcrest Greaves",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 3,
+    "equipment_stats": {
+      "melee_defence": 52,
+      "ranged_defence": 52,
+      "magic_defence": 52,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "global_skill_interval_percent": 8,
+      "global_gp_percent": 14
+    },
+    "level_requirements": {
+      "crafting": 118
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from First Wind Sandals."
+  },
+  "starcrest_gauntlets": {
+    "id": "starcrest_gauntlets",
+    "name": "Starcrest Gauntlets",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 4,
+    "equipment_stats": {
+      "melee_defence": 56,
+      "ranged_defence": 56,
+      "magic_defence": 56,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "crafting_preservation_percent": 18,
+      "crafting_doubling_percent": 10
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Everflame Gauntlets."
+  },
+  "heart_of_ascension": {
+    "id": "heart_of_ascension",
+    "name": "Heart of Ascension",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 6,
+    "equipment_stats": {
+      "melee_defence": 35,
+      "ranged_defence": 35,
+      "magic_defence": 35,
+      "damage_reduction": 3,
+      "slash": 33,
+      "stab": 33,
+      "block": 33,
+      "ranged_attack": 33,
+      "magic_attack": 33,
+      "melee_strength": 24,
+      "ranged_strength": 24,
+      "magic_damage_percent": 18
+    },
+    "passive_modifiers": {
+      "global_skill_xp_percent": 10,
+      "global_mastery_xp_percent": 10
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Gatekeeper Pendant."
+  },
+  "crownfire_ring": {
+    "id": "crownfire_ring",
+    "name": "Crownfire Ring",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 7,
+    "equipment_stats": {
+      "melee_defence": 19,
+      "ranged_defence": 19,
+      "magic_defence": 19,
+      "damage_reduction": 3
+    },
+    "passive_modifiers": {
+      "fishing_doubling_percent": 25,
+      "global_double_loot_percent": 9
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Sovereign Tide Ring."
+  },
+  "solstice_greatblade": {
+    "id": "solstice_greatblade",
+    "name": "Solstice Greatblade",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "attack": 120
+    },
+    "equipment_stats": {
+      "slash": 221,
+      "stab": 180,
+      "block": 162,
+      "melee_strength": 278
+    },
+    "attack_speed": 3.3,
+    "special_attack": "starfall_rupture",
+    "description": "Counts toward Relic Artifice and Eclipse. Starfall Rupture · 18% chance to deal 2.05× damage. Stuns for 1.5 seconds."
+  },
+  "dawnbreak_bow": {
+    "id": "dawnbreak_bow",
+    "name": "Dawnbreak Bow",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "ranged": 120
+    },
+    "equipment_stats": {
+      "ranged_attack": 255,
+      "ranged_strength": 198
+    },
+    "attack_speed": 3.2,
+    "special_attack": "winter_gale",
+    "description": "Counts toward Relic Artifice and Eclipse. Winter Gale · 25% chance to deal 1.8× damage. Bypasses accuracy and slows for 5 seconds.",
+    "ammo_tier_max": 8,
+    "attack_cost_items": {
+      "herald_arrow": 1
+    }
+  },
+  "scepter_of_infinity": {
+    "id": "scepter_of_infinity",
+    "name": "Scepter of Infinity",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "equipment_slot": 8,
+    "is_stackable": false,
+    "sell_price": 0,
+    "level_requirements": {
+      "magic": 120
+    },
+    "equipment_stats": {
+      "magic_attack": 283,
+      "magic_damage_percent": 52
+    },
+    "attack_speed": 3.1,
+    "special_attack": "event_horizon",
+    "description": "Counts toward Relic Artifice and Eclipse. Event Horizon · 20% chance to deal 2.15× damage. Bypasses accuracy and restores 25% of the strike as health. An active woven spell replaces this special.",
+    "spell_max_hit": 115,
+    "attack_cost_items": {
+      "umbral_rune": 1
+    }
+  },
+  "starcrest_platelegs": {
+    "id": "starcrest_platelegs",
+    "name": "Starcrest Platelegs",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 2,
+    "equipment_stats": {
+      "melee_defence": 95,
+      "ranged_defence": 95,
+      "magic_defence": 95,
+      "damage_reduction": 7
+    },
+    "passive_modifiers": {
+      "stun_resistance_percent": 30,
+      "burn_resistance_percent": 25
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Nightstar Platelegs."
+  },
+  "mantle_of_the_zenith": {
+    "id": "mantle_of_the_zenith",
+    "name": "Mantle of the Zenith",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 5,
+    "equipment_stats": {
+      "melee_defence": 65,
+      "ranged_defence": 65,
+      "magic_defence": 65,
+      "damage_reduction": 4
+    },
+    "passive_modifiers": {
+      "combat_max_hit_percent": 10,
+      "prayer_cost_reduction_percent": 16
+    },
+    "level_requirements": {
+      "crafting": 119
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Astral Tide Cape."
+  },
+  "starcrest_aegis": {
+    "id": "starcrest_aegis",
+    "name": "Starcrest Aegis",
+    "item_type": "equipment",
+    "gear_set": "relic",
+    "rarity": "mythic",
+    "sell_price": 0,
+    "is_stackable": false,
+    "equipment_slot": 9,
+    "equipment_stats": {
+      "melee_defence": 106,
+      "ranged_defence": 106,
+      "magic_defence": 106,
+      "damage_reduction": 8
+    },
+    "passive_modifiers": {
+      "life_steal_percent": 5,
+      "poison_resistance_percent": 35
+    },
+    "level_requirements": {
+      "crafting": 120
+    },
+    "description": "Counts toward Relic Artifice and Eclipse. Ascended from Jade Wyrm Shield."
   }
 }

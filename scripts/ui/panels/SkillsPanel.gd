@@ -16,12 +16,14 @@ const INTEGRATED_ACTIVITIES: Array[String] = ["cartography"]
 ## Preloaded by path: the global class cache is not guaranteed to know a freshly added
 ## file when the headless test suite runs.
 const SkillSystemsView = preload("res://scripts/ui/panels/SkillSystems.gd")
+const BrewBench = preload("res://scripts/ui/panels/ApothecaryBench.gd")
 
 var _skill_id: String = ""
 var _selected_action: String = ""
 var _system_mastery_action: String = ""
 var _header: VBoxContainer
 var _main_grid: GridContainer
+var _brew_bench: BrewBench
 var _activities_card: PanelContainer
 var _selected_card: PanelContainer
 var _advanced_body: VBoxContainer
@@ -33,6 +35,7 @@ var _quantity_index: int = 0
 ## What the activity rows were last drawn from; a refresh that finds it unchanged keeps them.
 var _activities_signature: Array = []
 var _highlighted_action: String = ""
+var _potion_filter: String = ""
 var _built: bool = false
 var _systems: SkillSystemsView
 ## Live XP readout. The bar is rebuilt on every refresh(), so these are re-cached each rebuild and
@@ -68,6 +71,8 @@ func _ready() -> void:
 
 func focus_route(route: Dictionary) -> void:
 	var skill_id: String = str(route.get("skill_id", ""))
+	if skill_id == "caravaneering" and route.has("caravan_route"):
+		SkillSystemsView.NewSystems.select_caravan_route(str(route.caravan_route))
 	if skill_id != "":
 		_select_skill(skill_id)
 	elif SkillManager.running:
@@ -92,6 +97,10 @@ func _build() -> void:
 	# switches to it, so a picker on this tab only duplicated navigation and crowded the top.
 	_header = UIStyle.vbox(UITokens.SP_4)
 	add_child(_header)
+	_brew_bench = BrewBench.new()
+	_brew_bench.hide()
+	add_child(_brew_bench)
+	_brew_bench.brew_pressed.connect(_on_bench_start)
 	_main_grid = GridContainer.new()
 	_main_grid.columns = 2
 	_main_grid.add_theme_constant_override("h_separation", UITokens.SP_5)
@@ -147,6 +156,9 @@ func _arrange_layout() -> void:
 	var integrated: bool = _skill_id in INTEGRATED_ACTIVITIES or _skill_id in ["riftkeeping", "spellweaving"]
 	move_child(_systems, 1 if integrated else 2)
 	move_child(_main_grid, 2 if integrated else 1)
+	_brew_bench.visible = _skill_id == "herblore"
+	if _brew_bench.visible:
+		move_child(_brew_bench, 1)
 
 # =========================================================================
 #  Refresh
@@ -277,8 +289,16 @@ func _rebuild_activities() -> void:
 	if integrated:
 		# The rows are drawn by the system section that owns them (the Frontier map).
 		return
-	_activities.add_child(UIStyle.title("Activities", UITokens.FONT_SUBHEAD))
-	_activities.add_child(UIStyle.label("Choose a reward to train toward.", true, UITokens.FONT_SMALL))
+	_activities.add_child(UIStyle.title("Recipes" if _skill_id == "herblore" else "Activities", UITokens.FONT_SUBHEAD))
+	if _skill_id == "herblore":
+		var search := LineEdit.new()
+		search.placeholder_text = "Find a potion…"
+		search.text = _potion_filter
+		search.clear_button_enabled = true
+		search.text_changed.connect(_filter_potions)
+		_activities.add_child(search)
+	else:
+		_activities.add_child(UIStyle.label("Choose a reward to train toward.", true, UITokens.FONT_SMALL))
 	var actions: Array = DataLoader.get_skill_actions(_skill_id)
 	if actions.is_empty():
 		_activities.add_child(UIStyle.label("This skill has no trainable actions yet (%s)." % _skill_id, true, UITokens.FONT_SMALL))
@@ -292,6 +312,17 @@ func _rebuild_activities() -> void:
 		row.set_meta("action_id", action_id)
 		(row.get_child(0) as Button).custom_minimum_size.y = 60
 		_activities.add_child(row)
+		if _skill_id == "herblore":
+			row.set_meta("recipe_name", str(a.get("name", action_id)).to_lower())
+	if _skill_id == "herblore":
+		_filter_potions(_potion_filter)
+
+func _filter_potions(query: String) -> void:
+	_potion_filter = query
+	var match_text := query.strip_edges().to_lower()
+	for row in _activities.get_children():
+		if row.has_meta("recipe_name"):
+			row.visible = match_text.is_empty() or str(row.get_meta("recipe_name")).contains(match_text)
 
 ## Selection changes only the two rows' normal appearance; estimates and lock state are unchanged.
 func _update_activity_highlight() -> void:
@@ -324,6 +355,8 @@ func _sync_system_selection() -> void:
 
 func _refresh_selected() -> void:
 	_clear(_selected_box)
+	if _skill_id == "herblore":
+		_brew_bench.set_recipe(_selected_action)
 	_selected_box.add_child(UIStyle.title("Activity details", UITokens.FONT_SUBHEAD))
 	if _selected_action == "":
 		_selected_box.add_child(UIStyle.label("Choose an activity to see its materials, rewards and start controls.",
@@ -342,6 +375,14 @@ func _refresh_selected() -> void:
 		_selected_box.add_child(Widgets.item_rewards(rewards))
 	if _skill_id == "thieving":
 		_add_pickpocket_rewards(action)
+	elif not (action.get("secondary_outputs", []) as Array).is_empty():
+		_selected_box.add_child(UIStyle.section("Bonus drops"))
+		for drop in action["secondary_outputs"]:
+			var item_id: String = str(drop.get("item_id", ""))
+			var item: Dictionary = DataLoader.get_item(item_id)
+			var rarity: Dictionary = UIStyle.item_rarity(item_id)
+			_selected_box.add_child(Widgets.key_value(str(item.get("name", item_id)),
+				"%s · %.2f%%" % [rarity["label"], float(drop.get("chance", 0.0)) * 100.0], rarity["color"]))
 	var check: Dictionary = SkillManager.check_action(_skill_id, _selected_action)
 	if not bool(check["ok"]):
 		_selected_box.add_child(UIStyle.colored_label("Cannot start: %s" % str(check["detail"]), UITokens.AMBER, UITokens.FONT_SMALL))
@@ -350,21 +391,25 @@ func _refresh_selected() -> void:
 			UITokens.TEXT_MUTED, UITokens.FONT_MICRO))
 
 	# Materials with current-vs-required quantities and a route to each source.
+	var est: Dictionary = ActionEstimates.for_action(_skill_id, _selected_action)
 	var inputs: Dictionary = action.get("input_items", {})
 	if not inputs.is_empty():
 		_selected_box.add_child(UIStyle.section("Materials"))
 		for item_id in inputs.keys():
 			var need: int = int(inputs[item_id])
-			var have: int = BankManager.get_count(str(item_id))
+			var have: int = int(est.get("input_stock", {}).get(item_id, 0))
+			var seconds: float = float(est.get("input_seconds", {}).get(item_id, -1.0))
+			var available: String = "%s available now" % UIStyle.fmt_exact(float(have))
+			if seconds > 0.0:
+				available += " · lasts ≈ %s%s" % [UIStyle.fmt_duration(ceilf(seconds)), " per plot" if bool(est.per_plot) else ""]
 			var route: Dictionary = {}
 			var sources: Array = Goals.sources_for_item(str(item_id))
 			if not sources.is_empty():
 				route = sources[0].get("route", {})
 			_selected_box.add_child(Widgets.requirement_row(
 				str(DataLoader.get_item(str(item_id)).get("name", item_id)), float(have), float(need),
-				have >= need, "%s available now" % UIStyle.fmt_exact(float(have)), route))
+				have >= need, available, route))
 
-	var est: Dictionary = ActionEstimates.for_action(_skill_id, _selected_action)
 	if not est.is_empty():
 		var gains := UIStyle.section("What you gain")
 		gains.tooltip_text = str(est["assumptions"])
@@ -378,12 +423,13 @@ func _refresh_selected() -> void:
 		_add_stat(grid, "Success chance", UIStyle.fmt_percent(float(est["success_chance"])))
 		if float(est.get("output_per_hour", 0.0)) > 0.0:
 			_add_stat(grid, "Output per hour (≈)", "%s %s" % [UIStyle.fmt(float(est["output_per_hour"])), str(est["output_name"])])
-		if float(est["xp_to_next"]) > 0.0:
-			_add_stat(grid, "Time to next level (≈)",
-				UIStyle.fmt_duration(float(est["hours_to_next_level"]) * 3600.0) if float(est["hours_to_next_level"]) > 0.0 else "—")
-		if float(est.get("supply_hours", -1.0)) >= 0.0:
-			_add_stat(grid, "Current stock lasts (≈)", UIStyle.fmt_duration(float(est["supply_hours"])))
 		_selected_box.add_child(grid)
+		for forecast in [ActionEstimates.level_forecast(est), ActionEstimates.supply_forecast(est)]:
+			if str(forecast).is_empty():
+				continue
+			var estimate_label := UIStyle.label(str(forecast), false, UITokens.FONT_SMALL)
+			estimate_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			gains.add_child(estimate_label)
 
 	if not est.is_empty():
 		_add_forecast_details(est, action)
@@ -435,11 +481,12 @@ func _refresh_selected() -> void:
 
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", UITokens.SP_3)
-	var start := UIStyle.primary_button("Stop" if running else "Start")
-	start.disabled = not bool(check["ok"]) and not running
-	start.tooltip_text = "Begin this activity" if bool(check["ok"]) else str(check["detail"])
-	start.pressed.connect(_on_start)
-	buttons.add_child(start)
+	if _skill_id != "herblore":
+		var start := UIStyle.primary_button("Stop" if running else "Start")
+		start.disabled = not bool(check["ok"]) and not running
+		start.tooltip_text = "Begin this activity" if bool(check["ok"]) else str(check["detail"])
+		start.pressed.connect(_on_start)
+		buttons.add_child(start)
 	var pin := UIStyle.mini_button("Untrack" if Goals.is_pinned("recipe", "%s:%s" % [_skill_id, _selected_action]) else "Track goal")
 	pin.pressed.connect(func():
 		Goals.toggle("recipe", "%s:%s" % [_skill_id, _selected_action])
@@ -451,12 +498,13 @@ func _refresh_selected() -> void:
 	if CombatManager.state != CombatManager.State.IDLE:
 		var retreat := UIStyle.danger_button("Retreat & start", "Combat is running — retreat and start this activity")
 		retreat.pressed.connect(func():
-			GameManager.request_skill_action(_skill_id, _selected_action, _target_for_index())
+			GameManager.request_skill_action(_skill_id, _selected_action, _target_for_index(), true,
+				_skill_id == "herblore" and _brew_bench.hands_on)
 			refresh())
 		buttons.add_child(retreat)
 	_selected_box.add_child(buttons)
 
-	if running:
+	if running and _skill_id != "herblore":
 		_selected_box.add_child(Widgets.progress_bar(SkillManager.progress,
 			maxf(0.01, SkillManager.current_interval), UITokens.TEAL,
 			"%d of %s completed" % [SkillManager.total_action_count,
@@ -482,7 +530,7 @@ func _max_craftable(action: Dictionary) -> int:
 	var limit: int = 1 << 30
 	for item_id in inputs.keys():
 		var need: int = maxi(1, int(inputs[item_id]))
-		limit = mini(limit, BankManager.get_count(str(item_id)) / need)
+		limit = mini(limit, BankManager.count_with_variants(str(item_id)) / need)
 	if limit == 1 << 30:
 		return 0
 	return limit
@@ -495,8 +543,16 @@ func _on_start() -> void:
 	if running:
 		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
 	else:
-		GameManager.request_skill_action(_skill_id, _selected_action, _target_for_index())
+		GameManager.request_skill_action(_skill_id, _selected_action, _target_for_index(), true,
+			_skill_id == "herblore" and _brew_bench.hands_on)
 	refresh()
+
+func _on_bench_start() -> void:
+	if SkillManager.running and SkillManager.active_skill == "herblore":
+		SkillManager.stop_action(SkillManager.StopReason.PLAYER)
+		refresh()
+	else:
+		_on_start()
 
 func _refresh_mastery() -> void:
 	_clear(_mastery_box)
@@ -642,7 +698,7 @@ func _add_pickpocket_rewards(action: Dictionary) -> void:
 			true, UITokens.FONT_SMALL))
 		for sec in extras:
 			var name: String = str(DataLoader.get_item(str(sec.get("item_id", ""))).get("name", sec.get("item_id", "")))
-			box.add_child(UIStyle.label("%s · %.1f%% · ×%d–%d" % [name, 100.0 * float(sec.get("chance", 0.0)),
+			box.add_child(UIStyle.label("%s · %.2f%% · ×%d–%d" % [name, 100.0 * float(sec.get("chance", 0.0)),
 				int(sec.get("min_qty", 1)), int(sec.get("max_qty", 1))], true, UITokens.FONT_MICRO))
 
 func _add_forecast_details(est: Dictionary, action: Dictionary) -> void:
@@ -656,7 +712,7 @@ func _add_forecast_details(est: Dictionary, action: Dictionary) -> void:
 	if quantity <= 0: quantity = 1
 	var batch: Dictionary = ActionEstimates.batch(_skill_id, _selected_action, quantity)
 	box.add_child(UIStyle.label("%d successful actions · ≈ %s · preservation %.1f%% · doubling %.1f%%" % [quantity, UIStyle.fmt_duration(float(batch.seconds)), float(est.preservation_chance) * 100, float(est.doubling_chance) * 100], true, UITokens.FONT_SMALL))
-	for id in batch.inputs: box.add_child(Widgets.key_value(str(DataLoader.get_item(str(id)).get("name", id)), "≈ %.1f used / %d owned" % [float(batch.inputs[id]), BankManager.get_count(str(id))]))
+	for id in batch.inputs: box.add_child(Widgets.key_value(str(DataLoader.get_item(str(id)).get("name", id)), "≈ %.1f used / %d owned" % [float(batch.inputs[id]), int(est.input_stock.get(id, 0))]))
 	if str(batch.bottleneck) != "": box.add_child(UIStyle.label("Material bottleneck: " + str(batch.bottleneck) + ". Estimates include failed attempts; quantity counts successful actions.", true, UITokens.FONT_MICRO))
 	if str(DataLoader.get_skill(_skill_id).get("type", "")) == "artisan":
 		for output_id in (action.get("output_items", {}) as Dictionary):

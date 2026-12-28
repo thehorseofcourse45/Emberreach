@@ -39,8 +39,8 @@ var _fight_box: VBoxContainer
 var _food_box: VBoxContainer
 var _prep_box: VBoxContainer
 var _places_box: VBoxContainer
-var _log: Dictionary = Widgets.event_log(40)
-var _triggers: Dictionary = Widgets.event_log(30)
+var _log: Dictionary
+var _triggers: Dictionary
 var _selected_area: String = ""
 var _built: bool = false
 var _enemy_bar: ProgressBar = null
@@ -58,6 +58,8 @@ var _dungeons_only: bool = false
 var _challenge_expanded: bool = false
 
 func _ready() -> void:
+	_log = Widgets.event_log(40)
+	_triggers = Widgets.event_log(30)
 	add_theme_constant_override("separation", UITokens.SP_5)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_build()
@@ -69,9 +71,11 @@ func _ready() -> void:
 	EventBus.player_died.connect(func(c): _log["push"].call("Defeated by %s." % str(c.get("killer", "an enemy"))))
 	EventBus.dungeon_completed.connect(func(d):
 		_log["push"].call("%s cleared." % str(DataLoader.get_dungeon(d).get("name", d)))
-		if _raids_only and str(d) == _selected_area: call_deferred("_rebuild_places"))
+		if str(d) == _selected_area and (_raids_only or str(d) == Goals.FIRST_DUNGEON or not CombatManager.salvage_status(str(d)).is_empty()):
+			call_deferred("_rebuild_places"))
 	EventBus.ability_triggered.connect(_on_ability_triggered)
 	EventBus.player_special_attack.connect(_on_special_attack)
+	EventBus.monster_special_attack.connect(_battle.boss_special)
 	# An adopted preset rewrites the active strategy and the effective loadout, so both are read
 	# back here rather than assumed: this panel displays what CombatManager actually adopted.
 	EventBus.strategy_changed.connect(func(_name): refresh())
@@ -111,6 +115,13 @@ func _refresh_meters() -> void:
 		"dps": "%.1f/s" % float(r["dps"]),
 		"fight_dps": "%.1f/s" % float(r["fight_dps"]),
 		"damage_dealt": UIStyle.fmt(float(r["damage_dealt"])),
+		"normal": UIStyle.fmt(r.normal),
+		"special": "%s (%d hits)" % [UIStyle.fmt(r.special), r.special_hits],
+		"status": UIStyle.fmt(r.status),
+		"healing": UIStyle.fmt(r.healing),
+		"food_healing": UIStyle.fmt(r.food_healing),
+		"sunrise": "+%s HP (%d hits)" % [UIStyle.fmt(r.sunrise), r.sunrise_hits],
+		"eclipse": "+%s dmg (%d extra casts)" % [UIStyle.fmt(r.eclipse), r.eclipse_extra],
 		"damage_taken": UIStyle.fmt(float(r["damage_taken"])),
 		"gp_earned": UIStyle.fmt(float(r["gp_earned"])),
 		"kills": "%d" % int(r["kills"]),
@@ -642,9 +653,9 @@ func _on_ability_triggered(ability_id: String) -> void:
 
 func _on_special_attack(sa_id: String) -> void:
 	var name: String = str(DataLoader.get_special_attack(sa_id).get("name", sa_id))
-	_triggers["push"].call("Special: %s." % name)
 	if _battle != null:
-		_battle.cue(name)
+		name = _battle.special(name, sa_id)
+	_triggers["push"].call("Special: %s." % name)
 
 ## The trigger feed, kept beside the fight log. The label is lifted out with the log BEFORE the
 ## clear below frees the box's children, so the feed survives the readout's wholesale rebuild
@@ -674,6 +685,7 @@ func _refresh_fight() -> void:
 			true, UITokens.FONT_SMALL))
 		# Session meters outlive the fight: "what did that run earn" is the question asked
 		# immediately after retreating, and an empty panel would answer nothing.
+		_add_defeat_recap()
 		_build_meters()
 		_fight_box.add_child(_log["root"])
 		_add_triggers(_fight_box)
@@ -767,6 +779,36 @@ func _refresh_fight() -> void:
 ## A rolling DPS window and session tallies. The combat log above already narrates each
 ## exchange; these answer the question the log cannot — is the fight going faster than the
 ## last one, and what has the session actually earned.
+func _add_defeat_recap() -> void:
+	var recap: Dictionary = CombatManager.last_defeat
+	if recap.is_empty():
+		return
+	var expedition: bool = str(recap.get("type", "")) == "dungeon" and CombatManager.is_expedition(str(recap.get("encounter", "")))
+	if expedition != expeditions_only:
+		return
+	var monster: Dictionary = DataLoader.get_monster(str(recap.get("monster", "")))
+	var foe: String = str(monster.get("name", recap.get("killer", "the enemy")))
+	var hp_percent: int = roundi(100.0 * float(recap.get("monster_hp", 0)) / maxf(1.0, float(recap.get("monster_max_hp", 1))))
+	var food: int = int(recap.get("food", 0))
+	var phase: Variant = recap.get("phase", {})
+	var details: String = "%s had %d%% HP left. You had %d usable food." % [foe, hp_percent, food]
+	if phase is Dictionary and str(phase.get("name", "")) != "":
+		details += " You entered %s with %d food." % [str(phase.name), int(phase.get("food", 0))]
+	var section := UIStyle.section("Last defeat")
+	section.add_child(_wrapped(details, UITokens.TEXT_MUTED))
+	var route: Dictionary = {"screen": Screens.EQUIPMENT}
+	var action: String = "Review your equipment"
+	if food == 0:
+		route = {"screen": Screens.SKILLS, "skill_id": "cooking"}
+		action = "Cook more food"
+	elif not bool(recap.get("auto_eat", false)):
+		route = {"screen": Screens.STORE}
+		action = "Find Auto Eat upgrades"
+	var button := UIStyle.button(action)
+	button.pressed.connect(func(): navigated.emit(route))
+	section.add_child(button)
+	_fight_box.add_child(section)
+
 func _build_meters() -> void:
 	_meter_labels = {}
 	_meter_box = UIStyle.vbox(UITokens.SP_2)
@@ -776,6 +818,13 @@ func _build_meters() -> void:
 		["fight_dps", "DPS (this fight)"],
 		["fight_time", "Fight time"],
 		["damage_dealt", "Damage dealt"],
+		["normal", "    Regular hits"],
+		["special", "    Specials"],
+		["status", "    Status effects"],
+		["healing", "HP restored"],
+		["food_healing", "    From food"],
+		["sunrise", "Sunrise"],
+		["eclipse", "Eclipse"],
 		["damage_taken", "Damage taken"],
 		["gp_earned", "Gold from combat"],
 		["kills", "Kills this session"],
@@ -792,6 +841,8 @@ func _build_meters() -> void:
 		var value_label := UIStyle.label("—", false, UITokens.FONT_SMALL)
 		line.add_child(value_label)
 		_meter_labels[key] = value_label
+		if key in ["sunrise", "eclipse"]:
+			line.tooltip_text = "Included in totals. Sunrise shows effective bonus healing. Eclipse shows multiplier damage and additional special triggers."
 		_meter_box.add_child(line)
 	_fight_box.add_child(_meter_box)
 	_refresh_meters()
@@ -1036,6 +1087,9 @@ func _rebuild_places() -> void:
 				var reward_names := UIStyle.label(", ".join(item_names), true, UITokens.FONT_SMALL)
 				reward_names.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				col.add_child(reward_names)
+		if _selected_area == Goals.FIRST_DUNGEON:
+			_add_roost_preparation(col)
+		_add_dungeon_salvage(col, _selected_area)
 		var reward: Dictionary = place.get("rewards_first_clear", {})
 		if bool(place.get("stronghold", false)) or bool(place.get("raid", false)):
 			col.add_child(Widgets.item_rewards(reward.get("items", {})))
@@ -1053,6 +1107,73 @@ func _rebuild_places() -> void:
 		col.add_child(UIStyle.colored_label("Regions spawn endlessly from their enemy pool until you retreat.",
 			UITokens.TEXT_MUTED, UITokens.FONT_MICRO))
 	_places_box.add_child(card)
+
+func _add_roost_preparation(col: VBoxContainer) -> void:
+	var cleared: bool = PlayerData.get_stat("dungeons_cleared", Goals.FIRST_DUNGEON) > 0.0
+	if cleared:
+		var victory := UIStyle.section("Hearthfall’s roost is secure", "Your clear counts toward Stage III of Hearthfall Restoration.")
+		var open := UIStyle.button("Open Hearthfall Restoration")
+		open.pressed.connect(func(): navigated.emit({"screen": Screens.QUESTS, "restoration": Goals.HEARTHFALL_RESTORATION}))
+		victory.add_child(open)
+		col.add_child(victory)
+		return
+	var prep := UIStyle.section("Prepare for the Warchief")
+	prep.add_child(_wrapped("%d usable food in Storage. Food, stronger gear, or prayers can help you finish the run." % CombatManager.available_food(), UITokens.TEXT_MUTED))
+	var buttons := HFlowContainer.new()
+	for choice in [["Get food", Goals.roost_food_route()], ["Equipment", {"screen": Screens.EQUIPMENT}], ["Prayers", {"screen": Screens.PRAYERS}]]:
+		var route: Dictionary = choice[1]
+		var button := UIStyle.mini_button(str(choice[0]))
+		button.pressed.connect(func(): navigated.emit(route))
+		buttons.add_child(button)
+	var result := _wrapped("", UITokens.TEXT_MUTED)
+	result.hide()
+	var estimate := UIStyle.mini_button("Estimate food use")
+	estimate.pressed.connect(func():
+		var report: Dictionary = CombatSimulatorManager.first_dungeon_food_forecast()
+		if report.is_empty():
+			return
+		var eating: String = "Eating at 70% health" if bool(report.manual) else "Using your Auto Eat settings"
+		result.text = "≈ %.1f × %s per attempt. %d of %d attempts cleared. %s, assuming full starting health and supplies." % [
+			float(report.food_per_attempt), str(report.food_name), int(report.wins), int(report.trials), eating]
+		result.show())
+	buttons.add_child(estimate)
+	prep.add_child(buttons)
+	prep.add_child(result)
+	col.add_child(prep)
+
+func _add_dungeon_salvage(col: VBoxContainer, dungeon_id: String) -> void:
+	var status: Dictionary = CombatManager.salvage_status(dungeon_id)
+	if status.is_empty():
+		return
+	var section := UIStyle.section("Hollow Throne salvage", "Choose a reward to start collecting one piece per full clear. You keep your pieces if you change your choice.")
+	var picker := OptionButton.new()
+	picker.add_item("Choose a reward")
+	picker.set_item_disabled(0, true)
+	picker.select(0)
+	for value in status.rewards:
+		var item_id: String = str(value)
+		picker.add_item(str(DataLoader.get_item(item_id).get("name", item_id)))
+		picker.set_item_metadata(picker.item_count - 1, item_id)
+		if item_id == str(status.target):
+			picker.select(picker.item_count - 1)
+	picker.item_selected.connect(func(index: int):
+		if CombatManager.select_salvage_reward(dungeon_id, str(picker.get_item_metadata(index))):
+			SaveManager.save_game(true)
+			call_deferred("_rebuild_places"))
+	section.add_child(picker)
+	var pieces: int = int(status.pieces)
+	var required: int = int(status.required)
+	section.add_child(Widgets.progress_bar(float(pieces), float(required), UITokens.GOLD_BRIGHT,
+		"%d / %d salvage pieces" % [pieces, required], 16, "Dungeon salvage"))
+	var claim := UIStyle.button("Claim selected reward")
+	claim.disabled = str(status.target).is_empty() or pieces < required
+	claim.pressed.connect(func():
+		if CombatManager.claim_salvage_reward(dungeon_id):
+			SaveManager.save_game(true)
+			EventBus.notify("Salvage reward added to storage.", "success")
+			call_deferred("_rebuild_places"))
+	section.add_child(claim)
+	col.add_child(section)
 
 func _add_dungeon_mastery(col: VBoxContainer, dungeon_id: String) -> void:
 	var clears: int = PlayerData.dungeon_mastery_clears(dungeon_id)
@@ -1183,6 +1304,8 @@ func _phase_label(phase_name: String) -> String:
 	return phase_name if phase_name != "" else "Enraged"
 
 func _on_monster_phase(monster_id: String, phase_name: String) -> void:
+	if _battle != null and DataLoader.get_monster(monster_id).get("rotating_guard", false):
+		_battle.cue(phase_name)
 	_log["push"].call("%s enters a new phase: %s!" % [str(DataLoader.get_monster(monster_id).get("name", monster_id)), _phase_label(phase_name)])
 	_refresh_fight()
 

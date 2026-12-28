@@ -18,6 +18,8 @@ var _activity_progress_text: Label
 var _health_bar: ProgressBar
 var _health_text: Label
 var _activity_detail: Label
+var _activity_forecast: Label
+var _forecast_elapsed: float = 0.0
 var _live_elapsed := 0.0
 var _unlock_count := 0
 var _show_all_unlocks := false
@@ -64,6 +66,10 @@ func _ready() -> void:
 	EventBus.state_refreshed.connect(refresh)
 	EventBus.quest_reward_claimed.connect(func(_q): refresh())
 	EventBus.activity_changed.connect(func(): Widgets.rebuild_once_per_frame(refresh))
+	EventBus.monster_killed.connect(func(id):
+		# The combat signal fires before ProgressTracker records the kill.
+		if str(id) == "chicken" and PlayerData.get_stat("monsters_killed", "chicken") == 0.0:
+			Widgets.rebuild_once_per_frame(refresh))
 	EventBus.bank_changed.connect(func(): Widgets.rebuild_once_per_frame(_refresh_unlocks_light))
 	EventBus.item_equipped.connect(func(_slot, _item): Widgets.rebuild_once_per_frame(refresh))
 	EventBus.item_unequipped.connect(func(_slot, _item): Widgets.rebuild_once_per_frame(refresh))
@@ -210,6 +216,10 @@ func _value_label_of(row: Control) -> Label:
 ## number on screen is the number the simulation awarded rather than a snapshot from page load.
 func _process(_delta: float) -> void:
 	_live_elapsed += _delta
+	if is_visible_in_tree() and _active_tab == "" and is_instance_valid(_activity_forecast):
+		_forecast_elapsed += _delta
+		if _forecast_elapsed >= 0.5:
+			_update_activity_forecast(GameManager.current_activity())
 	if _live_elapsed >= 0.05 and is_visible_in_tree() and _active_tab == "":
 		_live_elapsed = 0.0
 		_update_live_dashboard()
@@ -295,11 +305,12 @@ func _rebuild_skill_card(skill_id: String) -> void:
 		var est: Dictionary = ActionEstimates.for_action(skill_id, action_id)
 		_skill_box.add_child(UIStyle.label(ActionEstimates.summary_line(skill_id, action_id),
 			true, UITokens.FONT_SMALL))
-		if float(est.get("supply_hours", -1.0)) >= 0.0:
-			_skill_box.add_child(UIStyle.colored_label(
-				"Your current stock lasts about %s at this rate." % UIStyle.fmt_duration(
-					float(est["supply_hours"]) * 3600.0),
-				UITokens.AMBER, UITokens.FONT_MICRO))
+		for forecast in [ActionEstimates.level_forecast(est), ActionEstimates.supply_forecast(est)]:
+			if str(forecast).is_empty():
+				continue
+			var estimate_label := UIStyle.label(str(forecast), true, UITokens.FONT_MICRO)
+			estimate_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_skill_box.add_child(estimate_label)
 
 	var actions := HFlowContainer.new()
 	actions.add_theme_constant_override("h_separation", UITokens.SP_3)
@@ -461,8 +472,19 @@ func _update_live_dashboard() -> void:
 		_health_bar.value = CombatManager.player_hp
 		_health_text.text = "Health · %s / %s" % [UIStyle.fmt_exact(CombatManager.player_hp), UIStyle.fmt_exact(_health_bar.max_value)]
 
+func _update_activity_forecast(activity: Dictionary) -> void:
+	_forecast_elapsed = 0.0
+	var est: Dictionary = ActionEstimates.for_action(str(activity.get("id", "")), str(activity.get("action_id", "")))
+	var forecasts: PackedStringArray = []
+	for forecast in [ActionEstimates.level_forecast(est), ActionEstimates.supply_forecast(est)]:
+		if not str(forecast).is_empty():
+			forecasts.append(str(forecast))
+	_activity_forecast.text = " · ".join(forecasts)
+	_activity_forecast.visible = not forecasts.is_empty()
+
 func _rebuild_activity() -> void:
 	_clear(_activity_box)
+	_activity_forecast = null
 	var activity: Dictionary = GameManager.current_activity()
 	var card := UIStyle.card(true)
 	var col := UIStyle.vbox(UITokens.SP_3)
@@ -521,13 +543,13 @@ func _rebuild_activity() -> void:
 					"Projected XP per hour. Assumptions: %s" % str(est["assumptions"]), UITokens.TEAL),
 				Widgets.stat_chip("navigation", Screens.BANK, "≈ %s %s/h" % [UIStyle.fmt(float(est.get("output_per_hour", 0.0))), str(est.get("output_name", ""))],
 					"Projected output per hour", UITokens.TEXT),
-				Widgets.stat_chip("status", "action_time", UIStyle.fmt_duration(float(est["hours_to_next_level"]) * 3600.0),
-					"Time to the next level at this rate", UITokens.GOLD_BRIGHT),
 			]
-			if float(est.get("supply_hours", -1.0)) >= 0.0:
-				chips.append(Widgets.stat_chip("status", "warning", UIStyle.fmt_duration(float(est["supply_hours"])),
-					"Your stock lasts about this long at the current rate", UITokens.AMBER))
 			col.add_child(Widgets.chip_row(chips))
+			_activity_forecast = UIStyle.label("", false, UITokens.FONT_SMALL)
+			_activity_forecast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_activity_forecast.tooltip_text = str(est.assumptions)
+			col.add_child(_activity_forecast)
+			_update_activity_forecast(activity)
 	elif kind == "combat":
 		var cmp: Dictionary = CombatManager.target_comparison()
 		if not cmp.is_empty():

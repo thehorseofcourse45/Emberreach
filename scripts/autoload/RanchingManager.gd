@@ -147,6 +147,11 @@ func advance(seconds: float) -> void:
 			if _rng.randf() * 100.0 < ModifierManager.get_doubling_chance("ranching"):
 				qty *= 2
 			pen.pending[str(def.produce)] = int(pen.pending.get(str(def.produce), 0)) + qty
+			if def.has("bonus_produce"):
+				var bonus_id: String = str(def.bonus_produce)
+				for cycle in range(cycles):
+					if _rng.randf() < float(def.bonus_chance):
+						pen.pending[bonus_id] = int(pen.pending.get(bonus_id, 0)) + 1
 			pen.pending["ranch_manure"] = int(pen.pending.get("ranch_manure", 0)) + cycles * int(pen.animals)
 			pen.pending_xp = float(pen.pending_xp) + cycles * int(pen.animals) * float(def.xp)
 			pen.cycles = int(pen.cycles) + cycles

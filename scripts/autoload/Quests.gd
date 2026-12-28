@@ -346,9 +346,15 @@ func describe_objective(obj: Dictionary) -> Dictionary:
 			lifetime = true
 			hint = "Items you produced yourself"
 		"caravan_delivery":
-			current = PlayerData.get_stat("caravan_deliveries", str(obj.get("item_id", "")))
+			var cargo := str(obj.get("item_id", ""))
+			var route_id := str(obj.get("route_id", ""))
 			lifetime = true
-			hint = "Cargo on completed caravan trips; earlier trips are not recorded"
+			if route_id == "":
+				current = PlayerData.get_stat("caravan_deliveries", cargo)
+				hint = "Cargo on completed caravan trips; earlier trips are not recorded"
+			else:
+				current = PlayerData.get_stat("caravan_route_deliveries", "%s:%s" % [route_id, cargo])
+				hint = "Counts cargo that arrives on %s after journey losses" % CaravaneeringManager.route(route_id).get("name", route_id)
 		"do_actions":
 			current = PlayerData.get_stat("actions", "%s:%s" % [str(obj.get("skill_id", "")), str(obj.get("action_id", ""))])
 			lifetime = true

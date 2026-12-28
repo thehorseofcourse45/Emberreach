@@ -26,11 +26,19 @@ var _skill_picker: OptionButton
 var _action_picker: OptionButton
 var _item_picker: OptionButton
 var _quantity: LineEdit
+var _auto_gather: CheckBox
+var _combat_refill: CheckBox
+var _target_hint: Label
 var _place_picker: OptionButton
 var _kind_toggle: Button
 var _skill_row: HFlowContainer
 var _target_row: HFlowContainer
 var _place_row: HFlowContainer
+var _order_row: HFlowContainer
+var _order_mode: OptionButton
+var _hunt_item: OptionButton
+var _hunt_quantity: LineEdit
+var _food_reserve: LineEdit
 var _showing_combat: bool = false
 
 const QUANTITY_PRESETS: Array[int] = [1, 100, 1000, 5000]
@@ -76,7 +84,7 @@ func _build() -> void:
 	intro.add_child(intro_col)
 	intro_col.add_child(UIStyle.title("ACTION QUEUE", UITokens.FONT_SUBHEAD))
 	var blurb := UIStyle.label(
-		"Queue a sequence — \"chop Yew until 1,000 logs, burn all of them, then fight\" — and the game switches by itself as each condition is met.",
+		"Queue steps in order. Select Auto-gather on supported recipes to replenish ingredients while you play or while away.",
 		true, UITokens.FONT_SMALL)
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_col.add_child(blurb)
@@ -122,7 +130,11 @@ func _render_saved() -> void:
 			if str(plan.name).to_lower() == name.to_lower():
 				EventBus.notify("A plan already has that name.", "warn")
 				return
-		ActionQueueManager.saved_plans.append({"name": name, "steps": ActionQueueManager.steps.duplicate(true)})
+		var template := ActionQueueManager.steps.duplicate(true)
+		for entry in template:
+			entry.erase("completed")
+			entry.erase("refill")
+		ActionQueueManager.saved_plans.append({"name": name, "steps": template})
 		_persist_saved()
 		EventBus.notify("Saved queue plan \"%s\"." % name, "success")
 		_render_saved())
@@ -167,14 +179,14 @@ func _render_saved() -> void:
 		row.add_child(label)
 		if valid and str(step.get("kind", "")) == "skill":
 			var gate: Dictionary = SkillManager.check_action(str(step.skill_id), str(step.action_id))
-			if not bool(gate.get("ok", false)):
+			if not bool(gate.get("ok", false)) and not (step.get("auto_gather", false) and gate.get("reason") == "materials"):
 				var warning := UIStyle.colored_label("Currently unavailable: " + str(gate.get("detail", "check requirements")), UITokens.AMBER, UITokens.FONT_SMALL)
 				warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				row.add_child(warning)
 		var controls := HFlowContainer.new()
 		row.add_child(controls)
 		if str(step.get("kind", "")) == "skill":
-			controls.add_child(UIStyle.label("Stop at (0 = all)", true, UITokens.FONT_SMALL))
+			controls.add_child(UIStyle.label("Target (0 = continuous)" if step.get("auto_gather", false) else "Stop at (0 = all)", true, UITokens.FONT_SMALL))
 			var target := SpinBox.new()
 			target.min_value = 0
 			target.max_value = 1000000
@@ -242,9 +254,9 @@ func _append_saved(draft: Array) -> void:
 	for step in draft:
 		var created: Dictionary = {}
 		if str(step.kind) == "skill":
-			created = ActionQueueManager.add_skill_step(str(step.skill_id), str(step.action_id), str(step.target_item_id), int(step.target_quantity))
+			created = ActionQueueManager.add_skill_step(str(step.skill_id), str(step.action_id), str(step.target_item_id), int(step.target_quantity), bool(step.get("auto_gather", false)), bool(step.get("combat_refill", false)))
 		else:
-			created = ActionQueueManager.add_combat_step(step.context, str(step.get("attack_style", "")), str(step.get("melee_style", "")))
+			created = ActionQueueManager.add_combat_step(step.context, str(step.get("attack_style", "")), str(step.get("melee_style", "")), step.get("order", {}))
 		if created.is_empty():
 			for id in added: ActionQueueManager.remove_step(id)
 			EventBus.notify("The plan could not be added; the queue was left unchanged.", "warn"); return
@@ -421,7 +433,7 @@ func _build_add_controls() -> void:
 	_item_picker.clip_text = true
 	_item_picker.fit_to_longest_item = false
 	_item_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_item_picker.item_selected.connect(func(_i): pass)
+	_item_picker.item_selected.connect(func(_i): _refresh_target_hint())
 	target_row.add_child(_item_picker)
 	_quantity = LineEdit.new()
 	_quantity.placeholder_text = "0 = all"
@@ -432,9 +444,19 @@ func _build_add_controls() -> void:
 		var chip := UIStyle.mini_button(UIStyle.fmt_exact(float(preset)))
 		chip.pressed.connect(func(): _quantity.text = str(preset))
 		target_row.add_child(chip)
-	var hint := UIStyle.label("0 means \"all\" — the step ends when the bank runs out.", true, UITokens.FONT_MICRO)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	target_row.add_child(hint)
+	_auto_gather = CheckBox.new()
+	_auto_gather.text = "Auto-gather"
+	_auto_gather.toggled.connect(func(_on): _refresh_target_hint())
+	target_row.add_child(_auto_gather)
+	_combat_refill = CheckBox.new()
+	_combat_refill.text = "Combat drops"
+	_combat_refill.tooltip_text = "Allow combat with your current loadout to replenish ingredients. Stops at five usable food or on defeat."
+	_combat_refill.toggled.connect(func(_on): _refresh_target_hint())
+	target_row.add_child(_combat_refill)
+	_target_hint = UIStyle.label("", true, UITokens.FONT_MICRO)
+	_target_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_target_hint.custom_minimum_size.x = 200
+	target_row.add_child(_target_hint)
 
 	# Combat controls.
 	var place_row := _flow_row()
@@ -449,7 +471,29 @@ func _build_add_controls() -> void:
 	place_row.add_child(_place_picker)
 	var add_combat := UIStyle.button("Add combat step", "Append a fight step to the end of the queue")
 	add_combat.pressed.connect(_on_add_combat)
-	place_row.add_child(add_combat)
+	var order_row := _flow_row()
+	col.add_child(order_row)
+	_order_row = order_row
+	_order_mode = OptionButton.new()
+	order_row.add_child(_order_mode)
+	_hunt_item = OptionButton.new()
+	_hunt_item.fit_to_longest_item = false
+	_hunt_item.custom_minimum_size.x = 160
+	order_row.add_child(_hunt_item)
+	_hunt_quantity = LineEdit.new()
+	_hunt_quantity.placeholder_text = "Total owned"
+	_hunt_quantity.text = "1"
+	_hunt_quantity.custom_minimum_size.x = 90
+	order_row.add_child(_hunt_quantity)
+	_food_reserve = LineEdit.new()
+	_food_reserve.placeholder_text = "Food reserve"
+	_food_reserve.text = "10"
+	_food_reserve.tooltip_text = "Stop combat at this many usable food. 0 disables the reserve."
+	_food_reserve.custom_minimum_size.x = 95
+	order_row.add_child(_food_reserve)
+	order_row.add_child(add_combat)
+	_place_picker.item_selected.connect(func(_index): _fill_combat_orders())
+	_order_mode.item_selected.connect(func(_index): _update_order_fields())
 
 	_fill_skills()
 	_fill_places()
@@ -463,13 +507,14 @@ func _apply_kind_visibility() -> void:
 	_skill_row.visible = not _showing_combat
 	_target_row.visible = not _showing_combat
 	_place_row.visible = _showing_combat
+	_order_row.visible = _showing_combat
 
 func _build_control_row() -> void:
 	var card := UIStyle.card()
 	_header.add_child(card)
 	var row := _flow_row()
 	card.add_child(row)
-	var start := UIStyle.primary_button("Start", "Hand the activity slot to the queue")
+	var start := UIStyle.primary_button("Start", "Authorize combat orders and start the queue. Ordered fights can start during offline progress if offline combat is enabled.")
 	start.pressed.connect(_on_start)
 	row.add_child(start)
 	var cont := UIStyle.button("Continue", "Resolve the current combat gate and move to the next step")
@@ -524,14 +569,16 @@ func _refresh_status() -> void:
 
 func _status_sentence() -> String:
 	if ActionQueueManager.waiting_for_combat():
-		return "This step is fighting. Expeditions have no automatic end yet, so the queue waits for Continue or Skip."
+		return "Waiting to start the ordered fight." if not (ActionQueueManager.current_step().get("order", {}) as Dictionary).is_empty() else "Advance this fight with Continue or Skip."
 	match ActionQueueManager.status:
 		ActionQueueManager.STATUS_RUNNING:
 			return "Running step %d of %d." % [ActionQueueManager.current_index + 1, ActionQueueManager.size()]
 		ActionQueueManager.STATUS_READY:
 			return "Ready — press Start to hand over the activity slot."
 		ActionQueueManager.STATUS_PAUSED:
-			return "Paused. Remaining steps are kept; Continue or Start resumes."
+			if ActionQueueManager.current_step().get("auto_gather", false):
+				return "Paused. Press Start to resume."
+			return "Paused. Remaining steps are kept. Press Start to restart."
 		ActionQueueManager.STATUS_COMBAT_WAITING:
 			return "Waiting on a combat decision."
 	if ActionQueueManager.is_empty():
@@ -565,7 +612,9 @@ func _step_row(index: int, step: Dictionary) -> Control:
 	var text := UIStyle.vbox(UITokens.SP_1)
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(text)
-	text.add_child(UIStyle.label(ActionQueueManager.step_label(step), is_next, UITokens.FONT_BODY))
+	var title := UIStyle.label(ActionQueueManager.step_label(step), is_next, UITokens.FONT_BODY)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.add_child(title)
 	var kind: String = str(step.get("kind", ""))
 	var detail: String = ""
 	if kind == "skill":
@@ -577,7 +626,23 @@ func _step_row(index: int, step: Dictionary) -> Control:
 	else:
 		var ctx: Dictionary = step.get("context", {})
 		detail = "%s · %s" % [str(ctx.get("type", "area")).capitalize(), str(ctx.get("id", "?"))]
-	text.add_child(UIStyle.label(detail, true, UITokens.FONT_MICRO))
+	if step.get("auto_gather", false):
+		detail = "%s completed" % UIStyle.fmt_exact(float(step.get("completed", 0)))
+		if step.get("combat_refill", false):
+			detail += " / Combat drops allowed"
+		if is_current and step.get("refill", {}).has("context"):
+			var job: Dictionary = step.refill
+			detail += " / Fighting %s for %s (%d/%d)" % [
+				DataLoader.get_monster(job.context.monsters[0]).name,
+				DataLoader.get_item(job.item).name, BankManager.count_with_variants(job.item), job.goal]
+		elif is_current and ActionQueueManager.is_refilling():
+			var job: Dictionary = step.refill
+			detail += " / Supplying %s (%d/%d)" % [DataLoader.get_item(job.item).name, BankManager.count_with_variants(job.item), job.goal]
+		elif DataLoader.get_action(step.skill_id, step.action_id).get("output_items", {}).has(step.target_item_id):
+			detail += " / %d in storage" % BankManager.count_with_variants(step.target_item_id, true)
+	var progress := UIStyle.label(detail, true, UITokens.FONT_MICRO)
+	progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.add_child(progress)
 	if kind == "skill":
 		var sid: String = str(step.get("skill_id", ""))
 		var aid: String = str(step.get("action_id", ""))
@@ -588,7 +653,7 @@ func _step_row(index: int, step: Dictionary) -> Control:
 		recipe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.add_child(recipe)
 		var check: Dictionary = SkillManager.check_action(sid, aid)
-		if not bool(check.ok): text.add_child(UIStyle.colored_label("Current blocker: " + str(check.detail), UITokens.AMBER, UITokens.FONT_MICRO))
+		if not bool(check.ok) and not (step.get("auto_gather", false) and check.get("reason") == "materials"): text.add_child(UIStyle.colored_label("Current blocker: " + str(check.detail), UITokens.AMBER, UITokens.FONT_MICRO))
 	if is_current:
 		row.add_child(Widgets.badge("Current", UITokens.GOLD_BRIGHT))
 	var step_id: String = str(step.get("id", ""))
@@ -656,6 +721,24 @@ func _fill_items() -> void:
 			_item_picker.set_item_metadata(_item_picker.item_count - 1, id_str)
 	if _item_picker.item_count > 0:
 		_item_picker.select(0)
+	_auto_gather.set_pressed_no_signal(false)
+	_auto_gather.visible = ActionQueueManager.can_refill(skill_id, action)
+	_refresh_target_hint()
+
+func _refresh_target_hint() -> void:
+	_combat_refill.visible = _auto_gather.visible and _auto_gather.button_pressed
+	if not _combat_refill.visible:
+		_combat_refill.set_pressed_no_signal(false)
+	var help := "0 uses all remaining supplies."
+	if _auto_gather.button_pressed:
+		var recipe := DataLoader.get_action(_selected_skill(), _selected_action())
+		help = "Count successful actions." if recipe.input_items.has(_selected_item()) else "Stop at this stock level."
+		help += " Gather or craft missing inputs. Enter 0 to repeat until paused or skipped."
+	if _combat_refill.button_pressed:
+		help += " Combat uses your current loadout and keeps five food in reserve."
+	_quantity.placeholder_text = "Quantity" if _auto_gather.button_pressed else "0 = all"
+	_quantity.tooltip_text = help
+	_target_hint.text = help
 
 func _fill_places() -> void:
 	_places.clear()
@@ -675,6 +758,42 @@ func _fill_places() -> void:
 		_place_picker.add_item("Expedition · %s" % str(DataLoader.dungeons[dungeon_id].get("name", dungeon_id)))
 	if _place_picker.item_count > 0:
 		_place_picker.select(0)
+	_fill_combat_orders()
+
+func _fill_combat_orders() -> void:
+	_order_mode.clear()
+	_hunt_item.clear()
+	_add_order_mode("Manual", "")
+	if _place_picker.selected >= 0:
+		var place: Dictionary = _places[_place_picker.selected]
+		var dungeon: bool = str(place.type) == "dungeon"
+		var id: String = str(place.id)
+		var data: Dictionary = DataLoader.get_dungeon(id) if dungeon else DataLoader.areas.get(id, {})
+		if not bool(data.get("raid", false)):
+			if dungeon and not bool(data.get("endless_floors", false)):
+				_add_order_mode("Clear once", "clear")
+			elif not dungeon:
+				var items: Array[String] = ActionQueueManager.combat_target_items(data)
+				for item_id in items:
+					_hunt_item.add_item(str(DataLoader.get_item(item_id).get("name", item_id)))
+					_hunt_item.set_item_metadata(_hunt_item.item_count - 1, item_id)
+				if _hunt_item.item_count > 0:
+					_hunt_item.select(0)
+					_add_order_mode("Hunt for an item", "item")
+			if not dungeon or bool(data.get("endless_floors", false)):
+				_add_order_mode("Retreat at food reserve", "reserve")
+	_order_mode.select(0)
+	_update_order_fields()
+
+func _add_order_mode(label: String, mode: String) -> void:
+	_order_mode.add_item(label)
+	_order_mode.set_item_metadata(_order_mode.item_count - 1, mode)
+
+func _update_order_fields() -> void:
+	var mode: String = str(_order_mode.get_selected_metadata())
+	_hunt_item.visible = mode == "item"
+	_hunt_quantity.visible = mode == "item"
+	_food_reserve.visible = mode != ""
 
 func _selected_skill() -> String:
 	if _skill_picker == null or _skill_picker.selected < 0:
@@ -710,8 +829,11 @@ func _on_kind_toggled() -> void:
 	_apply_kind_visibility()
 
 func _on_add_skill() -> void:
+	if _auto_gather.button_pressed and (not _quantity.text.strip_edges().is_valid_int() or int(_quantity.text) < 0):
+		EventBus.notify("Enter a target or enter 0 for continuous gathering.", "warn")
+		return
 	var step: Dictionary = ActionQueueManager.add_skill_step(_selected_skill(), _selected_action(),
-		_selected_item(), _quantity_value())
+		_selected_item(), _quantity_value(), _auto_gather.button_pressed, _combat_refill.button_pressed)
 	if step.is_empty():
 		EventBus.notify("That step is not valid — pick a real skill, action and item.", "warn")
 		return
@@ -726,6 +848,13 @@ func _on_add_combat() -> void:
 	var place_id: String = str(place["id"])
 	var is_dungeon: bool = str(place["type"]) == "dungeon"
 	var source: Dictionary = DataLoader.get_dungeon(place_id) if is_dungeon else DataLoader.areas.get(place_id, {})
+	var mode: String = str(_order_mode.get_selected_metadata())
+	var order: Dictionary = {}
+	if mode != "":
+		order = {"mode": mode, "food_reserve": maxi(0, int(_food_reserve.text))}
+	if mode == "item":
+		order["item_id"] = str(_hunt_item.get_selected_metadata())
+		order["quantity"] = maxi(1, int(_hunt_quantity.text))
 	var step: Dictionary = ActionQueueManager.add_combat_step({
 		"type": "dungeon" if is_dungeon else "area",
 		"id": place_id,
@@ -733,9 +862,9 @@ func _on_add_combat() -> void:
 		"endless": not is_dungeon,
 		"attack_style": CombatManager.attack_style,
 		"melee_style": CombatManager.melee_style,
-	})
+	}, "", "", order)
 	if step.is_empty():
-		EventBus.notify("That expedition is not valid.", "warn")
+		EventBus.notify("Check the location and combat order. A reserve-only order needs a positive food reserve.", "warn")
 		return
 	refresh()
 

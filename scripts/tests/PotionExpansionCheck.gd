@@ -112,11 +112,11 @@ func run() -> void:
 	if not "--without-art" in OS.get_cmdline_user_args():
 		for action in DataLoader.get_skill_actions("herblore"):
 			var item_id: String=action.output_items.keys()[0]
-			var expected: PackedByteArray=AssetRegistry.item_icon(item_id).get_image().get_data()
+			var expected: Texture2D = AssetRegistry.icon("herblore", str(action.id)) if action.get("icon_activity", false) else AssetRegistry.item_icon(item_id)
 			var row: Control=Widgets.activity_row("herblore",action,false,func():pass)
 			var previews: Array=row.find_children("*","TextureRect",true,false)
-			var matches: bool=not previews.is_empty() and previews[0].texture!=null and previews[0].texture.get_image().get_data()==expected
-			check(matches,str(action.id)+" Apothecary row matches its tier artwork")
+			var matches: bool = not previews.is_empty() and not expected.resource_path.is_empty() and previews[0].texture == expected
+			check(matches, str(action.id) + " Apothecary row uses its authored recipe or tier artwork")
 			row.free()
 		for action in DataLoader.get_skill_actions("inscription"):
 			var art_ok := true

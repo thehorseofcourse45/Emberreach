@@ -793,6 +793,10 @@
       "slayer": 60
     },
     "requires_dungeon": "the_silent_gate",
+    "salvage": {
+      "pieces_required": 12,
+      "rewards": ["hushblade", "echobound_bow", "silence_staff"]
+    },
     "equipment_locked": true,
     "completion_reward": {
       "gp": 140000000,
@@ -5048,5 +5052,100 @@
       500
     ],
     "expedition": true
+  },
+  "sunfall_crater": {
+    "id": "sunfall_crater",
+    "hex": "terrain_6_5",
+    "name": "Sunfall Crater",
+    "level_range": [
+      510000,
+      510000
+    ],
+    "player_reference_level_range": [
+      410,
+      410
+    ],
+    "monsters": [
+      "solarius"
+    ],
+    "requires": {
+      "slayer": 100,
+      "hitpoints": 110
+    },
+    "equipment_locked": false,
+    "completion_reward": {
+      "gp": 750000
+    },
+    "rewards_first_clear": {
+      "items": {
+        "masterwork_seal": 1
+      }
+    },
+    "flavour": "The dying sun burns hotter at 65% and 30% health. Bring burn resistance and strike with magic.",
+    "expedition": true
+  },
+  "court_of_night": {
+    "id": "court_of_night",
+    "hex": "terrain_7_7",
+    "name": "Court of Night",
+    "level_range": [
+      735000,
+      735000
+    ],
+    "player_reference_level_range": [
+      440,
+      440
+    ],
+    "monsters": [
+      "nyxara"
+    ],
+    "requires": {
+      "slayer": 105,
+      "hitpoints": 115
+    },
+    "equipment_locked": false,
+    "completion_reward": {
+      "gp": 1000000
+    },
+    "rewards_first_clear": {
+      "items": {
+        "masterwork_seal": 2
+      }
+    },
+    "flavour": "At 70% health Nyxara starts stealing life on hit. Use ranged attacks and prepare for a stun at 35%.",
+    "expedition": true,
+    "requires_dungeon": "sunfall_crater"
+  },
+  "worlds_end": {
+    "id": "worlds_end",
+    "hex": "terrain_7_2",
+    "name": "World’s End",
+    "level_range": [
+      1050000,
+      1050000
+    ],
+    "player_reference_level_range": [
+      470,
+      470
+    ],
+    "monsters": [
+      "aetherion"
+    ],
+    "requires": {
+      "slayer": 110,
+      "hitpoints": 120
+    },
+    "equipment_locked": false,
+    "completion_reward": {
+      "gp": 1250000
+    },
+    "rewards_first_clear": {
+      "items": {
+        "masterwork_seal": 3
+      }
+    },
+    "flavour": "The dragon shifts its guard at 66% and 33% health. Start with melee, then switch to ranged and finally magic. Gear changes are allowed. Countering its current style doubles your damage.",
+    "expedition": true,
+    "requires_dungeon": "court_of_night"
   }
 }

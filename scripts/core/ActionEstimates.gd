@@ -23,18 +23,27 @@ static func for_action(skill_id: String, action_id: String, extra_mods: Dictiona
 	var actions_per_hour: float = 3600.0 / maxf(effective_interval, 0.05)
 	var xp_mult: float = (1.0 + (_mod("global_skill_xp_percent", replacements) + _mod(skill_id + "_skill_xp_percent", replacements)) / 100.0)
 	var xp_per_action: float = float(action.get("base_xp", 0.0)) * xp_mult
+	if action.has("research_unlock"):
+		xp_per_action *= 1.0 + _mod("inscription_research_xp_percent", replacements) / 100.0
+	var per_plot: bool = false
 	# Planting pays no XP itself; the seed pays harvest_xp once grown. Project per plot-cycle.
 	for seed_id in (action.get("input_items", {}) as Dictionary).keys():
 		var seed: Dictionary = DataLoader.get_item(str(seed_id))
 		if skill_id == "farming" and xp_per_action <= 0.0 and float(seed.get("harvest_xp", 0.0)) > 0.0 and float(seed.get("grow_seconds", 0.0)) > 0.0:
 			xp_per_action = float(seed["harvest_xp"]) * xp_mult
-			actions_per_hour = 3600.0 / float(seed["grow_seconds"])
+			per_plot = true
+			effective_interval = float(seed["grow_seconds"])
+			actions_per_hour = 3600.0 / effective_interval
 			success = float(seed.get("base_survival", 1.0))
 			break
 	var doubling: float = clampf((_mod(skill_id + "_doubling_percent", replacements) + _mod("global_doubling_percent", replacements)) / 100.0, 0, 1)
 	var flat_bonus: int = int(_mod(skill_id + "_resource_flat", replacements))
 	var preservation: float = clampf(_mod(skill_id + "_preservation_percent", replacements) / 100.0, 0, 1)
 
+	if action.has("upgrade_from"):
+		doubling = 0.0
+		flat_bonus = 0
+		preservation = 0.0
 	# Output: base + flat bonus, each unit independently doubled with `doubling` chance.
 	var output: Dictionary = {}
 	var primary_name: String = ""
@@ -59,24 +68,42 @@ static func for_action(skill_id: String, action_id: String, extra_mods: Dictiona
 	if not (action.get("pickpocket_loot", []) as Array).is_empty():
 		primary_name = "stolen items"
 
-	var consumption: Dictionary = {}
-	for item_id in (action.get("input_items", {}) as Dictionary).keys():
-		consumption[str(item_id)] = float(action["input_items"][item_id]) * actions_per_hour * (1.0 - success * preservation)
-
+	var elapsed: float = 0.0
+	if SkillManager.running and SkillManager.active_skill == skill_id and SkillManager.active_action_id == action_id and not per_plot:
+		elapsed = clampf(SkillManager.progress, 0.0, interval)
+		xp_per_action *= SkillManager.momentum_xp_multiplier()
 	var level: int = PlayerData.get_level(skill_id)
-	var xp: float = PlayerData.get_xp(skill_id)
-	var xp_to_next: float = float(XPTable.xp_to_next_level(xp, level))
-	var hours_to_next: float = 0.0
-	if xp_per_action > 0.0 and actions_per_hour > 0.0:
-		hours_to_next = xp_to_next / maxf(0.001, xp_per_action * actions_per_hour * success)
+	var level_capped: bool = level >= PlayerData.get_level_cap(skill_id)
+	var xp_to_next: float = 0.0 if level_capped else maxf(0.0, float(XPTable.xp_for_level(level + 1)) - PlayerData.get_xp(skill_id))
+	var next_level_seconds: float = -1.0
+	if xp_to_next > 0.0 and xp_per_action > 0.0 and success > 0.0:
+		next_level_seconds = maxf(0.0, ceilf(xp_to_next / xp_per_action) / success * effective_interval - elapsed)
 
-	# Exhaustion: how long the current stock lasts at this rate.
-	var supply_hours: float = -1.0
-	for item_id in consumption.keys():
-		var have: float = float(BankManager.get_count(str(item_id)))
-		var per_hour: float = maxf(0.001, float(consumption[item_id]))
-		var hours: float = have / per_hour
-		supply_hours = hours * 3600.0 if supply_hours < 0.0 else minf(supply_hours, hours * 3600.0)
+	var consumption: Dictionary = {}
+	var input_seconds: Dictionary = {}
+	var input_stock: Dictionary = {}
+	var supply_seconds: float = -1.0
+	var limiting_input: String = ""
+	var spend_chance: float = 1.0 if bool(action.get("enchant_job", false)) else 1.0 - preservation * (1.0 if per_plot else success)
+	for item_id in (action.get("input_items", {}) as Dictionary):
+		var units: int = int(action.input_items[item_id])
+		if units <= 0:
+			continue
+		var have: int = BankManager.count_with_variants(str(item_id))
+		var use_per_attempt: float = float(units) * spend_chance
+		var seconds: float = -1.0
+		if have < units:
+			seconds = 0.0
+		elif use_per_attempt > 0.0:
+			# The activity stops when stock cannot cover another full attempt.
+			var attempts: float = ceilf(float(have - units + 1) / use_per_attempt)
+			seconds = maxf(0.0, attempts * effective_interval - elapsed)
+		consumption[item_id] = use_per_attempt * actions_per_hour
+		input_seconds[item_id] = seconds
+		input_stock[item_id] = have
+		if seconds >= 0.0 and (supply_seconds < 0.0 or seconds < supply_seconds):
+			supply_seconds = seconds
+			limiting_input = str(item_id)
 
 	return {
 		"interval": interval,
@@ -95,8 +122,14 @@ static func for_action(skill_id: String, action_id: String, extra_mods: Dictiona
 		"outputs_per_hour": output,
 		"consumption_per_hour": consumption,
 		"xp_to_next": xp_to_next,
-		"hours_to_next_level": hours_to_next,
-		"supply_hours": supply_hours,
+		"level": level,
+		"level_capped": level_capped,
+		"next_level_seconds": next_level_seconds,
+		"supply_seconds": supply_seconds,
+		"limiting_input": limiting_input,
+		"input_seconds": input_seconds,
+		"input_stock": input_stock,
+		"per_plot": per_plot,
 		"doubling_chance": doubling,
 		"flat_bonus": flat_bonus,
 		"xp_multiplier": xp_mult,
@@ -114,7 +147,7 @@ static func _success_chance(skill_id: String, action: Dictionary, replacements: 
 
 ## What the projection deliberately ignores. Shown in the UI so a rate is never over-claimed.
 static func assumptions(skill_id: String, action: Dictionary) -> String:
-	var notes: Array[String] = ["assumes uninterrupted supplies"]
+	var notes: Array[String] = ["assumes current rates, no restocking and continuous repeats"]
 	if int(action.get("node_hp", 0)) > 0:
 		notes.append("includes expected node depletion and respawn (%.1fs)" % float(action.get("respawn_seconds", 3.0)))
 	if not (action.get("secondary_outputs", []) as Array).is_empty():
@@ -125,6 +158,25 @@ static func assumptions(skill_id: String, action: Dictionary) -> String:
 	if ModifierManager.get_interval(skill_id, float(action.get("base_interval", 3.0)), interval_floor) <= interval_floor + 0.0001:
 		notes.append("action time is at the %.2fs floor" % interval_floor)
 	return "; ".join(notes)
+
+static func level_forecast(est: Dictionary) -> String:
+	if bool(est.get("level_capped", false)):
+		return "Level %d · cap reached" % int(est.level)
+	var seconds: float = float(est.get("next_level_seconds", -1.0))
+	if seconds < 0.0:
+		return ""
+	return "Lv %d → %d in ≈ %s%s" % [
+		int(est.level), int(est.level) + 1, UIStyle.fmt_duration(ceilf(seconds)), " per plot" if bool(est.per_plot) else ""]
+
+static func supply_forecast(est: Dictionary) -> String:
+	var item_id: String = str(est.get("limiting_input", ""))
+	if item_id.is_empty():
+		return "Supplies preserved" if not est.get("input_seconds", {}).is_empty() else ""
+	var item: String = str(DataLoader.get_item(item_id).get("name", item_id))
+	var seconds: float = float(est.supply_seconds)
+	if seconds <= 0.0:
+		return "Need more %s" % item
+	return "%s lasts ≈ %s%s" % [item, UIStyle.fmt_duration(ceilf(seconds)), " per plot" if bool(est.per_plot) else ""]
 
 ## Compact one-line projection for dense rows.
 static func summary_line(skill_id: String, action_id: String) -> String:
@@ -163,7 +215,7 @@ static func batch(skill_id: String, action_id: String, quantity: int) -> Diction
 	for id in DataLoader.get_action(skill_id, action_id).get("input_items", {}):
 		var units: int = int(DataLoader.get_action(skill_id, action_id).input_items[id])
 		inputs[id] = float(units) * (attempts - quantity * float(est.preservation_chance))
-		var limit: int = BankManager.get_count(str(id)) / maxi(1, units)
+		var limit: int = int(est.input_stock.get(id, 0)) / maxi(1, units)
 		if limit < worst_limit:
 			worst_limit = limit
 			bottleneck = str(DataLoader.get_item(str(id)).get("name", id))

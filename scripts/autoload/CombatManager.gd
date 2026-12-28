@@ -75,6 +75,9 @@ var melee_style: String = "stab"      # stab | slash | block
 var kills_this_session: int = 0
 var deaths_this_session: int = 0
 var last_defeat_reason: String = ""
+var dungeon_salvage: Dictionary = {}
+var last_defeat: Dictionary = {}
+var _phase_snapshot: Dictionary = {}
 
 # --- Session meters ---------------------------------------------------------------
 # A rolling window, not a lifetime total: the question a player asks is "is this fight
@@ -85,6 +88,15 @@ var _dmg_deque: Array = []          # [elapsed_time, damage] pairs, oldest first
 var _dmg_window_time: float = 0.0
 var session_damage_dealt: float = 0.0
 var session_damage_taken: float = 0.0
+var special_damage := 0
+var status_damage := 0
+var special_hits := 0
+var eclipse_extra_hits := 0
+var eclipse_damage := 0
+var sunrise_hits := 0
+var sunrise_healing := 0.0
+var session_healing := 0.0
+var food_healing := 0.0
 var session_gp_earned: float = 0.0
 ## Presentation tallies for the current or most recent run, separate from save-state combat.
 var _run: Dictionary = {}
@@ -140,6 +152,7 @@ func _sig_combat_ended(reason: String, completed: Dictionary = {}) -> void:
 		run_revision += 1
 	# Gameplay transitions must run during silent catch-up too.
 	RaidManager._on_combat_ended(payload)
+	ActionQueueManager.combat_order_ended(payload)
 	if not SimulationMode.is_silent():
 		EventBus.combat_ended.emit(payload)
 
@@ -382,6 +395,7 @@ func _spawn_current() -> void:
 	_spawn_monster(str(seq[idx]))
 
 func _spawn_monster(monster_id: String) -> void:
+	_phase_snapshot = {}
 	if DataLoader.get_monster(monster_id).is_empty():
 		# Content guard: a bad reference ends the fight instead of fighting a ghost.
 		push_warning("CombatManager: unknown monster '%s'" % monster_id)
@@ -429,6 +443,8 @@ func tick(delta: float) -> void:
 		return
 	if state == State.IDLE:
 		return
+	if _check_queue_order():
+		return
 	_fight_clock += delta
 	_trim_dps_window()
 	_tick_player_effects(delta)
@@ -445,6 +461,15 @@ func tick(delta: float) -> void:
 		State.DEAD:
 			# A defeated character does not keep fighting. The player must act.
 			pass
+
+func _check_queue_order() -> bool:
+	if state == State.IDLE or not context.has("queue_order_id"):
+		return false
+	var reason: String = ActionQueueManager.combat_order_stop_reason(context)
+	if reason.is_empty():
+		return false
+	stop_combat(reason)
+	return true
 
 func _tick_fighting(delta: float) -> void:
 	player_attack_interval = maxf(0.25, ModifierManager.get_attack_interval(EquipmentManager.get_weapon_attack_speed()))
@@ -471,12 +496,15 @@ func _tick_fighting(delta: float) -> void:
 		player_attack_timer -= player_attack_interval
 		_player_attack()
 		_regen_after_attack()
+		if _check_queue_order():
+			return
 	guard = 0
 	while monster_attack_timer >= monster_attack_interval and state == State.FIGHTING and guard < 512 and not CombatSimulator._blocked(monster_effects):
 		guard += 1
 		monster_attack_timer -= monster_attack_interval
 		_monster_attack()
 	_auto_eat()
+	_check_queue_order()
 
 # =========================================================================
 #  Stats
@@ -494,11 +522,26 @@ func _player_effective(skill_id: String) -> int:
 
 ## Add a player hit to the rolling DPS window. Called from the one place that resolves a
 ## player attack, so every damage source (styles, crits, special attacks) is counted once.
-func _record_damage(dmg: int) -> void:
+func _restore_hp(amount: float, source := "") -> void:
+	var before := player_hp
+	player_hp = minf(player_hp + amount, _compute_max_hp())
+	var actual := maxf(0.0, player_hp - before)
+	session_healing += actual
+	if source == "food":
+		food_healing += actual
+	elif source == "sunrise":
+		sunrise_healing += actual
+
+func _record_damage(dmg: int, source := "") -> void:
 	var amount: float = float(maxi(0, dmg))
 	if amount <= 0.0:
 		return
 	session_damage_dealt += amount
+	if source == "special":
+		special_damage += dmg
+		special_hits += 1
+	elif source == "status":
+		status_damage += dmg
 	_dmg_deque.append([_fight_clock, amount])
 	_trim_dps_window()
 
@@ -543,6 +586,11 @@ func session_readout() -> Dictionary:
 	return {
 		"dps": dps(),
 		"damage_dealt": session_damage_dealt,
+		"normal": session_damage_dealt - special_damage - status_damage,
+		"special": special_damage, "special_hits": special_hits, "status": status_damage,
+		"healing": session_healing, "food_healing": food_healing,
+		"sunrise": sunrise_healing, "sunrise_hits": sunrise_hits,
+		"eclipse": eclipse_damage, "eclipse_extra": eclipse_extra_hits,
 		"damage_taken": session_damage_taken,
 		"gp_earned": session_gp_earned,
 		"kills": kills_this_session,
@@ -672,10 +720,10 @@ func _player_attack() -> void:
 	# Arrows and runes are spent per swing, not per hit, so a miss still costs a shot. The
 	# Marksmanship skillcapes refund a share of them; CombatFormulas keeps this identical to the
 	# simulator's depletion model.
+	if not PlayerData.active_prayers.is_empty() and PlayerData.prayer_points < PrayerManager.cost_per_attack():
+		PrayerManager.spend_for_attack()
 	var weapon_cost: Dictionary = EquipmentManager.get_attack_cost()
-	var attack_cost: Dictionary = CombatFormulas.ammo_cost(_rng, weapon_cost,
-		ModifierManager.get_modifier(ModifierKeys.AMMO_PRESERVATION_PERCENT)
-		+ (ModifierManager.get_modifier(ModifierKeys.RUNE_PRESERVATION_PERCENT) if attack_style == "magic" else 0.0))
+	var attack_cost: Dictionary = CombatFormulas.ammo_cost(_rng, weapon_cost, attack_supply_preservation(attack_style))
 	if not bool(BankManager.consume_bundle(attack_cost).ok):
 		stop_combat("supplies exhausted")
 		return
@@ -727,19 +775,24 @@ func _player_attack() -> void:
 	dmg = maxi(0, roundi(float(dmg) * (1.0 + DungeonModifierManager.modifier("player_damage_percent") / 100.0)))
 	var is_crit: bool = bool(res["is_crit"])
 	# Weapon special attack: replaces the normal attack and may apply a status.
+	var before_special := dmg
 	if not sa.is_empty():
 		dmg = maxi(1, int(floor(float(dmg) * float(sa.get("damage_multiplier", 1.0)))))
 		_sig_player_special(str(sa.get("id", "")))
 		_apply_special_status(sa, "monster")
 		var heal_frac: float = float(sa.get("heal_fraction", 0.0))
-		if heal_frac > 0.0:
-			player_hp = minf(player_hp + float(dmg) * heal_frac, _compute_max_hp())
-	# Monster style affinity and armor apply once, to the final hit (specials included). The
-	# minimum of 1 only keeps a positive hit from rounding away; a hit DR floored to 0 stays 0.
-	if dmg > 0:
-		dmg = maxi(1, int(floor(float(dmg) * MonsterMechanics.affinity_multiplier(m, attack_style))))
-	dmg = MonsterMechanics.armored_reduce(m, dmg)
-	dmg = _status_scaled(dmg, player_effects, monster_effects)
+		if sa.get("full_set", "") == "legendary":
+			sunrise_hits += 1
+			_restore_hp(float(dmg) * maxf(0.0, heal_frac - EquipmentManager.SUNRISE_HEAL))
+			_restore_hp(float(dmg) * EquipmentManager.SUNRISE_HEAL, "sunrise")
+		elif heal_frac > 0.0:
+			_restore_hp(float(dmg) * heal_frac)
+	dmg = _final_hit(m, dmg)
+	if sa.get("full_set", "") == "relic":
+		var baseline := maxi(1, floori(before_special * float(sa.base_multiplier)))
+		eclipse_damage += maxi(0, dmg - _final_hit(m, baseline))
+		if sa.get("extra_trigger", false):
+			eclipse_extra_hits += 1
 	EnchantingManager.on_hit(dmg)
 	# heal_on_hit_fraction is a FRACTION (0..1) of the damage this swing dealt, the same precedent
 	# as special_attacks.json's heal_fraction — never a percent.
@@ -748,12 +801,20 @@ func _player_attack() -> void:
 		_apply_ability_heal(float(dmg) * ab_heal)
 	apply_damage_to_monster(dmg)
 	_sig_player_attacked(dmg, is_crit)
-	_record_damage(dmg)
+	_record_damage(dmg, "special" if not sa.is_empty() else "normal")
 	_grant_combat_xp(dmg)
 	SummoningManager.on_combat_action()
 	var ls: float = ModifierManager.get_life_steal()
 	if ls > 0.0:
-		player_hp = minf(player_hp + float(dmg) * ls / 100.0, _compute_max_hp())
+		_restore_hp(float(dmg) * ls / 100.0)
+
+func _final_hit(m: Dictionary, dmg: int) -> int:
+	# Monster style affinity and armor apply once, to the final hit (specials included). The
+	# minimum of 1 only keeps a positive hit from rounding away; a hit DR floored to 0 stays 0.
+	if dmg > 0:
+		dmg = maxi(1, int(floor(float(dmg) * MonsterMechanics.affinity_multiplier(m, attack_style))))
+	dmg = MonsterMechanics.armored_reduce(m, dmg)
+	return _status_scaled(dmg, player_effects, monster_effects)
 
 ## A hit after status effects: the attacker's own debuffs (damage dealt) and the target's
 ## vulnerabilities (damage taken). A positive hit never rounds to nothing.
@@ -853,12 +914,18 @@ func _enemy_rage_multiplier(monster_hp: int, monster_max_hp: int) -> float:
 func _regen_after_attack() -> void:
 	var regen: float = ModifierManager.get_hp_regen_per_attack()
 	if regen > 0.0 and state == State.FIGHTING and player_hp > 0.0:
-		player_hp = minf(player_hp + regen, _compute_max_hp())
+		_restore_hp(regen)
 
 func _active_hazard() -> Dictionary:
 	if str(context.get("type", "")) != "area":
 		return {}
 	return region_hazard(str(context.get("id", "")))
+
+func attack_supply_preservation(style: String) -> float:
+	var preservation: float = ModifierManager.get_modifier(ModifierKeys.AMMO_PRESERVATION_PERCENT)
+	if style == "magic":
+		preservation += ModifierManager.get_modifier(ModifierKeys.RUNE_PRESERVATION_PERCENT)
+	return preservation
 
 func region_hazard(area_id: String) -> Dictionary:
 	var area: Dictionary = DataLoader.areas.get(area_id, {})
@@ -912,7 +979,9 @@ func _fire_due_phases() -> void:
 		if not status.is_empty():
 			apply_status("player", str(status.get("id", "")), float(status.get("duration", 3.0)),
 				float(status.get("damage_per_tick", 0.0)))
-		_sig_monster_phase(current_monster_id, str(phase.get("name", "")))
+		var phase_name: String = str(phase.get("name", ""))
+		_phase_snapshot = {"name": phase_name, "food": available_food()}
+		_sig_monster_phase(current_monster_id, phase_name)
 
 func _add_combat_skill_xp(skill_id: String, amount: float) -> void:
 	var before: float = PlayerData.get_xp(skill_id)
@@ -947,6 +1016,10 @@ func _roll_special_attack(sa_def: Dictionary) -> Dictionary:
 	var roll: float = _rng.randf() * 100.0
 	if chance <= 0.0 or roll > chance:
 		return {}
+	if sa_def.get("full_set", "") == "relic" and roll > _biased_special_chance(float(sa_def.base_chance), bias):
+		var boosted := sa_def.duplicate()
+		boosted["extra_trigger"] = true
+		return boosted
 	return sa_def
 
 func _roll_special_attack_from_ids(ids: Array) -> Dictionary:
@@ -995,7 +1068,8 @@ func _grant_loot(m: Dictionary, loot_only: bool = false) -> void:
 	if not loot_only:
 		EngineeringManager.on_kill(m)
 	var gp_pct: float = 1.0 + ModifierManager.get_modifier(ModifierKeys.GLOBAL_GP_PERCENT) / 100.0
-	var dbl: float = ModifierManager.get_modifier(ModifierKeys.GLOBAL_DOUBLE_LOOT_PERCENT)
+	var dbl: float = ModifierManager.get_modifier(ModifierKeys.GLOBAL_DOUBLE_LOOT_PERCENT) \
+		+ ModifierManager.get_modifier(ModifierKeys.COMBAT_DOUBLE_LOOT_PERCENT)
 	for drop in m.get("loot_table", []):
 		if typeof(drop) != TYPE_DICTIONARY:
 			continue
@@ -1061,6 +1135,13 @@ func _player_death(killer: String) -> void:
 	state = State.DEAD
 	deaths_this_session += 1
 	last_defeat_reason = killer
+	last_defeat = {
+		"encounter": str(context.get("id", "")), "type": str(context.get("type", "")),
+		"monster": current_monster_id, "killer": killer,
+		"monster_hp": maxi(0, monster_hp), "monster_max_hp": maxi(1, monster_max_hp),
+		"food": available_food(), "auto_eat": int(PlayerData.settings.get("auto_eat_tier", 0)) > 0 or _in_raid(),
+		"phase": _phase_snapshot.duplicate(),
+	}
 	ProgressTracker.record_death()
 	SimulationMode.bump(SimulationMode.BUCKET_DEATHS, "defeat", 1.0)
 	var lost: String = _lose_one_item()
@@ -1093,6 +1174,38 @@ func _lose_one_item() -> String:
 	var item_id: String = str(EquipmentManager.slots.get(chosen, ""))
 	EquipmentManager.unequip(chosen)
 	return item_id
+
+func salvage_status(dungeon_id: String) -> Dictionary:
+	var definition: Dictionary = DataLoader.get_dungeon(dungeon_id).get("salvage", {})
+	if definition.is_empty():
+		return {}
+	var saved: Dictionary = dungeon_salvage.get(dungeon_id, {})
+	var rewards: Array = definition.get("rewards", [])
+	var target: String = str(saved.get("target", ""))
+	var required: int = maxi(1, int(definition.get("pieces_required", 1)))
+	return {"target": target if target in rewards else "", "required": required,
+		"pieces": clampi(int(saved.get("pieces", 0)), 0, required), "rewards": rewards}
+
+func select_salvage_reward(dungeon_id: String, item_id: String) -> bool:
+	var status: Dictionary = salvage_status(dungeon_id)
+	if status.is_empty() or item_id not in status.rewards or DataLoader.get_item(item_id).is_empty():
+		return false
+	dungeon_salvage[dungeon_id] = {"target": item_id, "pieces": int(status.pieces)}
+	return true
+
+func claim_salvage_reward(dungeon_id: String) -> bool:
+	var status: Dictionary = salvage_status(dungeon_id)
+	if status.is_empty() or str(status.target).is_empty() or int(status.pieces) < int(status.required):
+		return false
+	dungeon_salvage[dungeon_id]["pieces"] = 0
+	BankManager.add_item_guaranteed(str(status.target), 1)
+	return true
+
+func _record_salvage_clear(dungeon_id: String) -> void:
+	var status: Dictionary = salvage_status(dungeon_id)
+	if status.is_empty() or str(status.target).is_empty() or int(status.pieces) >= int(status.required):
+		return
+	dungeon_salvage[dungeon_id]["pieces"] = int(status.pieces) + 1
 
 func _complete_combat() -> void:
 	var floor: int = endless_floor()
@@ -1131,14 +1244,16 @@ func _complete_combat() -> void:
 				SimulationMode.bump(SimulationMode.BUCKET_ITEMS_PRODUCED, str(item_id), float(quantity))
 		SimulationMode.bump(SimulationMode.BUCKET_DUNGEONS, dungeon_id, 1.0)
 		_grant_reward(d.get("completion_reward", {}), DungeonModifierManager.reward_multiplier())
+		if not bool(context.get("endless", false)) and _monster_sequence() == d.get("monsters", []):
+			_record_salvage_clear(dungeon_id)
 		if first_clear:
 			_grant_reward(d.get("rewards_first_clear", {}))
 		# A direct call, not the EventBus signal: _sig_dungeon_completed is muted during a silent
 		# offline simulation, and an offline expedition clear must still grant its pet.
 		PetManager.on_dungeon_cleared(dungeon_id)
 		SlayerManager.on_dungeon_cleared(dungeon_id)
-		# A save triggered by the clear signal must capture an already-finished siege.
-		if bool(d.get("stronghold", false)):
+		# Clear-triggered saves for these encounters must capture the finished fight.
+		if bool(d.get("stronghold", false)) or context.has("queue_order_id") or d.has("salvage") or dungeon_id == Goals.FIRST_DUNGEON:
 			stop_combat("complete")
 		_sig_dungeon_completed(dungeon_id)
 		if not SimulationMode.is_silent():
@@ -1179,6 +1294,7 @@ func _tick_effects(list: Array, delta: float, is_player: bool) -> void:
 				player_hp -= dmg
 				_record_damage_taken(dmg)
 			else:
+				_record_damage(int(dmg), "status")
 				monster_hp -= int(dmg)
 		if not e.is_expired():
 			keep.append(e)
@@ -1265,7 +1381,7 @@ func consume_food(food_id: String, efficiency: float = 100.0, source: String = "
 	heal *= maxf(0.0, 1.0 + DungeonModifierManager.modifier("healing_percent") / 100.0)
 	if heal <= 0.0 or not BankManager.remove_item(food_id, 1):
 		return ""
-	player_hp = minf(player_hp + heal, _compute_max_hp())
+	_restore_hp(heal, "food")
 	if state != State.IDLE:
 		_tally_run("food", 1)
 	if not SimulationMode.is_silent():
@@ -1280,6 +1396,16 @@ func eat_best_food() -> String:
 ## Deterministic food choice: the smallest food that still fills the missing health, so a
 ## long fight does not burn the player's best supplies first. Public so the Eat button can label
 ## itself with the food it will actually pick.
+func available_food() -> int:
+	var slotted: Array = EquipmentManager.food_slots.filter(func(id): return id != "")
+	var total: int = 0
+	var candidates: Array = BankManager.items.keys() if slotted.is_empty() else slotted
+	for item_id in candidates:
+		var item: Dictionary = DataLoader.get_item(str(item_id))
+		if item.get("item_type", "") == "food" and float(item.get("heal_amount", 0)) > 0.0:
+			total += maxi(0, int(BankManager.items.get(item_id, 0)))
+	return total
+
 func find_food() -> String:
 	var best: String = ""
 	var best_heal: int = -1
@@ -1354,6 +1480,8 @@ func simulate_elapsed(elapsed: float) -> Dictionary:
 func serialize() -> Dictionary:
 	return {
 		"state": state, "context": context, "monster_id": current_monster_id,
+		"dungeon_salvage": dungeon_salvage.duplicate(true),
+		"last_defeat": last_defeat.duplicate(true), "phase_snapshot": _phase_snapshot.duplicate(),
 		"monster_hp": monster_hp, "player_hp": player_hp, "attack_style": attack_style,
 		"melee_style": melee_style, "respawn_timer": respawn_timer,
 		"player_attack_timer": player_attack_timer, "monster_attack_timer": monster_attack_timer,
@@ -1378,6 +1506,17 @@ func deserialize(d: Dictionary) -> void:
 	set_loadout(PlayerData.ability_loadout)
 	state = int(d.get("state", State.IDLE))
 	context = d.get("context", {})
+	dungeon_salvage = {}
+	var saved_salvage: Variant = d.get("dungeon_salvage", {})
+	if saved_salvage is Dictionary:
+		for dungeon_id in saved_salvage:
+			if saved_salvage[dungeon_id] is Dictionary and DataLoader.get_dungeon(str(dungeon_id)).has("salvage"):
+				dungeon_salvage[dungeon_id] = saved_salvage[dungeon_id].duplicate()
+	var saved_defeat: Variant = d.get("last_defeat", {})
+	last_defeat = saved_defeat.duplicate(true) if saved_defeat is Dictionary else {}
+	last_defeat_reason = str(last_defeat.get("killer", ""))
+	var saved_phase: Variant = d.get("phase_snapshot", {})
+	_phase_snapshot = saved_phase.duplicate() if saved_phase is Dictionary and state != State.IDLE else {}
 	current_monster_id = str(d.get("monster_id", ""))
 	monster_hp = int(d.get("monster_hp", 0))
 	player_hp = float(d.get("player_hp", _compute_max_hp()))
@@ -1545,7 +1684,7 @@ func _apply_ability_status(ab: Dictionary) -> void:
 func _apply_ability_heal(amount: float) -> void:
 	if amount <= 0.0:
 		return
-	player_hp = minf(player_hp + amount, _compute_max_hp())
+	_restore_hp(amount)
 
 # =========================================================================
 #  Strategies

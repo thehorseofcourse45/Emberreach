@@ -189,6 +189,45 @@ func _wire_data_events() -> void:
 			play_sfx(sound_id, ev_name, throttle_ms))
 	# Notification sounds pick by kind (info/success/warn/error).
 	EventBus.notification.connect(_on_notification)
+	EventBus.player_special_attack.connect(_on_player_special)
+	EventBus.monster_special_attack.connect(func(id): play_sfx("boss_" + id, "boss_" + id, 300))
+	EventBus.monster_spawned.connect(_prepare_boss_audio)
+	EventBus.combat_started.connect(func(_ctx): _prepare_combat_sounds())
+	EventBus.item_equipped.connect(func(_slot, _item): _prepare_combat_sounds())
+	EventBus.state_refreshed.connect(_prepare_combat_sounds)
+
+# Avoid synthesizing the second layer while the first is already playing.
+func _prepare_combat_sounds() -> void:
+	if CombatManager.state == CombatManager.State.IDLE or SimulationMode.is_silent():
+		return
+	if float(PlayerData.settings.get("sfx_volume", SettingsDefaults.DEFAULTS["sfx_volume"])) <= 0:
+		return
+	var weapon := EquipmentManager.get_equipped(ItemData.EquipmentSlot.WEAPON)
+	var special := str(DataLoader.get_item(weapon).get("special_attack", ""))
+	if not special.is_empty():
+		sfx_stream("special_" + special)
+	var accents: Dictionary = _audio_data().get("set_sounds", {})
+	for tier in accents:
+		if int(EquipmentManager.set_counts.get(tier, 0)) >= EquipmentManager.FULL_SET_SIZE:
+			sfx_stream(accents[tier])
+
+func _prepare_boss_audio(monster_id: String, _hp: int) -> void:
+	if SimulationMode.is_silent() or float(PlayerData.settings.get("sfx_volume", SettingsDefaults.DEFAULTS.sfx_volume)) <= 0:
+		return
+	for id in DataLoader.get_monster(monster_id).get("special_attacks", []):
+		if _audio_data().get("sfx", {}).has("boss_" + str(id)):
+			sfx_stream("boss_" + str(id))
+
+func _on_player_special(special_id: String) -> void:
+	# A woven spell may also trigger a full set, even without a weapon cue.
+	var sound := "special_" + special_id
+	if _audio_data().get("sfx", {}).has(sound):
+		play_sfx(sound, sound, 200)
+	var set_sounds: Dictionary = _audio_data().get("set_sounds", {})
+	for tier in set_sounds:
+		if int(EquipmentManager.set_counts.get(tier, 0)) >= EquipmentManager.FULL_SET_SIZE:
+			var accent: String = set_sounds[tier]
+			play_sfx(accent, accent, 200)
 
 func _on_notification(_text: String, kind: String) -> void:
 	if not EventBus.toasts_enabled(kind):
@@ -211,10 +250,18 @@ func _set_bus_volume(bus_name: String, volume_100: float) -> void:
 	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(v, 1.0) / 100.0))
 
 func _ensure_buses() -> void:
-	for bus_name in [BUS_SFX]:
-		if AudioServer.get_bus_index(bus_name) >= 0:
-			continue
+	var idx := AudioServer.get_bus_index(BUS_SFX)
+	if idx < 0:
 		AudioServer.add_bus()
-		var idx: int = AudioServer.bus_count - 1
-		AudioServer.set_bus_name(idx, bus_name)
+		idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(idx, BUS_SFX)
 		AudioServer.set_bus_send(idx, "Master")
+	# Limit the summed voices before the volume slider. A quiet slider should
+	# scale the same mix, including when rewards overlap a full-set attack.
+	for i in AudioServer.get_bus_effect_count(idx):
+		if AudioServer.get_bus_effect(idx, i) is AudioEffectHardLimiter:
+			return
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = -2.0
+	limiter.release = 0.12
+	AudioServer.add_bus_effect(idx, limiter)

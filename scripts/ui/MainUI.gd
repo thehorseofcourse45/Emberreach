@@ -38,7 +38,6 @@ var _toasts: ToastStack
 var _loot_popups: Control
 var _nav_button: Button
 var _drawer: PanelContainer
-var _recovery_panel: Control
 var _accent_fx: Control
 var _accent_bar: ColorRect
 
@@ -149,8 +148,6 @@ func _build() -> void:
 	_loot_popups = LootPopupScript.new()
 	add_child(_loot_popups)
 
-	# Loading / blocked states get their own screen instead of a silent failure.
-	_recovery_panel = load("res://scripts/ui/panels/RecoveryPanel.gd").new()
 	# The sidebar is built from the current levels, but a new game (or save import) can have reset
 	# them since. state_refreshed is connected above, before this shell exists, so a reset that
 	# happens during construction never reached the nav; relabel once the buttons exist.
@@ -320,11 +317,6 @@ func _work_area(panel: Control) -> Control:
 	return scroll
 
 func _panel_for(screen: String) -> Control:
-	if screen == Screens.RECOVERY:
-		if not _panels.has(screen):
-			_recovery_panel = load("res://scripts/ui/panels/RecoveryPanel.gd").new()
-			_panels[screen] = _recovery_panel
-		return _panels[screen]
 	if _panels.has(screen):
 		return _panels[screen]
 	var path: String = "res://scripts/ui/panels/%s.gd" % PANEL_SCRIPTS.get(screen, "")
@@ -373,6 +365,15 @@ const PANEL_SCRIPTS: Dictionary = {
 	# check and the layout tests cover it like every other screen.
 	Screens.RECOVERY: "RecoveryPanel",
 }
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_PREDELETE:
+		return
+	# The scene tree owns the visible panel. Inactive screens were detached
+	# for reuse and only the shell's cache still owns them.
+	for panel in _panels.values():
+		if is_instance_valid(panel) and panel.get_parent() == null:
+			panel.free()
 
 func _clear_workspace() -> void:
 	# Cached screens are reused across navigations, but they live inside the scroll about to be

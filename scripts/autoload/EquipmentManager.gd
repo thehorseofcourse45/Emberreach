@@ -5,6 +5,28 @@ extends Node
 
 const SLOT_COUNT: int = 15   # 0..14 (see ItemData.EquipmentSlot). SUMMON_1/2 and PASSIVE included.
 
+const SET_BONUSES := {
+    "legendary": {
+        2: {"global_accuracy_percent": 5},
+        4: {"global_mastery_xp_percent": 6},
+        6: {"combat_max_hit_percent": 5},
+        8: {"life_steal_percent": 3},
+    },
+    "relic": {
+        2: {"combat_max_hit_percent": 5},
+        4: {"global_skill_xp_percent": 8},
+        6: {"crit_chance_percent": 5},
+        8: {"global_double_loot_percent": 10},
+    },
+}
+const FULL_SET_SIZE := 10
+const SUNRISE_HEAL := 0.15
+const ECLIPSE_CHANCE := 10.0
+const ECLIPSE_DAMAGE := 1.25
+
+# Derived from equipped slots whenever equipment modifiers are rebuilt.
+var set_counts: Dictionary = {}
+
 ## slot_index -> item_id ("" when empty)
 var slots: Dictionary = {}
 ## Saved loadouts: Array[ Dictionary(slot->item_id) ]
@@ -223,25 +245,53 @@ func get_weapon_attack_speed(style: String = "") -> float:
     return float(DataLoader.get_item(weapon).get("attack_speed", 3.0)) * ArcaneSkills.interval_multiplier(style)
 
 func get_weapon_special_attack(style: String = "") -> Dictionary:
-    if not ArcaneSkills.active_pattern(style).is_empty():
-        return ArcaneSkills.special(style)
     var weapon: String = get_equipped(ItemData.EquipmentSlot.WEAPON)
     if weapon == "":
         return {}
-    var sa_id: String = DataLoader.get_item(weapon).get("special_attack", "")
-    if sa_id == "":
-        return {}
-    return DataLoader.get_special_attack(sa_id)
+    var item: Dictionary = DataLoader.get_item(weapon)
+    var special: Dictionary
+    if not ArcaneSkills.active_pattern(style).is_empty():
+        special = ArcaneSkills.special(style)
+    else:
+        special = DataLoader.get_special_attack(str(item.get("special_attack", "")))
+    var tier: String = str(item.get("gear_set", ""))
+    if special.is_empty() or int(set_counts.get(tier, 0)) < FULL_SET_SIZE:
+        return special
+    # Live combat and the simulator share this lookup. Never modify the catalog.
+    var enhanced := special.duplicate()
+    enhanced["full_set"] = tier
+    enhanced["base_multiplier"] = float(special.get("damage_multiplier", 1.0))
+    enhanced["base_chance"] = float(special.trigger_chance)
+    if tier == "legendary":
+        enhanced["ignores_accuracy"] = true
+        enhanced["heal_fraction"] = float(special.get("heal_fraction", 0.0)) + SUNRISE_HEAL
+    elif tier == "relic":
+        enhanced["trigger_chance"] = minf(100.0, float(special.trigger_chance) + ECLIPSE_CHANCE)
+        enhanced["damage_multiplier"] = float(special.get("damage_multiplier", 1.0)) * ECLIPSE_DAMAGE
+    return enhanced
 
 ## Aggregate passive_modifiers from all equipped items into ModifierManager.
 func _reregister_modifiers() -> void:
+    set_counts.clear()
     for slot in range(SLOT_COUNT):
         ModifierManager.unregister("item:%d" % slot)
     for slot in slots.keys():
         var data: Dictionary = DataLoader.get_item(slots[slot])
+        var tier: String = str(data.get("gear_set", ""))
+        if SET_BONUSES.has(tier) and int(data.get("equipment_slot", -1)) == int(slot):
+            set_counts[tier] = int(set_counts.get(tier, 0)) + 1
         var mods: Dictionary = data.get("passive_modifiers", {})
         if not mods.is_empty():
             ModifierManager.register("item:%d" % slot, mods, "equipment", data.get("name", slots[slot]))
+
+    for tier in SET_BONUSES:
+        for threshold in SET_BONUSES[tier]:
+            var source := "artifice:%s:%d" % [tier, threshold]
+            if int(set_counts.get(tier, 0)) >= int(threshold):
+                ModifierManager.register(source, SET_BONUSES[tier][threshold], "equipment",
+                    "%s Artifice · %d pieces" % [str(tier).capitalize(), threshold])
+            else:
+                ModifierManager.unregister(source)
 
 # ---------------- Sets ----------------
 func save_current_to_set(index: int) -> void:

@@ -52,11 +52,18 @@ static func banner(body: Control) -> PanelContainer:
 	return frame
 
 
-static func plot_picture(kind: String, state: String) -> PanelContainer:
+static func plot_picture(kind: String, state: String, seed_id: String) -> PanelContainer:
 	var frame := PanelContainer.new()
 	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	frame.add_theme_stylebox_override("panel", UIStyle.flat_box("slot"))
-	var image := picture(texture("%s_%s.png" % [kind, state]), Vector2(94, 88))
+	var illustration: Texture2D
+	if state == "ready" and seed_id != "":
+		var crop := FarmingManager.action_id_for_seed(seed_id)
+		if crop != "":
+			illustration = texture("crops/%s.png" % crop)
+	if illustration == null:
+		illustration = texture("%s_%s.png" % [kind, state])
+	var image := picture(illustration, Vector2(94, 88))
 	if image.texture == null:
 		image.texture = AssetRegistry.skill_icon("farming")
 	frame.add_child(image)

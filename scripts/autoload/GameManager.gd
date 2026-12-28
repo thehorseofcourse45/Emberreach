@@ -195,14 +195,14 @@ func activity_blocked_by_combat() -> bool:
 	return CombatManager.state != CombatManager.State.IDLE
 
 ## The player's explicit "stop what you are doing and start this" action.
-func request_skill_action(skill_id: String, action_id: String, target: int = 0, manual: bool = true) -> bool:
+func request_skill_action(skill_id: String, action_id: String, target: int = 0, manual: bool = true, hands_on: bool = false) -> bool:
 	if manual:
 		ActionQueueManager.pause("Manual activity started")
 	if activity_blocked_by_combat():
 		CombatManager.stop_combat("retreat")
 		if not SimulationMode.is_silent():
 			EventBus.notification.emit("Retreated from combat.", "info")
-	return SkillManager.start_action(skill_id, action_id, target)
+	return SkillManager.start_action(skill_id, action_id, target, hands_on)
 
 func request_combat(ctx: Dictionary, manual: bool = true) -> bool:
 	if str(ctx.get("type", "")) == "dungeon" and CombatManager.is_expedition(str(ctx.get("id", ""))):

@@ -316,7 +316,7 @@ static func demand_rows() -> Array:
 		if typeof(species_def) != TYPE_DICTIONARY:
 			continue
 		var animal: Dictionary = species_def
-		for field in ["stock", "rare_stock", "produce", "hide", "feed"]:
+		for field in ["stock", "rare_stock", "produce", "bonus_produce", "hide", "feed"]:
 			_add_source(sources, animal.get(field, ""), "ranched")
 		if int(animal.get("meat", 0)) > 0:
 			_add_source(sources, "ranch_meat", "ranched")

@@ -1,4 +1,6 @@
 extends VBoxContainer
+
+const Crest = preload("res://scripts/ui/ArtificeCrest.gd")
 ## EquipmentPanel — loadout, combat stats, equippable bank gear, saved sets.
 ## All mutations go through EquipmentManager; failures toast and refresh.
 
@@ -95,6 +97,46 @@ func _rebuild_loadout() -> void:
 			EquipmentManager.unequip(int(slot_key))
 		refresh())
 	center.add_child(all)
+	for tier in EquipmentManager.SET_BONUSES:
+		var count: int = int(EquipmentManager.set_counts.get(tier, 0))
+		if count > 0:
+			_loadout_box.add_child(set_progress(tier, count))
+
+static func set_progress(tier: String, count: int) -> VBoxContainer:
+	var rarity: Dictionary = UITokens.rarity(tier)
+	var box := UIStyle.section("%s Artifice · %d/%d" % [rarity.label, count, EquipmentManager.FULL_SET_SIZE])
+	var bonuses: Dictionary = EquipmentManager.SET_BONUSES[tier]
+	for threshold in bonuses:
+		var effect := UIStyle.describe_modifier_table(bonuses[threshold])
+		_add_bonus_line(box, threshold, effect, count, rarity.color)
+	var full: String
+	if tier == "legendary":
+		full = "Sunrise · Specials always hit and heal for an extra %d%% of their damage." % roundi(EquipmentManager.SUNRISE_HEAL * 100)
+	else:
+		full = "Eclipse · Specials gain %d percentage points of trigger chance and deal %d%% more damage." % [
+			EquipmentManager.ECLIPSE_CHANCE, roundi((EquipmentManager.ECLIPSE_DAMAGE - 1.0) * 100)]
+	var row := UIStyle.hbox(UITokens.SP_2)
+	box.add_child(row)
+	var icon := Crest.new(tier)
+	icon.custom_minimum_size = Vector2(42, 42)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if count < EquipmentManager.FULL_SET_SIZE:
+		icon.modulate.a = 0.55
+	row.add_child(icon)
+	_add_bonus_line(row, EquipmentManager.FULL_SET_SIZE, full, count, rarity.color)
+	var hint := UIStyle.label("Equip all nine matching armor and accessory pieces plus any matching weapon.",
+		true, UITokens.FONT_SMALL)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(hint)
+	return box
+
+static func _add_bonus_line(box: Container, threshold: int, effect: String, count: int, color: Color) -> void:
+	var active := count >= threshold
+	var text := "%d pieces · %s" % [threshold, effect]
+	var line := UIStyle.colored_label(("✓ " if active else "") + text, color if active else UITokens.TEXT_MUTED, UITokens.FONT_SMALL)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(line)
 
 ## One grid cell: the worn item icon, or the slot outline when empty, with a
 ## red bank-quantity badge. Clicking a worn piece unequips it.
